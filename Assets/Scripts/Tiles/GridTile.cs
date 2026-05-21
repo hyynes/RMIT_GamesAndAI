@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class Tile
+public class GridTile
 {
     // Can the node be reached (ie, no obstacle)
     public bool walkable;
@@ -12,7 +12,15 @@ public class Tile
     public int gridX;
     public int gridY;
     
-    public Tile(bool _walkable, Vector2 _worldPos, int _gridX, int _gridY, float _cost = 0)
+    public GridTile()
+    {
+        walkable = false;
+        worldPosition = Vector2.zero;
+        gridX = 0;
+        gridY = 0;
+    }
+    
+    public GridTile(bool _walkable, Vector2 _worldPos, int _gridX, int _gridY, float _cost = 0)
     {
         walkable = _walkable;
         worldPosition = _worldPos;

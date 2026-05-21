@@ -1,21 +1,22 @@
-using System;
-using UnityEngine;
 using System.Collections.Generic;
-using UnityEngine.Serialization;
+using UnityEngine;
+using UnityEngine.Tilemaps;
 
 public class Grid : MonoBehaviour
 {
     public bool displayGridGizmos;
     public LayerMask unwalkableMask;
     
+    [Header("Tilemap References")]
+    public Tilemap groundTilemap;      
+    public Tilemap obstacleTilemap;    
+    
     public Vector2 gridWorldSize;
     public float gridSize; 
     
-    Tile[,] grid;
+    GridTile[,] grid;
     float nodeDiameter;
     int gridSizeX, gridSizeY;
-    
-    Vector2 gridOffset = new Vector2(0.5f, 0.5f);
     
     void Awake()
     {
@@ -28,8 +29,9 @@ public class Grid : MonoBehaviour
     
     public void CreateGrid()
     {
-        grid = new Tile[gridSizeX, gridSizeY];
-        Vector2 worldBottomLeft = ((Vector2)transform.position - Vector2.right * gridWorldSize.x / 2 - Vector2.up * gridWorldSize.y / 2) + gridOffset;
+        grid = new GridTile[gridSizeX, gridSizeY];
+        
+        Vector2 worldBottomLeft = (Vector2)transform.position - Vector2.right * gridWorldSize.x / 2 - Vector2.up * gridWorldSize.y / 2;
         
         for (int x = 0; x < gridSizeX; x++)
         {
@@ -37,18 +39,36 @@ public class Grid : MonoBehaviour
             {
                 Vector2 worldPoint = worldBottomLeft + Vector2.right * (x * nodeDiameter + gridSize) + Vector2.up * (y * nodeDiameter + gridSize);
                 
-                // Check if this tile is walkable (no obstacle at this world position)
-                bool walkable = !Physics2D.OverlapCircle(worldPoint, gridSize, unwalkableMask);
+                // NEW: Check walkability using tilemap
+                bool walkable = IsTileWalkable(worldPoint);
                 
-                // Create the tile
-                grid[x, y] = new Tile(walkable, worldPoint, x, y);
+                grid[x, y] = new GridTile(walkable, worldPoint, x, y);
             }
         }
     }
     
-    public List<Tile> GetNeighbours(Tile node)
+    bool IsTileWalkable(Vector2 worldPoint)
     {
-        List<Tile> neighbours = new List<Tile>();
+        Vector3Int cellPosition = groundTilemap.WorldToCell(worldPoint);
+        
+        // Check obstacle tilemap first
+        if (obstacleTilemap != null && obstacleTilemap.HasTile(cellPosition))
+        {
+            return false;
+        }
+        
+        // Check ground tilemap exists
+        if (groundTilemap != null && groundTilemap.HasTile(cellPosition))
+        {
+            return true;
+        }
+        
+        return false;
+    }
+    
+    public List<GridTile> GetNeighbours(GridTile node, bool includeDiagonalNeighbours = true)
+    {
+        List<GridTile> neighbours = new List<GridTile>();
         
         // Cardinal directions (always included)
         // Left
@@ -75,10 +95,38 @@ public class Grid : MonoBehaviour
             neighbours.Add(grid[node.gridX, node.gridY - 1]);
         }
         
+        // Diagonal directions (only if requested)
+        if (includeDiagonalNeighbours)
+        {
+            // South-West (down-left)
+            if (InBounds(node.gridX - 1, node.gridY - 1))
+            {
+                neighbours.Add(grid[node.gridX - 1, node.gridY - 1]);
+            }
+            
+            // South-East (down-right)
+            if (InBounds(node.gridX + 1, node.gridY - 1))
+            {
+                neighbours.Add(grid[node.gridX + 1, node.gridY - 1]);
+            }
+            
+            // North-West (up-left)
+            if (InBounds(node.gridX - 1, node.gridY + 1))
+            {
+                neighbours.Add(grid[node.gridX - 1, node.gridY + 1]);
+            }
+            
+            // North-East (up-right)
+            if (InBounds(node.gridX + 1, node.gridY + 1))
+            {
+                neighbours.Add(grid[node.gridX + 1, node.gridY + 1]);
+            }
+        }
+        
         return neighbours;
     }
     
-    public Tile NodeFromWorldPoint(Vector2 worldPosition)
+    public GridTile NodeFromWorldPoint(Vector2 worldPosition)
     {
         float percentX = (worldPosition.x + gridWorldSize.x / 2) / gridWorldSize.x;
         float percentY = (worldPosition.y + gridWorldSize.y / 2) / gridWorldSize.y;
@@ -123,7 +171,7 @@ public class Grid : MonoBehaviour
         
         if (grid != null && displayGridGizmos)
         {
-            foreach (Tile n in grid)
+            foreach (GridTile n in grid)
             {
                 if (n == null) continue;
                 
