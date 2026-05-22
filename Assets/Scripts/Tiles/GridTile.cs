@@ -27,4 +27,11 @@ public class GridTile
         gridX = _gridX;
         gridY = _gridY;
     }
+
+    public void UpdateGridPosition(Vector2 pos)
+    {
+        worldPosition = pos;
+        gridY = Mathf.RoundToInt(pos.y);
+        gridX = Mathf.RoundToInt(pos.x);
+    }
 }

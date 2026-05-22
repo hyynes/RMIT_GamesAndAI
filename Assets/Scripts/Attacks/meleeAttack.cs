@@ -1,8 +1,8 @@
 using UnityEngine;
 
-public class meleeAttack : MonoBehaviour
+public class MeleeAttack : Attack
 {
-    public  LineRenderer attackLine;
+    public LineRenderer attackLine;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -20,7 +20,7 @@ public class meleeAttack : MonoBehaviour
         
     }
     
-    public meleeAttack()
+    public MeleeAttack()
     {
         
     }
