@@ -47,7 +47,7 @@ public class Grid : MonoBehaviour
         }
     }
     
-    bool IsTileWalkable(Vector2 worldPoint)
+    public bool IsTileWalkable(Vector2 worldPoint)
     {
         Vector3Int cellPosition = groundTilemap.WorldToCell(worldPoint);
         

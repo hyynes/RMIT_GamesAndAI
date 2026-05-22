@@ -13,4 +13,9 @@ public class Unit : MonoBehaviour
     {
         
     }
+
+    public void takeDamage()
+    {
+        Debug.Log("Take Damage"); 
+    }
 }
