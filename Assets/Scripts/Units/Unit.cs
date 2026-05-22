@@ -1,45 +1,29 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-/*public enum E_Direction
-{
-    Up,
-    Down,
-    Left,
-    Right
-}*/
-
 public abstract class Unit : MonoBehaviour
 {
     public GridTile currentPosition;
     public int health;
     public Grid grid;
+    public E_Direction dir = E_Direction.Down;
     public List<Attack> attacks;
-    
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
 
     public abstract void ProcessAction();
 
     public void InitialisePosition()
     {
         currentPosition = new GridTile(true, new Vector2(transform.position.x, transform.position.y), (int)transform.position.x, (int)transform.position.y);
+        currentPosition.SetOccupant(this);
         grid = FindObjectOfType<Grid>();
     }
     
     public void Move(Vector2 direction)
     {
         currentPosition.UpdateGridPosition(direction);
+        currentPosition.SetOccupant(null);
         transform.position = new Vector3(currentPosition.gridX, currentPosition.gridY,transform.position.z);
+        grid.NodeFromWorldPoint(transform.position).SetOccupant(this);
     }
 
     public void TakeDamage()

@@ -1,16 +1,37 @@
+using System.Collections.Generic;
 using UnityEngine;
 
-public class Attack : MonoBehaviour
+public enum E_Direction
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
+    Up,
+    Down,
+    Left,
+    Right
+}
 
-    // Update is called once per frame
-    void Update()
+public enum E_AttackState
+{
+    Inactive,
+    Channeling,
+    Attacking
+}
+
+[System.Serializable]
+public class Attack : ScriptableObject
+{
+    public List<GridTile> effectRange = new List<GridTile>();
+    public E_AttackState attackState = E_AttackState.Inactive;
+
+    public virtual List<GridTile> getAreaOfEffect(E_Direction dir, List<Vector2Int> pattern) { return null; }
+
+    public void executeAttack()
     {
-        
+        foreach (GridTile t in effectRange)
+        {
+            if (t.occupant != null)
+            {
+                t.occupant.TakeDamage();
+            }
+        }
     }
 }

@@ -9,12 +9,6 @@ public class Enemy : Unit
         InitialisePosition();
     }
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
-
     public override void ProcessAction()
     {
         Vector2 movement = new Vector2(transform.position.x, transform.position.y - 1);

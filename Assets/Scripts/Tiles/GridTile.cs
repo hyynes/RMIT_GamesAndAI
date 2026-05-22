@@ -1,3 +1,4 @@
+using JetBrains.Annotations;
 using UnityEngine;
 
 public class GridTile
@@ -11,6 +12,7 @@ public class GridTile
     // The grid cell of the node
     public int gridX;
     public int gridY;
+    [CanBeNull] public Unit occupant;
     
     public GridTile()
     {
@@ -18,6 +20,7 @@ public class GridTile
         worldPosition = Vector2.zero;
         gridX = 0;
         gridY = 0;
+        occupant = null;
     }
     
     public GridTile(bool _walkable, Vector2 _worldPos, int _gridX, int _gridY, float _cost = 0)
@@ -33,5 +36,10 @@ public class GridTile
         worldPosition = pos;
         gridY = Mathf.RoundToInt(pos.y);
         gridX = Mathf.RoundToInt(pos.x);
+    }
+
+    public void SetOccupant(Unit _occupant)
+    {
+        occupant = _occupant;
     }
 }

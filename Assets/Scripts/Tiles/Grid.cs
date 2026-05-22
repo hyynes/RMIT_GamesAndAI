@@ -142,6 +142,12 @@ public class Grid : MonoBehaviour
     {
         return x >= 0 && x < gridSizeX && y >= 0 && y < gridSizeY;
     }
+
+    // idk how to implement this yet
+    public void UpdateGridTileOnAttack(List<GridTile> gridTiles)
+    {
+        
+    }
     
     void OnDrawGizmos()
     {
