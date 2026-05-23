@@ -19,6 +19,8 @@ public enum E_AttackState
 [System.Serializable]
 public class Attack : ScriptableObject
 {
+    //public Grid grid;
+
     public List<GridTile> effectRange = new List<GridTile>();
     public E_AttackState attackState = E_AttackState.Inactive;
 
@@ -34,4 +36,8 @@ public class Attack : ScriptableObject
             }
         }
     }
+     public virtual GridTile[] showAttackRange(GridTile currentPosition, Grid currenGrid)
+    {
+        return new GridTile[0];
+    } 
 }

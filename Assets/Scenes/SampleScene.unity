@@ -352,6 +352,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
   health: 0
   grid: {fileID: 0}
+  dir: 1
   attacks: []
 --- !u!1 &519420028
 GameObject:
@@ -4507,7 +4508,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   health: 0
   grid: {fileID: 23341606}
-  attacks: []
+  dir: 1
+  attacks:
+  - {fileID: 11400000, guid: 8b62b4e20aa8f4ff78ced4cbb65fbfc2, type: 2}
   sword: {fileID: 828350964}
 --- !u!212 &1129487357
 SpriteRenderer:
