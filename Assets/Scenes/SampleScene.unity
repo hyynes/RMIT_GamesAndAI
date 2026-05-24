@@ -4511,8 +4511,7 @@ MonoBehaviour:
   grid: {fileID: 23341606}
   dir: 1
   attacks:
-  - {fileID: 11400000, guid: 8b62b4e20aa8f4ff78ced4cbb65fbfc2, type: 2}
-  - {fileID: 11400000, guid: d048f9ec11d5b46cea508595146a680c, type: 2}
+  - {fileID: 11400000, guid: 7278a19b15f80b8468cb41b26052b3c6, type: 2}
   selectedAttack: {fileID: 0}
   isInAttack: 0
   sword: {fileID: 828350964}
