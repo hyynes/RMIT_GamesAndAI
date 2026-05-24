@@ -4511,7 +4511,11 @@ MonoBehaviour:
   dir: 1
   attacks:
   - {fileID: 11400000, guid: 8b62b4e20aa8f4ff78ced4cbb65fbfc2, type: 2}
+  isinAttack: 0
+  isinRangeAttack: 0
   sword: {fileID: 828350964}
+  mA: {fileID: 11400000, guid: 8b62b4e20aa8f4ff78ced4cbb65fbfc2, type: 2}
+  rA: {fileID: 11400000, guid: d048f9ec11d5b46cea508595146a680c, type: 2}
 --- !u!212 &1129487357
 SpriteRenderer:
   serializedVersion: 2

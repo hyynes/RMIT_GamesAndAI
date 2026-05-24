@@ -1,37 +1,45 @@
 using NUnit.Framework;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class Player : Unit
 {
     public bool isinAttack;
+    public bool isinRangeAttack;
+
     public GameObject sword;
     bool hasDoneSomething = false;
+    public MeleeAttack mA;
+    public rangeAttack rA;
 
 
-    GridTile[] fourDirection;
+    Vector2[] fourDirection;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         isinAttack = false;
+        isinRangeAttack = false;
         InitialisePosition();
-        fourDirection = new GridTile[4];
+        fourDirection = new Vector2[4];
         
     }
     
     // Update is called once per frame
     void Update()
     {
-        MeleeAttack mA = new MeleeAttack();
+        //MeleeAttack mA = new MeleeAttack();
 
         //commenceAttack();
+        // activating melee attack
         if(Input.GetKeyDown("1") && isinAttack == false)
         {
             fourDirection = mA.showAttackRange(currentPosition,grid);
-            foreach(GridTile direction in fourDirection)
+            Debug.Log("Current Position: " + currentPosition.worldPosition);
+            foreach(Vector2 direction in fourDirection)
             {
-               Debug.Log("Available attack"+ direction.worldPosition);
+               Debug.Log("Available attack"+ direction);
             }
             isinAttack = true;
         }
@@ -39,35 +47,70 @@ public class Player : Unit
             {
                 commenceAttack(E_Direction.Up, fourDirection[0]);
                 isinAttack = false;
-                fourDirection = new GridTile[4];
-                mA.effectRange = null;
+                fourDirection = null;
+                mA.effectRange.Clear();
             }
             else if (Input.GetKeyDown(KeyCode.DownArrow) && isinAttack == true)
             {
                 commenceAttack(E_Direction.Down, fourDirection[1]);
                 isinAttack = false;
-                fourDirection = new GridTile[4];
-                mA.effectRange = null;
-
+                fourDirection = null;
+                mA.effectRange.Clear();
             }
             else if (Input.GetKeyDown(KeyCode.RightArrow) && isinAttack == true)
             {
                 commenceAttack(E_Direction.Right, fourDirection[2]);
                 isinAttack = false;
-                fourDirection = new GridTile[4];
-                mA.effectRange = null;
+                fourDirection = null;
+                mA.effectRange.Clear();
 
             }
             else if (Input.GetKeyDown(KeyCode.LeftArrow) && isinAttack == true)
             {
                 commenceAttack(E_Direction.Left, fourDirection[3]);
                 isinAttack = false;
-                fourDirection = new GridTile[4];
-                mA.effectRange= null;
+                fourDirection = null;
+                mA.effectRange.Clear();
+            }    
+
+        // for range attack
+        if(Input.GetKeyDown("2"))
+        {
+            fourDirection = rA.showAttackRange(currentPosition,grid);
+            isinRangeAttack = true;
+        }
+        if(Input.GetKeyDown(KeyCode.UpArrow) && isinRangeAttack == true)
+            {
+                shoot(E_Direction.Up, fourDirection[0]);
+                isinRangeAttack = false;
+                fourDirection = null;
+                mA.effectRange.Clear();
             }
-            
-        
-    
+            else if (Input.GetKeyDown(KeyCode.DownArrow) && isinRangeAttack == true)
+            {
+                shoot(E_Direction.Down, fourDirection[1]);
+                isinRangeAttack = false;
+                fourDirection = null;
+                mA.effectRange.Clear();
+            }
+            else if (Input.GetKeyDown(KeyCode.RightArrow) && isinRangeAttack == true)
+            {
+                shoot(E_Direction.Right, fourDirection[2]);
+                isinRangeAttack = false;
+                fourDirection = null;
+                mA.effectRange.Clear();
+
+            }
+            else if (Input.GetKeyDown(KeyCode.LeftArrow) && isinRangeAttack == true)
+            {
+                shoot(E_Direction.Left, fourDirection[3]);
+                isinRangeAttack = false;
+                fourDirection = null;
+                mA.effectRange.Clear();
+
+            }
+
+        // Activating range attacks
         ProcessAction();
     }
 
@@ -111,10 +154,16 @@ public class Player : Unit
         return false;
     }
     
-    public bool commenceAttack(E_Direction direction, GridTile attackSpot)
+    public bool commenceAttack(E_Direction direction, Vector2 attackSpot)
     {
-        MeleeAttack mA = new MeleeAttack();
+        //MeleeAttack mA = new MeleeAttack();
         mA.sweep(direction, attackSpot, grid);
+        return true;
+    }
+
+    public bool shoot(E_Direction direction, Vector2 attackSpot)
+    {
+        rA.shoot(grid, attackSpot, direction);
         return true;
     }
 

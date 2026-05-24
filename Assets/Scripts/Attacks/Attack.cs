@@ -36,8 +36,5 @@ public class Attack : ScriptableObject
             }
         }
     }
-     public virtual GridTile[] showAttackRange(GridTile currentPosition, Grid currenGrid)
-    {
-        return new GridTile[0];
-    } 
+    public virtual Vector2[] showAttackRange(GridTile currentPosition , Grid currentGrid){return null;}
 }
