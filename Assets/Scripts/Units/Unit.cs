@@ -8,6 +8,7 @@ public abstract class Unit : MonoBehaviour
     public Grid grid;
     public E_Direction dir = E_Direction.Down;
     public List<Attack> attacks;
+    [HideInInspector] public Attack selectedAttack;
 
     public abstract void ProcessAction();
 

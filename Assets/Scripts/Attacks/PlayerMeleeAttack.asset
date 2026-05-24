@@ -12,5 +12,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6055258019c3543adb47c7967f9f6a82, type: 3}
   m_Name: PlayerMeleeAttack
   m_EditorClassIdentifier: Assembly-CSharp::MeleeAttack
-  grid: {fileID: 0}
-  attackState: 2
+  patterns:
+  - pattern:
+    - {x: -1, y: 1}
+    - {x: 0, y: 1}
+    - {x: 1, y: 1}
+  - pattern:
+    - {x: -1, y: -1}
+    - {x: 0, y: -1}
+    - {x: 1, y: -1}
+  - pattern:
+    - {x: -1, y: 1}
+    - {x: -1, y: 0}
+    - {x: -1, y: 1}
+  - pattern:
+    - {x: 1, y: -1}
+    - {x: 1, y: 0}
+    - {x: 1, y: 1}
+  attackState: 0
+  isOmnidirectional: 0

@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class smashAttack
+public class SmashAttack
 {
     
 }

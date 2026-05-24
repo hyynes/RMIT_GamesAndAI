@@ -9,6 +9,11 @@ public class Enemy : Unit
         InitialisePosition();
     }
 
+    // this method will decide class children behaviour; not sure about parameters but we can add more on if needed
+    public virtual void SelectAction()
+    {
+    }
+
     public override void ProcessAction()
     {
         Vector2 movement = new Vector2(transform.position.x, transform.position.y - 1);

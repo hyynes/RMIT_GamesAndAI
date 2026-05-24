@@ -9,6 +9,7 @@ public enum E_Direction
     Right
 }
 
+// might not use this later on depending on implementation (this was just a ballpark idea tbh)
 public enum E_AttackState
 {
     Inactive,
@@ -16,17 +17,63 @@ public enum E_AttackState
     Attacking
 }
 
+
 [System.Serializable]
 public class Attack : ScriptableObject
 {
     //public Grid grid;
-
-    public List<GridTile> effectRange = new List<GridTile>();
+    
+    public List<AttackPattern> patterns = new List<AttackPattern>();
     public E_AttackState attackState = E_AttackState.Inactive;
 
-    public virtual List<GridTile> getAreaOfEffect(E_Direction dir, List<Vector2Int> pattern) { return null; }
+    // this bool determines if the attack's range is dependent on the direction it faces or not
+    public bool isOmnidirectional = false;
+    
+    // this method returns a list of gridtiles that will be affected by the attack
+    // assume patterns[0] = up, patterns[1] = down, patterns[2] = left, patterns[3] = right
+    public List<GridTile> getAreaOfEffect(E_Direction dir, Grid grid, GridTile parentPosition)
+    {
+        List<GridTile> effectRange = new List<GridTile>();
+        List<Vector2Int> pattern = null;
+        
+        if (isOmnidirectional)
+        {
+            pattern = patterns[0].pattern;
+        }
+        else
+        {
+            if (dir == E_Direction.Up)
+            {
+                pattern = patterns[0].pattern;
+            }
+            else if (dir == E_Direction.Down)
+            {
+                pattern = patterns[1].pattern;
+            }
+            else if (dir == E_Direction.Left)
+            {
+                pattern = patterns[2].pattern;
+            }
+            else if (dir == E_Direction.Right)
+            {
+                pattern = patterns[3].pattern;
+            }   
+        }
 
-    public void executeAttack()
+        foreach (Vector2Int v in pattern)
+        {
+            int x = parentPosition.gridX + v.x;
+            int y = parentPosition.gridY + v.y;
+            
+            Debug.Log("parentPosition x is " + parentPosition.gridX + ", y is " + parentPosition.gridY);
+            Debug.Log("x is " + x +  ", y is " + y);
+            effectRange.Add(grid.NodeFromWorldPoint(new Vector2(x, y)));
+        }
+        
+        return effectRange;
+    }
+
+    public void executeAttack(List<GridTile> effectRange)
     {
         foreach (GridTile t in effectRange)
         {
