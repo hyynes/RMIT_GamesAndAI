@@ -1,30 +1,71 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 public abstract class Unit : MonoBehaviour
 {
-    public GridTile currentPosition;
+    public Gr_Tile currentPosition;
     public int health;
-    public Grid grid;
+    [FormerlySerializedAs("grid")] public Gr_Grid grGrid;
     public E_Direction dir = E_Direction.Down;
     public List<Attack> attacks;
-    [HideInInspector] public Attack selectedAttack;
+    public bool bSelectingAttack = false;
 
     public abstract void ProcessAction();
 
     public void InitialisePosition()
     {
-        currentPosition = new GridTile(true, new Vector2(transform.position.x, transform.position.y), (int)transform.position.x, (int)transform.position.y);
-        currentPosition.SetOccupant(this);
-        grid = FindObjectOfType<Grid>();
+        // Get the existing tile from the grid
+        currentPosition = grGrid.NodeFromWorldPoint(transform.position);
+        
+        if (currentPosition != null && currentPosition.walkable)
+        {
+            currentPosition.SetOccupant(this);
+            Debug.Log($"{this.name} initialized at grid position ({currentPosition.gridX}, {currentPosition.gridY})");
+            Debug.Log($"World position: {currentPosition.worldPosition}");
+        }
+        else
+        {
+            Debug.LogError($"{this.name} failed to initialize at position {transform.position}");
+        }
+        // grGrid = FindObjectOfType<Gr_Grid>();
     }
     
-    public void Move(Vector2 direction)
+    public void Move(Vector2 newWorldPosition)
     {
-        currentPosition.UpdateGridPosition(direction);
-        currentPosition.SetOccupant(null);
-        transform.position = new Vector3(currentPosition.gridX, currentPosition.gridY,transform.position.z);
-        grid.NodeFromWorldPoint(transform.position).SetOccupant(this);
+        // Clear occupant from current tile
+        if (currentPosition != null)
+        {
+            currentPosition.SetOccupant(null);
+        }
+    
+        // Get the new tile from the grid (NOT create a new one)
+        Gr_Tile newTile = grGrid.NodeFromWorldPoint(newWorldPosition);
+    
+        if (newTile != null && newTile.walkable)
+        {
+            // Update position to the existing grid tile
+            currentPosition = newTile;
+            
+            Vector3 newPosition = currentPosition.worldPosition;
+            newPosition.z = transform.position.z; // Keep the original Z value
+            transform.position = newPosition;
+            
+            currentPosition.SetOccupant(this);
+            Debug.Log($"{this} moved to ({currentPosition.gridX}, {currentPosition.gridY})");
+        }
+        else
+        {
+            Debug.LogError($"Cannot move to {newWorldPosition} - tile not walkable or doesn't exist");
+            // Revert: put the occupant back on the old tile
+            if (currentPosition != null)
+            {
+                currentPosition.SetOccupant(this);
+            }
+        }
+        // grGrid.NodeFromWorldPoint(transform.position).SetOccupant(this);
+        // Debug.Log(this + " is now at (" + currentPosition.gridX + ", " + currentPosition.gridY + ")");
+        // Debug.Log(this + " is now at (" + grGrid.NodeFromWorldPoint(transform.position).gridX + ", " + grGrid.NodeFromWorldPoint(transform.position).gridY + ")");
     }
 
     public void TakeDamage()

@@ -1,7 +1,7 @@
 using JetBrains.Annotations;
 using UnityEngine;
 
-public class GridTile
+public class Gr_Tile
 {
     // Can the node be reached (ie, no obstacle)
     public bool walkable;
@@ -14,7 +14,7 @@ public class GridTile
     public int gridY;
     [CanBeNull] public Unit occupant;
     
-    public GridTile()
+    public Gr_Tile()
     {
         walkable = false;
         worldPosition = Vector2.zero;
@@ -23,7 +23,7 @@ public class GridTile
         occupant = null;
     }
     
-    public GridTile(bool _walkable, Vector2 _worldPos, int _gridX, int _gridY, float _cost = 0)
+    public Gr_Tile(bool _walkable, Vector2 _worldPos, int _gridX, int _gridY, float _cost = 0)
     {
         walkable = _walkable;
         worldPosition = _worldPos;

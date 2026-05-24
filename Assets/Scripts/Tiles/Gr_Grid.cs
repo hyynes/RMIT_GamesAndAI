@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
-public class Grid : MonoBehaviour
+public class Gr_Grid : MonoBehaviour
 {
     public bool displayGridGizmos;
     public LayerMask unwalkableMask;
@@ -14,7 +14,7 @@ public class Grid : MonoBehaviour
     public Vector2 gridWorldSize;
     public float gridSize; 
     
-    GridTile[,] grid;
+    Gr_Tile[,] grid;
     float nodeDiameter;
     int gridSizeX, gridSizeY;
     
@@ -29,7 +29,7 @@ public class Grid : MonoBehaviour
     
     public void CreateGrid()
     {
-        grid = new GridTile[gridSizeX, gridSizeY];
+        grid = new Gr_Tile[gridSizeX, gridSizeY];
         
         Vector2 worldBottomLeft = (Vector2)transform.position - Vector2.right * gridWorldSize.x / 2 - Vector2.up * gridWorldSize.y / 2;
         
@@ -42,7 +42,7 @@ public class Grid : MonoBehaviour
                 // NEW: Check walkability using tilemap
                 bool walkable = IsTileWalkable(worldPoint);
                 
-                grid[x, y] = new GridTile(walkable, worldPoint, x, y);
+                grid[x, y] = new Gr_Tile(walkable, worldPoint, x, y);
             }
         }
     }
@@ -66,9 +66,9 @@ public class Grid : MonoBehaviour
         return false;
     }
     
-    public List<GridTile> GetNeighbours(GridTile node, bool includeDiagonalNeighbours = true)
+    public List<Gr_Tile> GetNeighbours(Gr_Tile node, bool includeDiagonalNeighbours = true)
     {
-        List<GridTile> neighbours = new List<GridTile>();
+        List<Gr_Tile> neighbours = new List<Gr_Tile>();
         
         // Cardinal directions (always included)
         // Left
@@ -126,7 +126,7 @@ public class Grid : MonoBehaviour
         return neighbours;
     }
     
-    public GridTile NodeFromWorldPoint(Vector2 worldPosition)
+    public Gr_Tile NodeFromWorldPoint(Vector2 worldPosition)
     {
         float percentX = (worldPosition.x + gridWorldSize.x / 2) / gridWorldSize.x;
         float percentY = (worldPosition.y + gridWorldSize.y / 2) / gridWorldSize.y;
@@ -142,9 +142,18 @@ public class Grid : MonoBehaviour
     {
         return x >= 0 && x < gridSizeX && y >= 0 && y < gridSizeY;
     }
-
+    
+    public Gr_Tile GetTileAtGridPosition(int gridX, int gridY)
+    {
+        if (gridX >= 0 && gridX < gridSizeX && gridY >= 0 && gridY < gridSizeY)
+        {
+            return grid[gridX, gridY];
+        }
+        return null;
+    }
+    
     // idk how to implement this yet
-    public void UpdateGridTileOnAttack(List<GridTile> gridTiles)
+    public void UpdateGridTileOnAttack(List<Gr_Tile> gridTiles)
     {
         
     }
@@ -177,7 +186,7 @@ public class Grid : MonoBehaviour
         
         if (grid != null && displayGridGizmos)
         {
-            foreach (GridTile n in grid)
+            foreach (Gr_Tile n in grid)
             {
                 if (n == null) continue;
                 

@@ -1,33 +1,79 @@
-using System.Collections.Generic;
+using System;
 using NUnit.Framework;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Serialization;
 
 public class Player : Unit
 {
-    public bool isInAttack;
-
     public GameObject sword;
-    private bool hasDoneSomething = false;
+    bool hasDoneSomething = false;
+
+
+    Gr_Tile[] fourDirection;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        isInAttack = false;
         InitialisePosition();
+        // Debug.Log("Player's position = (" + currentPosition.gridX + ", " + currentPosition.gridY + ")");
+        fourDirection = new Gr_Tile[4];
+        
     }
     
     // Update is called once per frame
     void Update()
     {
-        AttemptSelectAttack();
+        // MeleeAttack mA = new MeleeAttack();
+
+        //commenceAttack();
+        // if(Input.GetKeyDown("1") && isinAttack == false)
+        // {
+        //     Debug.Log("Trying to Melee");
+        //     fourDirection = mA.showAttackRange(currentPosition,grGrid);
+        //     foreach(Gr_Tile direction in fourDirection)
+        //     {
+        //        Debug.Log("Available attack"+ direction.worldPosition);
+        //     }
+        //     isinAttack = true;
+        // }
+        // if(Input.GetKeyDown(KeyCode.UpArrow) && isinAttack == true)
+        //     {
+        //         commenceAttack(E_Direction.Up, fourDirection[0]);
+        //         isinAttack = false;
+        //         fourDirection = new Gr_Tile[4];
+        //         mA.effectRange = null;
+        //     }
+        //     else if (Input.GetKeyDown(KeyCode.DownArrow) && isinAttack == true)
+        //     {
+        //         commenceAttack(E_Direction.Down, fourDirection[1]);
+        //         isinAttack = false;
+        //         fourDirection = new Gr_Tile[4];
+        //         mA.effectRange = null;
+        //
+        //     }
+        //     else if (Input.GetKeyDown(KeyCode.RightArrow) && isinAttack == true)
+        //     {
+        //         commenceAttack(E_Direction.Right, fourDirection[2]);
+        //         isinAttack = false;
+        //         fourDirection = new Gr_Tile[4];
+        //         mA.effectRange = null;
+        //
+        //     }
+        //     else if (Input.GetKeyDown(KeyCode.LeftArrow) && isinAttack == true)
+        //     {
+        //         commenceAttack(E_Direction.Left, fourDirection[3]);
+        //         isinAttack = false;
+        //         fourDirection = new Gr_Tile[4];
+        //         mA.effectRange= null;
+        //     }
+        
         ProcessAction();
     }
 
     public override void ProcessAction()
     {
-        hasDoneSomething = ProcessMovement() || ProcessAttack();
+        hasDoneSomething = ProcessMovement();
 
         if (hasDoneSomething)
         {
@@ -35,96 +81,123 @@ public class Player : Unit
         }
     }
 
-    public bool ProcessAttack()
-    {
-        if (!isInAttack)
-            return false;
-
-        List<GridTile> effectRange = null;
-        
-        if (Input.GetKeyDown(KeyCode.UpArrow))
-        {
-            effectRange = selectedAttack.getAreaOfEffect(E_Direction.Up, grid, currentPosition);
-        }
-        else if (Input.GetKeyDown(KeyCode.DownArrow))
-        {
-            effectRange = selectedAttack.getAreaOfEffect(E_Direction.Down, grid, currentPosition);
-        }
-        else if (Input.GetKeyDown(KeyCode.LeftArrow))
-        {
-            effectRange = selectedAttack.getAreaOfEffect(E_Direction.Left, grid, currentPosition);
-        }
-        else if (Input.GetKeyDown(KeyCode.RightArrow))
-        {
-            effectRange = selectedAttack.getAreaOfEffect(E_Direction.Right, grid, currentPosition);
-        }
-
-        if (effectRange != null)
-        {
-            Debug.Log("b");
-            selectedAttack.executeAttack(effectRange);
-            selectedAttack = null;
-            isInAttack = false;
-            return true;
-        }
-        
-        return false;
-    }
-    
-    private void AttemptSelectAttack()
-    {
-        // this is not good method invocation, should probably add a cancel selection in this if statement
-        if (isInAttack)
-            return;
-        
-        // attacks[0] should be melee attack, attacks[1] should be ranged attack, etc.
-        if(Input.GetKeyDown("1"))
-        {
-            selectedAttack = attacks[0];
-        }
-        else if(Input.GetKeyDown("2"))
-        {
-            selectedAttack = attacks[1];
-        }
-
-        if (selectedAttack != null)
-        {
-            // idk what this does - danny
-            isInAttack = true;
-            selectedAttack.showAttackRange(currentPosition, grid);   
-        }
-    }
-
     public bool ProcessMovement()
     {
-        if (isInAttack)
-            return false;
-        
         Vector2? movement = null;
-        
-        if (Input.GetKeyDown(KeyCode.W))
+        if (Input.GetKeyDown("w") && !bSelectingAttack)
         {
             movement = new Vector2(transform.position.x, transform.position.y + 1);
         }
-        else if (Input.GetKeyDown(KeyCode.A))
+        
+        if (Input.GetKeyDown("a") && !bSelectingAttack)
         {
             movement = new Vector2(transform.position.x - 1, transform.position.y);
         }
-        else if (Input.GetKeyDown(KeyCode.S))
+        
+        if (Input.GetKeyDown("s") && !bSelectingAttack)
         {
             movement = new Vector2(transform.position.x, transform.position.y - 1);
         }
-        else if (Input.GetKeyDown(KeyCode.D))
+        
+        if (Input.GetKeyDown("d") && !bSelectingAttack)
         {
             movement = new Vector2(transform.position.x + 1, transform.position.y);
         }
 
-        if (movement.HasValue && grid.IsTileWalkable(movement.Value))
+        if (movement.HasValue && grGrid.IsTileWalkable(movement.Value))
         {
             Move(movement.Value);
+            Debug.Log("Player's position = (" + currentPosition.gridX + ", " + currentPosition.gridY + ")");
             return true;
         }
 
         return false;
     }
+    
+    public bool commenceAttack(E_Direction direction, Gr_Tile attackSpot)
+    {
+        
+        return true;
+    }
+
+    /*
+    public void sweepAttack(GridTile[] availableDirection, MeleeAttack mA)
+    {
+        //GridTile[] ranges = showAttackRange(currentPosition, currentBody);
+
+         // horizontal sweep 
+        if(Input.GetKeyDown(KeyCode.UpArrow)&& isAttack)
+        {
+            Debug.Log("Sweep Left: " +new Vector2(availableDirection[0].gridX+1, availableDirection[0].gridY));
+            Debug.Log("Sweep Right: " + new Vector2(availableDirection[0].gridX-1, availableDirection[0].gridY));
+            //Debug.DrawLine( rangeTop,new Vector3(rangeTop.x-1, rangeTop.y, currentBody.position.z), Color.green, 10.0f);
+            //Debug.DrawLine( rangeTop,new Vector3(rangeTop.x+1, rangeTop.y, currentBody.position.z), Color.green, 10.0f);
+            mA.effectRange.Add(grid.NodeFromWorldPoint(new Vector2(availableDirection[0].gridX-1, availableDirection[0].gridY)));
+            mA.effectRange.Add(grid.NodeFromWorldPoint(new Vector2(availableDirection[0].gridX+1, availableDirection[0].gridY)));
+            mA.effectRange.Add(grid.NodeFromWorldPoint(new Vector2(availableDirection[0].gridX, availableDirection[0].gridY)));
+            Debug.Log("Added ranges");
+            foreach(GridTile tile in mA.effectRange)
+            {
+                Debug.Log("Effected:" + tile);
+            }
+            // Marking effected tiles: to be implemented 
+            isAttack = false;
+        }
+        else if(Input.GetKeyDown(KeyCode.DownArrow) && isAttack)
+        {
+            Debug.Log("Sweep Left: " +new Vector2(availableDirection[1].gridX+1, availableDirection[1].gridY));
+            Debug.Log("Sweep Right: " + new Vector2(availableDirection[1].gridX-1, availableDirection[1].gridY));
+            //Debug.DrawLine( rangeTop,new Vector3(rangeTop.x-1, rangeTop.y, currentBody.position.z), Color.green, 10.0f);
+            //Debug.DrawLine( rangeTop,new Vector3(rangeTop.x+1, rangeTop.y, currentBody.position.z), Color.green, 10.0f);
+            mA.effectRange.Add(grid.NodeFromWorldPoint(new Vector2(availableDirection[1].gridX-1, availableDirection[1].gridY)));
+            mA.effectRange.Add(grid.NodeFromWorldPoint(new Vector2(availableDirection[1].gridX+1, availableDirection[1].gridY)));
+            mA.effectRange.Add(grid.NodeFromWorldPoint(new Vector2(availableDirection[1].gridX, availableDirection[1].gridY)));
+            Debug.Log("Added ranges");
+            foreach(GridTile tile in mA.effectRange)
+            {
+                Debug.Log("Effected:" + tile);
+            }
+            isAttack = false;
+        }
+        // vertical sweep
+        else if(Input.GetKeyDown(KeyCode.RightArrow) && isAttack)
+        {
+            Debug.Log("Sweep Top: " +new Vector2(availableDirection[2].gridX, availableDirection[2].gridY+1));
+            Debug.Log("Sweep Bottom: " + new Vector2(availableDirection[2].gridX, availableDirection[2].gridY-1));
+            //Debug.DrawLine( rangeTop,new Vector3(rangeTop.x-1, rangeTop.y, currentBody.position.z), Color.green, 10.0f);
+            //Debug.DrawLine( rangeTop,new Vector3(rangeTop.x+1, rangeTop.y, currentBody.position.z), Color.green, 10.0f);
+            mA.effectRange.Add(grid.NodeFromWorldPoint(new Vector2(availableDirection[2].gridX, availableDirection[2].gridY)));
+            mA.effectRange.Add(grid.NodeFromWorldPoint(new Vector2(availableDirection[2].gridX, availableDirection[2].gridY+1)));
+            mA.effectRange.Add(grid.NodeFromWorldPoint(new Vector2(availableDirection[2].gridX, availableDirection[2].gridY-1)));
+            Debug.Log("Added ranges");
+            foreach(GridTile tile in mA.effectRange)
+            {
+                Debug.Log("Effected:" + tile);
+            }
+            isAttack = false;
+        }
+        else if(Input.GetKeyDown(KeyCode.LeftArrow) && isAttack)
+        {
+            Debug.Log("Sweep Top: " +new Vector2(availableDirection[3].gridX, availableDirection[3].gridY+1));
+            Debug.Log("Sweep Bottom: " + new Vector2(availableDirection[3].gridX, availableDirection[3].gridY-1));
+            //Debug.DrawLine( rangeTop,new Vector3(rangeTop.x-1, rangeTop.y, currentBody.position.z), Color.green, 10.0f);
+            //Debug.DrawLine( rangeTop,new Vector3(rangeTop.x+1, rangeTop.y, currentBody.position.z), Color.green, 10.0f);
+            mA.effectRange.Add(grid.NodeFromWorldPoint(new Vector2(availableDirection[3].gridX, availableDirection[3].gridY)));
+            mA.effectRange.Add(grid.NodeFromWorldPoint(new Vector2(availableDirection[3].gridX, availableDirection[3].gridY+1)));
+            mA.effectRange.Add(grid.NodeFromWorldPoint(new Vector2(availableDirection[3].gridX, availableDirection[3].gridY-1)));
+            Debug.Log("Added ranges");
+            foreach(GridTile tile in mA.effectRange)
+            {
+                Debug.Log("Effected:" + tile);
+            }
+            isAttack = false;
+        }
+        else
+        {
+            Debug.Log("Nothing is pressed");
+           //return;
+        }
+        //return false;
+    }*/
+
 }

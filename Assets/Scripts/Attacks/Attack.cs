@@ -9,31 +9,27 @@ public enum E_Direction
     Right
 }
 
-// might not use this later on depending on implementation (this was just a ballpark idea tbh)
-public enum E_AttackState
-{
-    Inactive,
-    Channeling,
-    Attacking
-}
-
-
 [CreateAssetMenu]
 public class Attack : ScriptableObject
 {
     //public Grid grid;
     
     public List<AttackPattern> patterns = new List<AttackPattern>();
-    public E_AttackState attackState = E_AttackState.Inactive;
 
     // this bool determines if the attack's range is dependent on the direction it faces or not
     public bool isOmnidirectional = false;
     
-    // this method returns a list of gridtiles that will be affected by the attack
+    // Drawing variables
+    private bool drawSquares = false;
+    private List<Gr_Tile> currentEffectRange;
+    private Gr_Tile currentAttackerPosition;
+    private E_Direction currentSelectedDirection;
+    
+    // this method returns a list of Gr_Tiles that will be affected by the attack
     // assume patterns[0] = up, patterns[1] = down, patterns[2] = left, patterns[3] = right
-    public List<GridTile> getAreaOfEffect(E_Direction dir, Grid grid, GridTile parentPosition)
+    public List<Gr_Tile> getAreaOfEffect(E_Direction dir, Gr_Grid grGrid, Gr_Tile parentPosition)
     {
-        List<GridTile> effectRange = new List<GridTile>();
+        List<Gr_Tile> effectRange = new List<Gr_Tile>();
         List<Vector2Int> pattern = null;
         
         if (isOmnidirectional)
@@ -65,35 +61,158 @@ public class Attack : ScriptableObject
             int x = parentPosition.gridX + v.x;
             int y = parentPosition.gridY + v.y;
             
-            Debug.Log("parentPosition x is " + parentPosition.gridX + ", y is " + parentPosition.gridY);
             Debug.Log("x is " + x +  ", y is " + y);
-            effectRange.Add(grid.NodeFromWorldPoint(new Vector2(x, y)));
+            Gr_Tile tile = grGrid.GetTileAtGridPosition(x, y);
+            if (tile != null)
+            {
+                effectRange.Add(tile);
+            }
         }
         
         return effectRange;
     }
-
-    public void executeAttack(List<GridTile> effectRange)
+    
+    // Method to show attack range for all directions
+    public void ShowAttackRange(Gr_Tile parentPosition, Gr_Grid grGrid)
     {
-        foreach (GridTile t in effectRange)
+        // Store for persistent drawing
+        currentAttackerPosition = parentPosition;
+        drawSquares = true;
+        
+        Debug.Log("Showing attack range - press direction keys to see affected tiles");
+    }
+    
+    // Method to update and show effect range for a specific direction
+    public void UpdateSelectedDirection(E_Direction direction, Gr_Grid grGrid)
+    {
+        if (!drawSquares) return;
+        
+        currentSelectedDirection = direction;
+        currentEffectRange = getAreaOfEffect(direction, grGrid, currentAttackerPosition);
+    }
+    
+    // Stop drawing
+    public void StopDrawing()
+    {
+        drawSquares = false;
+        currentEffectRange = null;
+        currentAttackerPosition = null;
+    }
+    
+    // Call this in Update from AttackManager to draw persistently
+    public void DrawCurrentAttackRange()
+    {
+        if (!drawSquares || currentAttackerPosition == null) return;
+        
+        float tileSize = 0.9f;
+        Vector3 attackerWorldPos = new Vector3(
+            currentAttackerPosition.worldPosition.x,
+            currentAttackerPosition.worldPosition.y,
+            -1
+        );
+        
+        // Draw all possible attack directions (North, South, East, West)
+        E_Direction[] directions = { E_Direction.Up, E_Direction.Down, E_Direction.Left, E_Direction.Right };
+        Color[] directionColors = { Color.green, Color.green, Color.green, Color.green };
+        
+        for (int i = 0; i < directions.Length; i++)
+        {
+            E_Direction dir = directions[i];
+            List<Gr_Tile> effectRange = getAreaOfEffect(dir, FindObjectOfType<Gr_Grid>(), currentAttackerPosition);
+            
+            bool isSelected = (currentSelectedDirection == dir);
+            Color cubeColor = isSelected ? Color.white : directionColors[i];
+            float cubeSize = isSelected ? tileSize * 1.2f : tileSize;
+            
+            foreach (Gr_Tile tile in effectRange)
+            {
+                if (tile != null)
+                {
+                    Vector3 tileCenter = new Vector3(
+                        tile.worldPosition.x,
+                        tile.worldPosition.y,
+                        -1
+                    );
+                    
+                    // Draw wire cube
+                    DrawWireCube(tileCenter, Vector3.one * cubeSize, cubeColor, 0f);
+                    
+                    // Draw line from attacker to target
+                    Debug.DrawLine(attackerWorldPos, tileCenter, cubeColor, 0f);
+                }
+            }
+        }
+        
+        // Draw selected direction with special highlight
+        if (currentEffectRange != null)
+        {
+            foreach (Gr_Tile tile in currentEffectRange)
+            {
+                if (tile != null)
+                {
+                    Vector3 tileCenter = new Vector3(
+                        tile.worldPosition.x,
+                        tile.worldPosition.y,
+                        -1
+                    );
+                    
+                    // Draw brighter cube for selected attack
+                    DrawWireCube(tileCenter, Vector3.one * (tileSize * 1.1f), Color.green, 0f);
+                    
+                    // Draw cross inside the tile
+                    float crossSize = 0.3f;
+                    Debug.DrawLine(tileCenter - Vector3.right * crossSize, tileCenter + Vector3.right * crossSize, Color.green, 0f);
+                    Debug.DrawLine(tileCenter - Vector3.up * crossSize, tileCenter + Vector3.up * crossSize, Color.green, 0f);
+                }
+            }
+        }
+    }
+
+    public void executeAttack(List<Gr_Tile> effectRange)
+    {
+        foreach (Gr_Tile t in effectRange)
         {
             if (t.occupant != null)
             {
+                Debug.Log("t.occupant = " + t.occupant);
                 t.occupant.TakeDamage();
             }
         }
     }
 
-    public Vector2[] showAttackRange(GridTile currentPosition, Grid currentGrid)
+    private void DrawWireCube(Vector3 center, Vector3 size, Color color, float duration)
     {
-        // 4 locations start blinking and then you have to press wasd to select one of them
-        // marking the available attacking range of the player
-        Debug.Log(currentPosition.worldPosition);
-        Vector2 rangeTop = new Vector2(currentPosition.gridX, currentPosition.gridY+1);
-        Vector2 rangeBottom = new Vector2(currentPosition.gridX, currentPosition.gridY-1);
-        Vector2 rangeRight = new Vector2(currentPosition.gridX+1, currentPosition.gridY);
-        Vector2 rangeLeft = new Vector2(currentPosition.gridX-1, currentPosition.gridY);
-        Vector2[] ranges = new Vector2[] {rangeTop, rangeBottom, rangeRight, rangeLeft};
-        return ranges;
+        Vector3 halfSize = size * 0.5f;
+        
+        // Draw all 12 edges of the cube
+        // Bottom square
+        Debug.DrawLine(center + new Vector3(-halfSize.x, -halfSize.y, -halfSize.z), 
+                       center + new Vector3( halfSize.x, -halfSize.y, -halfSize.z), color, duration);
+        Debug.DrawLine(center + new Vector3( halfSize.x, -halfSize.y, -halfSize.z), 
+                       center + new Vector3( halfSize.x, -halfSize.y,  halfSize.z), color, duration);
+        Debug.DrawLine(center + new Vector3( halfSize.x, -halfSize.y,  halfSize.z), 
+                       center + new Vector3(-halfSize.x, -halfSize.y,  halfSize.z), color, duration);
+        Debug.DrawLine(center + new Vector3(-halfSize.x, -halfSize.y,  halfSize.z), 
+                       center + new Vector3(-halfSize.x, -halfSize.y, -halfSize.z), color, duration);
+        
+        // Top square
+        Debug.DrawLine(center + new Vector3(-halfSize.x,  halfSize.y, -halfSize.z), 
+                       center + new Vector3( halfSize.x,  halfSize.y, -halfSize.z), color, duration);
+        Debug.DrawLine(center + new Vector3( halfSize.x,  halfSize.y, -halfSize.z), 
+                       center + new Vector3( halfSize.x,  halfSize.y,  halfSize.z), color, duration);
+        Debug.DrawLine(center + new Vector3( halfSize.x,  halfSize.y,  halfSize.z), 
+                       center + new Vector3(-halfSize.x,  halfSize.y,  halfSize.z), color, duration);
+        Debug.DrawLine(center + new Vector3(-halfSize.x,  halfSize.y,  halfSize.z), 
+                       center + new Vector3(-halfSize.x,  halfSize.y, -halfSize.z), color, duration);
+        
+        // Vertical lines
+        Debug.DrawLine(center + new Vector3(-halfSize.x, -halfSize.y, -halfSize.z), 
+                       center + new Vector3(-halfSize.x,  halfSize.y, -halfSize.z), color, duration);
+        Debug.DrawLine(center + new Vector3( halfSize.x, -halfSize.y, -halfSize.z), 
+                       center + new Vector3( halfSize.x,  halfSize.y, -halfSize.z), color, duration);
+        Debug.DrawLine(center + new Vector3( halfSize.x, -halfSize.y,  halfSize.z), 
+                       center + new Vector3( halfSize.x,  halfSize.y,  halfSize.z), color, duration);
+        Debug.DrawLine(center + new Vector3(-halfSize.x, -halfSize.y,  halfSize.z), 
+                       center + new Vector3(-halfSize.x,  halfSize.y,  halfSize.z), color, duration);
     }
 }
