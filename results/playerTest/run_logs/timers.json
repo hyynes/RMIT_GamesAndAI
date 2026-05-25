@@ -1,0 +1,47 @@
+{
+    "name": "root",
+    "metadata": {
+        "timer_format_version": "0.1.0",
+        "start_time_seconds": "1779679024",
+        "python_version": "3.10.12 | packaged by Anaconda, Inc. | (main, Jul  5 2023, 19:01:18) [MSC v.1916 64 bit (AMD64)]",
+        "command_line_arguments": "C:\\Users\\Andrew\\miniconda3\\envs\\mlagents\\Scripts\\mlagents-learn playerTest.yaml --run-id=playerTest --timeout-wait 60 --force",
+        "mlagents_version": "1.1.0",
+        "mlagents_envs_version": "1.1.0",
+        "communication_protocol_version": "1.5.0",
+        "pytorch_version": "2.2.2+cpu",
+        "numpy_version": "1.23.5",
+        "end_time_seconds": "1779679062"
+    },
+    "total": 37.74354530009441,
+    "count": 1,
+    "self": 0.010284100193530321,
+    "children": {
+        "run_training.setup": {
+            "total": 0.09897170006297529,
+            "count": 1,
+            "self": 0.09897170006297529
+        },
+        "TrainerController.start_learning": {
+            "total": 37.634289499837905,
+            "count": 1,
+            "self": 0.0004223997239023447,
+            "children": {
+                "TrainerController._reset_env": {
+                    "total": 37.633853500010446,
+                    "count": 1,
+                    "self": 37.633853500010446
+                },
+                "trainer_threads": {
+                    "total": 1.600012183189392e-06,
+                    "count": 1,
+                    "self": 1.600012183189392e-06
+                },
+                "TrainerController._save_models": {
+                    "total": 1.200009137392044e-05,
+                    "count": 1,
+                    "self": 1.200009137392044e-05
+                }
+            }
+        }
+    }
+}

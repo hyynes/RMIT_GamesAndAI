@@ -1,0 +1,73 @@
+{
+    "name": "root",
+    "metadata": {
+        "timer_format_version": "0.1.0",
+        "start_time_seconds": "1779679309",
+        "python_version": "3.10.12 | packaged by Anaconda, Inc. | (main, Jul  5 2023, 19:01:18) [MSC v.1916 64 bit (AMD64)]",
+        "command_line_arguments": "C:\\Users\\Andrew\\miniconda3\\envs\\mlagents\\Scripts\\mlagents-learn playerTest.yaml --run-id=playerTest3",
+        "mlagents_version": "1.1.0",
+        "mlagents_envs_version": "1.1.0",
+        "communication_protocol_version": "1.5.0",
+        "pytorch_version": "2.2.2+cpu",
+        "numpy_version": "1.23.5",
+        "end_time_seconds": "1779679374"
+    },
+    "total": 64.95712519995868,
+    "count": 1,
+    "self": 0.0112572000361979,
+    "children": {
+        "run_training.setup": {
+            "total": 0.1809370000846684,
+            "count": 1,
+            "self": 0.1809370000846684
+        },
+        "TrainerController.start_learning": {
+            "total": 64.76493099983782,
+            "count": 1,
+            "self": 0.0007692999206483364,
+            "children": {
+                "TrainerController._reset_env": {
+                    "total": 12.241493599954993,
+                    "count": 1,
+                    "self": 12.241493599954993
+                },
+                "TrainerController.advance": {
+                    "total": 52.17623069998808,
+                    "count": 1,
+                    "self": 2.5799963623285294e-05,
+                    "children": {
+                        "env_step": {
+                            "total": 52.17620490002446,
+                            "count": 1,
+                            "self": 52.17619669996202,
+                            "children": {
+                                "SubprocessEnvManager._take_step": {
+                                    "total": 8.200062438845634e-06,
+                                    "count": 1,
+                                    "self": 8.200062438845634e-06
+                                }
+                            }
+                        }
+                    }
+                },
+                "trainer_threads": {
+                    "total": 1.600012183189392e-06,
+                    "count": 1,
+                    "self": 1.600012183189392e-06
+                },
+                "TrainerController._save_models": {
+                    "total": 0.34643579996190965,
+                    "count": 1,
+                    "self": 0.03980019991286099,
+                    "children": {
+                        "RLTrainer._checkpoint": {
+                            "total": 0.30663560004904866,
+                            "count": 1,
+                            "self": 0.30663560004904866
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
