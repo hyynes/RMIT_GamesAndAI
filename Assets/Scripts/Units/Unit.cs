@@ -10,6 +10,8 @@ public abstract class Unit : MonoBehaviour
     public E_Direction dir = E_Direction.Down;
     public List<Attack> attacks;
     public bool bSelectingAttack = false;
+
+    public bool bCannotAttackOrMove = false;
     
     public bool bJustAttacked = false;
     public abstract void ProcessAction();

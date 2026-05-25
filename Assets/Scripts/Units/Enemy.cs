@@ -16,8 +16,11 @@ public class Enemy : Unit
 
     public override void ProcessAction()
     {
-        Vector2 movement = new Vector2(transform.position.x, transform.position.y - 1);
-        if (grGrid.IsTileWalkable(movement))
+        if (!bCannotAttackOrMove)
+        {
+            Vector2 movement = new Vector2(transform.position.x, transform.position.y - 1);
+            if (grGrid.IsTileWalkable(movement))
             Move(movement);
+        }
     }
 }

@@ -122,20 +122,27 @@ public class AttackManager : MonoBehaviour
     
     private void ConfirmAttack()
     {
-        if (currentAttack != null)
+        if(currentAttack.delayBeforeAttack > 0)
         {
-            // Get the effect range for the selected direction
-            List<Gr_Tile> effectRange = currentAttack.getAreaOfEffect(selectedDirection, currentGrid, parentUnit.currentPosition);
-            
-            // Execute the attack
-            currentAttack.executeAttack(effectRange);
-            
-            Debug.Log($"Attack executed in direction: {selectedDirection} affecting {effectRange.Count} tiles");
+            currentAttack.delayBeforeAttack = -1 ;
         }
+        else
+        {
+            if (currentAttack != null)
+            {
+                // Get the effect range for the selected direction
+                List<Gr_Tile> effectRange = currentAttack.getAreaOfEffect(selectedDirection, currentGrid, parentUnit.currentPosition);
+            
+                // Execute the attack
+                currentAttack.executeAttack(effectRange);
         
-        CancelAttack();
-        parentUnit.bSelectingAttack = false;
-        parentUnit.bJustAttacked = true;
+                Debug.Log($"Attack executed in direction: {selectedDirection} affecting {effectRange.Count} tiles");
+            }
+        
+            CancelAttack();
+            parentUnit.bSelectingAttack = false;
+            parentUnit.bJustAttacked = true;
+        }
     }
     
     private void CancelAttack()
