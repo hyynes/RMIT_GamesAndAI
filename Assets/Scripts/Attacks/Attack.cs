@@ -23,12 +23,12 @@ public class Attack : ScriptableObject
     private bool drawSquares = false;
     private List<Gr_Tile> currentEffectRange;
     private Gr_Tile currentAttackerPosition;
-    private E_Direction currentSelectedDirection;
+    public E_Direction currentSelectedDirection;
 
-    public int delayBeforeAttack = 0; 
+    /*public int delayBeforeAttack = 0; 
     public int tempDelayBeforeAttack = 0;
     public int cooldownAfterAttack = 0;
-    public int tempCooldownAfterAttack = 0;
+    public int tempCooldownAfterAttack = 0;*/
     
     // this method returns a list of Gr_Tiles that will be affected by the attack
     // assume patterns[0] = up, patterns[1] = down, patterns[2] = left, patterns[3] = right
@@ -78,22 +78,20 @@ public class Attack : ScriptableObject
     }
     
     // Method to show attack range for all directions
-    public void ShowAttackRange(Gr_Tile parentPosition, Gr_Grid grGrid)
+    public void ShowAttackRange()
     {
-        // Store for persistent drawing
-        currentAttackerPosition = parentPosition;
         drawSquares = true;
         
         Debug.Log("Showing attack range - press direction keys to see affected tiles");
     }
     
     // Method to update and show effect range for a specific direction
-    public void UpdateSelectedDirection(E_Direction direction, Gr_Grid grGrid)
+    public void UpdateSelectedDirection(E_Direction direction, Gr_Grid grGrid, Gr_Tile parentPosition)
     {
         if (!drawSquares) return;
         
         currentSelectedDirection = direction;
-        currentEffectRange = getAreaOfEffect(direction, grGrid, currentAttackerPosition);
+        currentEffectRange = getAreaOfEffect(direction, grGrid, parentPosition);
     }
     
     // Stop drawing
@@ -105,14 +103,14 @@ public class Attack : ScriptableObject
     }
     
     // Call this in Update from AttackManager to draw persistently
-    public void DrawCurrentAttackRange()
+    public void DrawCurrentAttackRange(Gr_Tile parentPosition)
     {
-        if (!drawSquares || currentAttackerPosition == null) return;
+        if (!drawSquares) return;
         
         float tileSize = 0.9f;
         Vector3 attackerWorldPos = new Vector3(
-            currentAttackerPosition.worldPosition.x,
-            currentAttackerPosition.worldPosition.y,
+            parentPosition.worldPosition.x,
+            parentPosition.worldPosition.y,
             -1
         );
         
@@ -123,7 +121,7 @@ public class Attack : ScriptableObject
         for (int i = 0; i < directions.Length; i++)
         {
             E_Direction dir = directions[i];
-            List<Gr_Tile> effectRange = getAreaOfEffect(dir, FindObjectOfType<Gr_Grid>(), currentAttackerPosition);
+            List<Gr_Tile> effectRange = getAreaOfEffect(dir, FindObjectOfType<Gr_Grid>(), parentPosition);
             
             bool isSelected = (currentSelectedDirection == dir);
             Color cubeColor = isSelected ? Color.white : directionColors[i];

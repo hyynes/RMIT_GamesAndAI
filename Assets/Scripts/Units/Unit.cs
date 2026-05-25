@@ -6,14 +6,7 @@ public abstract class Unit : MonoBehaviour
 {
     public Gr_Tile currentPosition;
     public int health;
-    [FormerlySerializedAs("grid")] public Gr_Grid grGrid;
-    public E_Direction dir = E_Direction.Down;
-    public List<Attack> attacks;
-    public bool bSelectingAttack = false;
-
-    public bool bCannotAttackOrMove = false;
-    
-    public bool bJustAttacked = false;
+    [HideInInspector] public Gr_Grid grGrid;
     public abstract void ProcessAction();
 
     public void InitialisePosition()
@@ -59,16 +52,11 @@ public abstract class Unit : MonoBehaviour
         }
         else
         {
-            //Debug.LogError($"Cannot move to {newWorldPosition} - tile not walkable or doesn't exist");
-            // Revert: put the occupant back on the old tile
             if (currentPosition != null)
             {
                 currentPosition.SetOccupant(this);
             }
         }
-        // grGrid.NodeFromWorldPoint(transform.position).SetOccupant(this);
-        // Debug.Log(this + " is now at (" + currentPosition.gridX + ", " + currentPosition.gridY + ")");
-        // Debug.Log(this + " is now at (" + grGrid.NodeFromWorldPoint(transform.position).gridX + ", " + grGrid.NodeFromWorldPoint(transform.position).gridY + ")");
     }
 
     public void TakeDamage()
