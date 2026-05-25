@@ -26,7 +26,9 @@ public class Attack : ScriptableObject
     private E_Direction currentSelectedDirection;
 
     public int delayBeforeAttack = 0; 
+    public int tempDelayBeforeAttack = 0;
     public int cooldownAfterAttack = 0;
+    public int tempCooldownAfterAttack = 0;
     
     // this method returns a list of Gr_Tiles that will be affected by the attack
     // assume patterns[0] = up, patterns[1] = down, patterns[2] = left, patterns[3] = right

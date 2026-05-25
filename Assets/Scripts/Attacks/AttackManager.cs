@@ -122,10 +122,12 @@ public class AttackManager : MonoBehaviour
     
     private void ConfirmAttack()
     {
-        if(currentAttack.delayBeforeAttack > 0)
+        // if there is a delay when they are attacking
+        if(currentAttack.tempDelayBeforeAttack > 0)
         {
-            currentAttack.delayBeforeAttack = -1 ;
+            currentAttack.tempDelayBeforeAttack = -1 ;
         }
+        // if there is no delay when they are attacking, perform attack
         else
         {
             if (currentAttack != null)
@@ -142,6 +144,8 @@ public class AttackManager : MonoBehaviour
             CancelAttack();
             parentUnit.bSelectingAttack = false;
             parentUnit.bJustAttacked = true;
+            // reset the delay 
+            currentAttack.tempDelayBeforeAttack = currentAttack.delayBeforeAttack;
         }
     }
     
