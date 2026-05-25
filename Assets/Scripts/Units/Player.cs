@@ -10,6 +10,7 @@ public class Player : Unit
     bool hasDoneSomething = false;
 
 
+
     Gr_Tile[] fourDirection;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -75,14 +76,16 @@ public class Player : Unit
     {
         hasDoneSomething = ProcessMovement();
 
-        if (hasDoneSomething)
+        if (hasDoneSomething || bJustAttacked)
         {
             GameStateManager.instance.ProcessAllEnemyActions();
+            bJustAttacked = false;
         }
     }
 
     public bool ProcessMovement()
     {
+        // for moving the player
         Vector2? movement = null;
         if (Input.GetKeyDown("w") && !bSelectingAttack)
         {
@@ -111,13 +114,9 @@ public class Player : Unit
             return true;
         }
 
+        //
+
         return false;
-    }
-    
-    public bool commenceAttack(E_Direction direction, Gr_Tile attackSpot)
-    {
-        
-        return true;
     }
 
     /*

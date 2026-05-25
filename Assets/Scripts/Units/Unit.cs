@@ -10,7 +10,8 @@ public abstract class Unit : MonoBehaviour
     public E_Direction dir = E_Direction.Down;
     public List<Attack> attacks;
     public bool bSelectingAttack = false;
-
+    
+    public bool bJustAttacked = false;
     public abstract void ProcessAction();
 
     public void InitialisePosition()
@@ -56,7 +57,7 @@ public abstract class Unit : MonoBehaviour
         }
         else
         {
-            Debug.LogError($"Cannot move to {newWorldPosition} - tile not walkable or doesn't exist");
+            //Debug.LogError($"Cannot move to {newWorldPosition} - tile not walkable or doesn't exist");
             // Revert: put the occupant back on the old tile
             if (currentPosition != null)
             {

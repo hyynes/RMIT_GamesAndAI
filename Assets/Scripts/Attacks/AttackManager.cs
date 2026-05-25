@@ -135,6 +135,7 @@ public class AttackManager : MonoBehaviour
         
         CancelAttack();
         parentUnit.bSelectingAttack = false;
+        parentUnit.bJustAttacked = true;
     }
     
     private void CancelAttack()

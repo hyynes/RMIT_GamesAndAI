@@ -41,5 +41,13 @@ public class Gr_Tile
     public void SetOccupant(Unit _occupant)
     {
         occupant = _occupant;
+        if(occupant != null)
+        {
+            this.walkable = false;
+        }
+        else
+        {
+            this.walkable = true;
+        }
     }
 }
