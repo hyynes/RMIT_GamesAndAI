@@ -11,12 +11,14 @@ public abstract class Unit : MonoBehaviour
     [HideInInspector] public Gr_Grid grGrid;
     [HideInInspector] public bool isMoving = false;
     public abstract void ProcessAction();
+    [HideInInspector] public bool isFacingRight = true;
+    [HideInInspector] private SpriteRenderer spriteRenderer;
 
     public void InitialisePosition()
     {
         // Get the existing tile from the grid
         currentPosition = grGrid.NodeFromWorldPoint(transform.position);
-        
+        spriteRenderer = GetComponent<SpriteRenderer>();
         Debug.Log(currentPosition.worldPosition);
         
         if (currentPosition != null && currentPosition.walkable)
@@ -24,7 +26,11 @@ public abstract class Unit : MonoBehaviour
             currentPosition.SetOccupant(this);
         }
     }
-    
+
+    public void Flip()
+    {
+        spriteRenderer.flipX = !isFacingRight;
+    }
     public void Move(Vector2 newWorldPosition)
     {
         // Clear occupant from current tile

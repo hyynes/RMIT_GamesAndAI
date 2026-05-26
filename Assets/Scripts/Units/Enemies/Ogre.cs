@@ -48,8 +48,18 @@ public class Ogre : Enemy
         
         if (offset != null)
         {
+            if (offset.Value.x > 0)
+            {
+                isFacingRight = true;
+            }
+            else if (offset.Value.x < 0)
+            {
+                isFacingRight = false;
+            }
+            
             offset += currentPosition.worldPosition; 
             Move(offset.Value);
+            Flip();
         }
     }
 

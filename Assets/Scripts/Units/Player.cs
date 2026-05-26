@@ -161,6 +161,7 @@ public class Player : Unit
         if (Input.GetKeyDown(KeyCode.A))
         {
             movement = new Vector2(transform.position.x - 1, transform.position.y);
+            isFacingRight = false;
         }
         
         if (Input.GetKeyDown(KeyCode.S))
@@ -171,11 +172,13 @@ public class Player : Unit
         if (Input.GetKeyDown(KeyCode.D))
         {
             movement = new Vector2(transform.position.x + 1, transform.position.y);
+            isFacingRight = true;
         }
 
         if (movement.HasValue && grGrid.IsTileWalkable(movement.Value))
         {
             Move(movement.Value);
+            Flip();
             return true;
         }
 
