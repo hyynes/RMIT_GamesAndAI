@@ -6,42 +6,221 @@ public abstract class Enemy : Unit
 {
     // store a reference to the player here (for fsm behaviours)
     [HideInInspector] public GameObject player;
+    [HideInInspector] public Unit playerRef;
     [HideInInspector] public bool bCannotAttackOrMove = false;
     [HideInInspector] public bool bJustAttacked = false;
-
-    // set this attack in inspector
+    // set these variables in inspector
     public Attack attack;
+    [HideInInspector] public bool isAttacking = false;
+    public int detectionRange; // detection range is how big the square of detection will be
+    
+    List<E_Direction> allDirections = new List<E_Direction>
+    {
+        E_Direction.Down,
+        E_Direction.Left,
+        E_Direction.Right,
+        E_Direction.Up
+    };
+
+    void Update()
+    {
+        if (isAttacking)
+        {
+            attack.DrawCurrentAttackRange(currentPosition);
+        }
+    }
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        grGrid = FindFirstObjectByType<Gr_Grid>();
-        player =  GameObject.FindWithTag("Player");
+        grGrid = FindFirstObjectByType<Gr_Grid>(); 
+        player = GameObject.FindWithTag("Player");
+        playerRef = player.GetComponent<Player>();
+        
+        Debug.Log(player);
         InitialisePosition();
     }
 
     // this method will decide class children behaviour; not sure about parameters but we can add more on if needed (this is basically FSM_State from the previous assignment)
     public abstract void SelectAction();
+    
+    // helper function to get the overall direction to the player
+    public List<E_Direction> GetDirectionToPlayer()
+    {
+        List<E_Direction> possibleDirections = new List<E_Direction>();
 
+        if (player == null)
+            return null;
+
+        Gr_Tile playerPosition = player.GetComponent<Player>().currentPosition;
+
+        // if the enemy is currently below the player
+        if (currentPosition.gridY < playerPosition.gridY)
+        {
+            possibleDirections.Add(E_Direction.Up);
+        }
+
+        if (currentPosition.gridY > playerPosition.gridY)
+        {
+            possibleDirections.Add(E_Direction.Down);
+        }
+        
+        if (currentPosition.gridX < playerPosition.gridX)
+        {
+            possibleDirections.Add(E_Direction.Right);
+        }
+        
+        if (currentPosition.gridX > playerPosition.gridX)
+        {
+            possibleDirections.Add(E_Direction.Left);
+        }
+
+        return possibleDirections;
+    }
+
+    // helper function to see if player is within the enemy's detection range
+    public bool IsPlayerWithinDetectionRange()
+    {
+        Gr_Tile playerPosition = player.GetComponent<Player>().currentPosition;
+        return Mathf.Abs(currentPosition.gridY - playerPosition.gridY) <= detectionRange && Mathf.Abs(currentPosition.gridX - playerPosition.gridX) <= detectionRange;
+    }
+    
+    // helper function to see if the enemy can see the player
+    public bool CanEnemySeePlayer()
+    {
+        Vector2 origin = currentPosition.worldPosition;
+        Vector2 direction = player.GetComponent<Player>().currentPosition.worldPosition - origin;
+        RaycastHit2D hit = Physics2D.Raycast(origin, direction.normalized,
+            direction.magnitude, LayerMask.GetMask("Obstacle"));
+        
+        return hit.collider == null;
+    }
+
+    // helper function which picks a random direction from a list
+    public E_Direction PickRandomDirection(List<E_Direction> possibleDirections)
+    {
+        return possibleDirections[Random.Range(0, possibleDirections.Count)];
+    }
+
+    // helper method to get an offset based on direction
+    public Vector2Int GetDirectionOffset(E_Direction direction)
+    {
+        switch (direction)
+        {
+            case E_Direction.Down:  return new Vector2Int(0, -1);
+            case E_Direction.Up:    return new Vector2Int(0, 1);
+            case E_Direction.Left:  return new Vector2Int(-1, 0);
+            case E_Direction.Right: return new Vector2Int(1, 0);
+            default: return Vector2Int.zero;
+        }
+    }
+
+    // checks if the player is within all directions of the attack
+    public bool IsPlayerWithinAttackRange()
+    {
+        Debug.Log("i am being called");
+        List<Gr_Tile> tiles = new List<Gr_Tile>();
+        
+        if (attack.isOmnidirectional)
+        {
+            tiles = attack.getAreaOfEffect(E_Direction.Up, grGrid, currentPosition);
+            
+            foreach (Gr_Tile gt in tiles)
+            {
+                if (gt.occupant !=null)
+                {
+                    if (gt.occupant.Equals(playerRef))
+                    {
+                        return true;
+                    }
+                }
+            }
+        }
+        else
+        {
+            foreach (E_Direction d in allDirections)
+            {
+                tiles = attack.getAreaOfEffect(d, grGrid, currentPosition);
+                
+                foreach (Gr_Tile gt in tiles)
+                {
+                    if (gt.occupant != null)
+                    {
+                        if (gt.occupant.Equals(playerRef))
+                        {
+                            return true;
+                        }
+                    }
+                }
+            }
+        }
+
+        return false;
+    }
+    
+    // helper method to check if a direction is walkable or not
+    public bool IsDirectionWalkable(E_Direction direction)
+    {
+        Vector2Int offset = GetDirectionOffset(direction);
+
+        int x = currentPosition.gridX + offset.x;
+        int y = currentPosition.gridY + offset.y;
+            
+        Gr_Tile tile = grGrid.GetTileAtGridPosition(x, y);
+
+        if (tile == null)
+            return false;
+
+        return tile.walkable;
+    }
+    
+    // returns a random direction that is walkable
+    public E_Direction? Wander()
+    {
+        List<E_Direction> validDirections = new List<E_Direction>();
+        
+        foreach (E_Direction dir in allDirections)
+        {
+            if (IsDirectionWalkable(dir))
+            {
+                validDirections.Add(dir);
+            }
+        }
+
+        if (validDirections.Count == 0)
+            return null;
+        
+        return PickRandomDirection(validDirections);
+    }
+    
     // this method executes the enemy's attack
     public void PerformAttack(E_Direction direction)
     {
         List<Gr_Tile> effectRange = attack.getAreaOfEffect(direction, grGrid, currentPosition);
         attack.executeAttack(effectRange);
-        bJustAttacked = true;
+        isAttacking = false;
+        attack.StopDrawing();
     }
     
     // this method would call a method in the enemy to update their fsm accordingly (basically fixedupdateevents() from the previous assignment)
     public abstract void UpdateEnemyState();
+
+    public void PrepareAttack(E_Direction direction)
+    {
+        isAttacking = true;
+        attack.UpdateSelectedDirection(direction, grGrid, currentPosition);
+        attack.ShowAttackRange(); 
+    }
     
-    // this method HAS PLACEHOLDER CODE, WILL UPDATE to fsm behaviours
     public override void ProcessAction()
     {
-        if (!bCannotAttackOrMove)
+        // should probably move this to updateenemystate 
+        if (bCannotAttackOrMove)
         {
-            Vector2 movement = new Vector2(transform.position.x, transform.position.y - 1);
-            if (grGrid.IsTileWalkable(movement))
-            Move(movement);
+            return;
         }
+        
+        SelectAction();
+        UpdateEnemyState();
     }
 }

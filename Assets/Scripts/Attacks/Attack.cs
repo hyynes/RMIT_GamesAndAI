@@ -24,11 +24,7 @@ public class Attack : ScriptableObject
     private List<Gr_Tile> currentEffectRange;
     private Gr_Tile currentAttackerPosition;
     public E_Direction currentSelectedDirection;
-
-    /*public int delayBeforeAttack = 0; 
-    public int tempDelayBeforeAttack = 0;
-    public int cooldownAfterAttack = 0;
-    public int tempCooldownAfterAttack = 0;*/
+    
     
     // this method returns a list of Gr_Tiles that will be affected by the attack
     // assume patterns[0] = up, patterns[1] = down, patterns[2] = left, patterns[3] = right
@@ -66,7 +62,6 @@ public class Attack : ScriptableObject
             int x = parentPosition.gridX + v.x;
             int y = parentPosition.gridY + v.y;
             
-            Debug.Log("x is " + x +  ", y is " + y);
             Gr_Tile tile = grGrid.GetTileAtGridPosition(x, y);
             if (tile != null)
             {
@@ -101,6 +96,7 @@ public class Attack : ScriptableObject
         currentEffectRange = null;
         currentAttackerPosition = null;
     }
+    
     
     // Call this in Update from AttackManager to draw persistently
     public void DrawCurrentAttackRange(Gr_Tile parentPosition)
@@ -177,7 +173,6 @@ public class Attack : ScriptableObject
         {
             if (t.occupant != null)
             {
-                Debug.Log("t.occupant = " + t.occupant);
                 t.occupant.TakeDamage();
             }
         }

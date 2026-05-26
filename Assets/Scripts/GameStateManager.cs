@@ -28,10 +28,4 @@ public class GameStateManager : MonoBehaviour
             e.ProcessAction();
         }
     }
-    
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
 }

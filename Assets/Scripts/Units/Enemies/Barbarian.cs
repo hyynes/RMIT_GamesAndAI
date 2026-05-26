@@ -9,16 +9,19 @@ public enum Barbarian_State
 {
     
 }
+
 public class Barbarian : Enemy
 {
+    public Barbarian_State barbarianState;
+    
     // implement these
     public override void SelectAction()
     {
-        throw new System.NotImplementedException();
+        
     }
 
     public override void UpdateEnemyState()
     {
-        throw new System.NotImplementedException();
+        
     }
 }

@@ -23,6 +23,10 @@ public class Gr_Tile
         occupant = null;
     }
     
+    private Vector3Int ToCell()
+    {
+        return new Vector3Int(gridX, gridY, 0);
+    }
     public Gr_Tile(bool _walkable, Vector2 _worldPos, int _gridX, int _gridY, float _cost = 0)
     {
         walkable = _walkable;

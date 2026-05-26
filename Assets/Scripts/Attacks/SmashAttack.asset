@@ -38,5 +38,5 @@ MonoBehaviour:
     - {x: 0, y: -2}
     - {x: 1, y: -2}
     - {x: 2, y: -2}
-  attackState: 0
-  isOmnidirectional: 0
+  isOmnidirectional: 1
+  currentSelectedDirection: 0

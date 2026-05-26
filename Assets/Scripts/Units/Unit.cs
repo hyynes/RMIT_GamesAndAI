@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Serialization;
@@ -5,8 +6,10 @@ using UnityEngine.Serialization;
 public abstract class Unit : MonoBehaviour
 {
     public Gr_Tile currentPosition;
+    [SerializeField] private float moveDuration = 0.2f;
     public int health;
     [HideInInspector] public Gr_Grid grGrid;
+    [HideInInspector] public bool isMoving = false;
     public abstract void ProcessAction();
 
     public void InitialisePosition()
@@ -14,17 +17,12 @@ public abstract class Unit : MonoBehaviour
         // Get the existing tile from the grid
         currentPosition = grGrid.NodeFromWorldPoint(transform.position);
         
+        Debug.Log(currentPosition.worldPosition);
+        
         if (currentPosition != null && currentPosition.walkable)
         {
             currentPosition.SetOccupant(this);
-            Debug.Log($"{this.name} initialized at grid position ({currentPosition.gridX}, {currentPosition.gridY})");
-            Debug.Log($"World position: {currentPosition.worldPosition}");
         }
-        else
-        {
-            Debug.LogError($"{this.name} failed to initialize at position {transform.position}");
-        }
-        // grGrid = FindObjectOfType<Gr_Grid>();
     }
     
     public void Move(Vector2 newWorldPosition)
@@ -42,13 +40,13 @@ public abstract class Unit : MonoBehaviour
         {
             // Update position to the existing grid tile
             currentPosition = newTile;
+            currentPosition.SetOccupant(this);
             
             Vector3 newPosition = currentPosition.worldPosition;
             newPosition.z = transform.position.z; // Keep the original Z value
-            transform.position = newPosition;
+            // transform.position = newPosition;
             
-            currentPosition.SetOccupant(this);
-            Debug.Log($"{this} moved to ({currentPosition.gridX}, {currentPosition.gridY})");
+            StartCoroutine(LerpMove(newPosition));
         }
         else
         {
@@ -57,6 +55,35 @@ public abstract class Unit : MonoBehaviour
                 currentPosition.SetOccupant(this);
             }
         }
+    }
+
+    private IEnumerator LerpMove(Vector3 targetPosition)
+    {
+        isMoving = true;
+
+        Vector3 startPosition = transform.position;
+        float elapsed = 0f;
+
+        while (elapsed < moveDuration)
+        {
+            elapsed += Time.deltaTime;
+
+            float t = elapsed / moveDuration;
+
+            // smooth interpolation
+            transform.position = Vector3.Lerp(
+                startPosition,
+                targetPosition,
+                t
+            );
+
+            yield return null;
+        }
+
+        // ensure exact final position
+        transform.position = targetPosition;
+
+        isMoving = false;
     }
 
     public void TakeDamage()
