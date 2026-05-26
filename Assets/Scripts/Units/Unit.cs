@@ -19,7 +19,6 @@ public abstract class Unit : MonoBehaviour
         // Get the existing tile from the grid
         currentPosition = grGrid.NodeFromWorldPoint(transform.position);
         spriteRenderer = GetComponent<SpriteRenderer>();
-        Debug.Log(currentPosition.worldPosition);
         
         if (currentPosition != null && currentPosition.walkable)
         {

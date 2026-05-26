@@ -11,7 +11,6 @@ public abstract class Enemy : Unit
     [HideInInspector] public bool bJustAttacked = false;
     // set these variables in inspector
     public Attack attack;
-    [HideInInspector] public bool isAttacking = false;
     public int detectionRange; // detection range is how big the square of detection will be
     
     List<E_Direction> allDirections = new List<E_Direction>
@@ -21,14 +20,6 @@ public abstract class Enemy : Unit
         E_Direction.Right,
         E_Direction.Up
     };
-
-    void Update()
-    {
-        if (isAttacking)
-        {
-            attack.DrawCurrentAttackRange(currentPosition);
-        }
-    }
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -193,23 +184,28 @@ public abstract class Enemy : Unit
         return PickRandomDirection(validDirections);
     }
     
-    // this method executes the enemy's attack
+    // this method executes the enemy's attack after being primed
     public void PerformAttack(E_Direction direction)
     {
         List<Gr_Tile> effectRange = attack.getAreaOfEffect(direction, grGrid, currentPosition);
         attack.executeAttack(effectRange);
-        isAttacking = false;
-        attack.StopDrawing();
+        DangerIndicatorManager.instance.RemoveTilesToHighlight(this);
     }
     
     // this method would call a method in the enemy to update their fsm accordingly (basically fixedupdateevents() from the previous assignment)
     public abstract void UpdateEnemyState();
 
+    // this method "primes" the attack to be used
     public void PrepareAttack(E_Direction direction)
     {
-        isAttacking = true;
         attack.UpdateSelectedDirection(direction, grGrid, currentPosition);
-        attack.ShowAttackRange(); 
+        
+        List<Gr_Tile> tilesToHighlight = attack.getAreaOfEffect(direction, grGrid, currentPosition);
+        
+        // adds the current position to highlight tiles, looks nicer imo but can be removed if we want
+        tilesToHighlight.Add(currentPosition);
+        
+        DangerIndicatorManager.instance.SetTilesToHighlight(tilesToHighlight, this);
     }
     
     public override void ProcessAction()

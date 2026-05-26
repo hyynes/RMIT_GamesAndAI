@@ -22,7 +22,6 @@ public class Attack : ScriptableObject
     // Drawing variables
     private bool drawSquares = false;
     private List<Gr_Tile> currentEffectRange;
-    private Gr_Tile currentAttackerPosition;
     public E_Direction currentSelectedDirection;
     
     
@@ -94,9 +93,7 @@ public class Attack : ScriptableObject
     {
         drawSquares = false;
         currentEffectRange = null;
-        currentAttackerPosition = null;
     }
-    
     
     // Call this in Update from AttackManager to draw persistently
     public void DrawCurrentAttackRange(Gr_Tile parentPosition)
@@ -117,7 +114,7 @@ public class Attack : ScriptableObject
         for (int i = 0; i < directions.Length; i++)
         {
             E_Direction dir = directions[i];
-            List<Gr_Tile> effectRange = getAreaOfEffect(dir, FindObjectOfType<Gr_Grid>(), parentPosition);
+            List<Gr_Tile> effectRange = getAreaOfEffect(dir, FindFirstObjectByType<Gr_Grid>(), parentPosition);
             
             bool isSelected = (currentSelectedDirection == dir);
             Color cubeColor = isSelected ? Color.white : directionColors[i];
