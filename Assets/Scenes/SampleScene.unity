@@ -9528,7 +9528,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &1536672866
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9550,8 +9550,8 @@ MonoBehaviour:
   playerRef: {fileID: 0}
   bCannotAttackOrMove: 0
   bJustAttacked: 0
-  attack: {fileID: 0}
-  detectionRange: 0
+  attack: {fileID: 11400000, guid: 7278a19b15f80b8468cb41b26052b3c6, type: 2}
+  detectionRange: 3
   barbarianState: 0
 --- !u!61 &1536672867
 BoxCollider2D:

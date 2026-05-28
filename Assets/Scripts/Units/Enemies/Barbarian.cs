@@ -2,26 +2,149 @@ using UnityEngine;
 
 public enum Barbarian_Event
 {
-    
+    PlayerDetected,
+    PlayerInAttackRange,
+    PlayerEvaded,
+    ExecutedAttack
 }
 
 public enum Barbarian_State
 {
-    
+    Patrol,
+    Chasing,
+    Attacking,
+    Benign
 }
 
 public class Barbarian : Enemy
 {
-    public Barbarian_State barbarianState;
+    public Barbarian_State barbarianState = Barbarian_State.Patrol; 
     
     // implement these
     public override void SelectAction()
     {
-        
+        Vector2? offset = null;
+        if (barbarianState == Barbarian_State.Patrol)
+        {
+            var dir = Wander();
+            
+            if (dir.HasValue)
+            {
+                offset = GetDirectionOffset(dir.Value);
+            }
+        }
+        else if (barbarianState == Barbarian_State.Chasing)
+        {
+            offset = GetDirectionOffset(PickRandomDirection(GetDirectionToPlayer()));
+        }
+        else if (barbarianState == Barbarian_State.Attacking)
+        {
+            PrepareAttack(PickRandomDirection(GetDirectionToPlayer()));
+        }
+        else if (barbarianState == Barbarian_State.Benign) 
+        {
+            PerformAttack(PickRandomDirection(GetDirectionToPlayer()));
+        }
+
+        if (offset != null)
+        {
+            if (offset.Value.x > 0)
+            {
+                isFacingRight = true;
+            }
+            else if (offset.Value.x < 0)
+            {
+                isFacingRight = false;
+            }
+            
+            offset += currentPosition.worldPosition; 
+            Move(offset.Value);
+            Flip();
+        }
+    }
+    
+    private void SetState(Barbarian_State newState)
+    {
+        if (newState != barbarianState)
+        {
+            barbarianState = newState;
+        }
     }
 
     public override void UpdateEnemyState()
     {
-        
+        if (barbarianState == Barbarian_State.Patrol)
+        {
+            if (CanEnemySeePlayer() && IsPlayerWithinDetectionRange())
+            {
+                HandleEvent(Barbarian_Event.PlayerDetected);
+            }
+        }
+        else if (barbarianState == Barbarian_State.Chasing)
+        {
+            if (!CanEnemySeePlayer() || !IsPlayerWithinDetectionRange())
+            {
+                HandleEvent(Barbarian_Event.PlayerEvaded);
+            }
+            else if (IsPlayerWithinAttackRange())
+            {
+                HandleEvent(Barbarian_Event.PlayerInAttackRange);
+            }
+        }
+        else if (barbarianState == Barbarian_State.Attacking)
+        {
+            HandleEvent(Barbarian_Event.ExecutedAttack);
+        }
+        else if (barbarianState == Barbarian_State.Benign)
+        {
+            if (CanEnemySeePlayer() && IsPlayerWithinDetectionRange())
+            {
+                HandleEvent(Barbarian_Event.PlayerDetected);
+            }
+            else
+            {
+                HandleEvent(Barbarian_Event.PlayerEvaded);
+            }
+        }
+    }
+    
+    private void HandleEvent(Barbarian_Event e)
+    {
+        if (barbarianState == Barbarian_State.Patrol)
+        {
+            if (e == Barbarian_Event.PlayerDetected)
+            {
+                SetState(Barbarian_State.Chasing);
+            }
+        }
+        else if (barbarianState == Barbarian_State.Chasing)
+        {
+            if (e == Barbarian_Event.PlayerEvaded)
+            {
+                SetState(Barbarian_State.Patrol);
+            }
+            else if (e == Barbarian_Event.PlayerInAttackRange)
+            {
+                SetState(Barbarian_State.Attacking);
+            }
+        }
+        else if (barbarianState == Barbarian_State.Attacking)
+        {
+            if (e == Barbarian_Event.ExecutedAttack)
+            {
+                SetState(Barbarian_State.Benign);
+            }
+        }
+        else if (barbarianState == Barbarian_State.Benign)
+        {
+            if (e == Barbarian_Event.PlayerDetected)
+            {
+                SetState(Barbarian_State.Chasing);
+            }
+            else if (e == Barbarian_Event.PlayerEvaded)
+            {
+                SetState(Barbarian_State.Patrol);
+            }
+        }
     }
 }
