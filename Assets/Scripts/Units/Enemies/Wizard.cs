@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public enum Wizard_Event
@@ -5,7 +6,10 @@ public enum Wizard_Event
     PlayerDetected,
     PlayerInAttackRange,
     PlayerEvaded,
-    ExecutedAttack
+    ExecutedAttack,
+    // New events for wizard
+    InPlayerAttackingRange,
+    escapedPlayerAttack 
 }
 
 public enum Wizard_State
@@ -13,7 +17,9 @@ public enum Wizard_State
     Patrol,
     Chasing,
     Attacking,
-    Benign
+    Benign,
+    // new state for wizard
+    Fleeing
 }
 
 public class Wizard : Enemy
@@ -52,52 +58,15 @@ public class Wizard : Enemy
         else if(WizardState == Wizard_State.Benign)
         {
             PerformAttack(PickRandomDirection(GetDirectionToPlayer()));
-
         }
-        /*
-        // doing stuff during attacking state or benign state
-        else if(WizardState == Wizard_State.Attacking || WizardState == Wizard_State.Benign)
+
+        // doing stuff in fleeing state
+        else if(WizardState == Wizard_State.Fleeing)
         {
-            
-            Gr_Tile playerPosition = player.GetComponent<Player>().currentPosition;
+            Debug.Log("In fleeing state");
+            Distance = -GetDirectionOffset(PickRandomDirection(GetDirectionToPlayer()));
+        }
 
-            // Get the direction of attack
-            E_Direction? DirectionShoot = null;
-            // prepare to shoot on the top
-            if (currentPosition.gridY < playerPosition.gridY)
-            {
-                DirectionShoot = E_Direction.Up;
-            }
-            // prepare to shoot on the bottom
-            else if (currentPosition.gridY > playerPosition.gridY)
-            {
-                DirectionShoot = E_Direction.Down;
-            }
-            // prepare to shoot on the right
-            else if (currentPosition.gridX < playerPosition.gridX)
-            {
-                DirectionShoot = E_Direction.Right;
-            }
-            // prepare to shoot on the left
-            else if (currentPosition.gridX > playerPosition.gridX)
-            {
-                DirectionShoot = E_Direction.Left;   
-            }
-
-            // Prepare the attack
-            if(WizardState == Wizard_State.Attacking && DirectionShoot.HasValue)
-            {
-                PrepareAttack(DirectionShoot.Value);
-            }
-            // Execute attack
-            else if(WizardState == Wizard_State.Benign && DirectionShoot.HasValue)
-            {
-                PerformAttack(DirectionShoot.Value);
-            }
-        }*/
-
-
-        // UI Movement and sprite flip based on the offset direction
         if (Distance != null)
         {
             if (Distance.Value.x > 0)
@@ -127,15 +96,16 @@ public class Wizard : Enemy
             }
         }
         // If it is in chasing state
-         else if (WizardState == Wizard_State.Chasing)
+        else if (WizardState == Wizard_State.Chasing)
         {
-            if (!CanEnemySeePlayer() || !IsPlayerWithinDetectionRange())
+            if (isNearPlayer())
+            {
+                Debug.Log("Change to fleeing state");
+                HandleEvent(Wizard_Event.PlayerInAttackRange);
+            }
+            else if (!CanEnemySeePlayer() || !IsPlayerWithinDetectionRange())
             {
                 HandleEvent(Wizard_Event.PlayerEvaded);
-            }
-            else if (IsPlayerWithinAttackRange())
-            {
-                HandleEvent(Wizard_Event.PlayerInAttackRange);
             }
         }
         // If it is in attacking state
@@ -146,15 +116,57 @@ public class Wizard : Enemy
         // If it is in benign state
         else if (WizardState == Wizard_State.Benign)
         {
-            if (CanEnemySeePlayer() && IsPlayerWithinDetectionRange())
+            if (CanEnemySeePlayer() && IsPlayerWithinDetectionRange() && isFarfromPlayer())
             {
                 HandleEvent(Wizard_Event.PlayerDetected);
+            }
+            else if(isNearPlayer())
+            {
+                HandleEvent(Wizard_Event.InPlayerAttackingRange);
             }
             else
             {
                 HandleEvent(Wizard_Event.PlayerEvaded);
             }
         }
+        else if (WizardState == Wizard_State.Fleeing)
+        {
+            if(isFarfromPlayer())
+            {
+                HandleEvent(Wizard_Event.escapedPlayerAttack);
+            }
+        }
+    }
+    
+    // Determining whether the enemy is one tile close to the player 
+    public bool isNearPlayer()
+    {
+        Debug.Log("Checking if player is near me");
+        Gr_Tile playerPosition = player.GetComponent<Player>().currentPosition;
+        Debug.Log("Distance X to player: "+ Math.Abs(playerPosition.gridX- currentPosition.gridX));
+        Debug.Log("Distance y axis to player: " + Math.Abs(playerPosition.gridY- currentPosition.gridY));
+
+        if(Math.Abs(playerPosition.gridX- currentPosition.gridX) <= 1 || Math.Abs(playerPosition.gridY- currentPosition.gridY) <= 1 )
+        {
+            Debug.Log("In attacking range");
+            return true;
+        }
+        return false;
+    }
+
+    public bool isFarfromPlayer()
+    {
+        Debug.Log("Checking if player is near me");
+        Gr_Tile playerPosition = player.GetComponent<Player>().currentPosition;
+        Debug.Log("Distance X to player: "+ Math.Abs(playerPosition.gridX- currentPosition.gridX));
+        Debug.Log("Distance y axis to player: " + Math.Abs(playerPosition.gridY- currentPosition.gridY));
+
+        if(Math.Abs(playerPosition.gridX- currentPosition.gridX) > 1 || Math.Abs(playerPosition.gridY- currentPosition.gridY) > 1 )
+        {
+            Debug.Log("For away from range");
+            return true;
+        }
+        return false;
     }
 
     // Changing states by wizard's event as parameter
@@ -173,8 +185,14 @@ public class Wizard : Enemy
         // handle event for chasing
         else if(WizardState == Wizard_State.Chasing)
         {
+            // when they are chasing, if they decided to approach near the player
+            if(WEvent== Wizard_Event.InPlayerAttackingRange)
+            {
+                Debug.Log("Change to fleeing state");
+                WizardState = Wizard_State.Fleeing;
+            }
             // If the wizard can attack the player
-            if(WEvent == Wizard_Event.PlayerInAttackRange)
+            else if(WEvent == Wizard_Event.PlayerInAttackRange)
             {
                 // Go to attacking state
                 WizardState = Wizard_State.Attacking;
@@ -184,7 +202,7 @@ public class Wizard : Enemy
             {
                 // go back to patrolling a random area
                 WizardState = Wizard_State.Patrol;
-            }
+            }            
         }
         // handle event for attacking 
         else if(WizardState == Wizard_State.Attacking)
@@ -199,6 +217,11 @@ public class Wizard : Enemy
         // handle event for benign 
         else if (WizardState == Wizard_State.Benign)
         {
+            // If they are in the player's attacking range
+            if(WEvent== Wizard_Event.InPlayerAttackingRange)
+            {
+                WizardState = Wizard_State.Fleeing;
+            }
             // if the player evades the attack
             if(WEvent == Wizard_Event.PlayerEvaded)
             {
@@ -212,6 +235,14 @@ public class Wizard : Enemy
                 WizardState= Wizard_State.Chasing;
             }
         }
-
+        // state change from fleeing
+        else if(WizardState == Wizard_State.Fleeing)
+        {
+            // if the wizard successfully runs away from the player
+            if(WEvent == Wizard_Event.escapedPlayerAttack)
+            {
+                WizardState = Wizard_State.Chasing;
+            }
+        }
     }
 }
