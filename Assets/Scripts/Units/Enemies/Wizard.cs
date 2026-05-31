@@ -98,10 +98,14 @@ public class Wizard : Enemy
         // If it is in chasing state
         else if (WizardState == Wizard_State.Chasing)
         {
-            if (isNearPlayer())
+            if (IsPlayerWithinAttackRange())
+            {
+                HandleEvent(Wizard_Event.PlayerInAttackRange);
+            }
+            else if (isNearPlayer())
             {
                 Debug.Log("Change to fleeing state");
-                HandleEvent(Wizard_Event.PlayerInAttackRange);
+                HandleEvent(Wizard_Event.InPlayerAttackingRange);
             }
             else if (!CanEnemySeePlayer() || !IsPlayerWithinDetectionRange())
             {
