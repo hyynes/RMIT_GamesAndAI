@@ -150,7 +150,7 @@ public class Wizard : Enemy
         Debug.Log("Distance X to player: "+ Math.Abs(playerPosition.gridX- currentPosition.gridX));
         Debug.Log("Distance y axis to player: " + Math.Abs(playerPosition.gridY- currentPosition.gridY));
 
-        if(Math.Abs(playerPosition.gridX- currentPosition.gridX) <= 1 || Math.Abs(playerPosition.gridY- currentPosition.gridY) <= 1 )
+        if(Math.Abs(playerPosition.gridX- currentPosition.gridX) <= 1 && Math.Abs(playerPosition.gridY- currentPosition.gridY) <= 1 )
         {
             Debug.Log("In attacking range");
             return true;
