@@ -9,6 +9,8 @@ public abstract class Enemy : Unit
     [HideInInspector] public Unit playerRef;
     [HideInInspector] public bool bCannotAttackOrMove = false;
     [HideInInspector] public bool bJustAttacked = false;
+    [HideInInspector] public GameStateManager gsm;
+
     // set these variables in inspector
     public Attack attack;
     public int detectionRange; // detection range is how big the square of detection will be
@@ -27,6 +29,7 @@ public abstract class Enemy : Unit
         grGrid = FindFirstObjectByType<Gr_Grid>(); 
         player = GameObject.FindWithTag("Player");
         playerRef = player.GetComponent<Player>();
+        gsm = GameObject.FindAnyObjectByType<GameStateManager>();
         
         Debug.Log(player);
         InitialisePosition();

@@ -19,6 +19,13 @@ public enum Barbarian_State
 public class Barbarian : Enemy
 {
     public Barbarian_State barbarianState = Barbarian_State.Patrol; 
+
+    void Awake()
+    {
+        health = 2;
+        Debug.Log("Barbarian's current health:" + health);
+    }
+
     
     // implement these
     public override void SelectAction()
@@ -145,6 +152,22 @@ public class Barbarian : Enemy
             {
                 SetState(Barbarian_State.Patrol);
             }
+        }
+    }
+
+    public override void TakeDamage()
+    {
+        //base.TakeDamage();
+        health -= 1;
+        Debug.Log("Barbarian takes damage");
+        Debug.Log("Current health of barbarian: " + health);
+        if(health <= 0)
+        {
+            gsm.RemoveEnemy(this);
+            gameObject.SetActive(false);
+            currentPosition.walkable = true;
+            currentPosition.occupant = null;
+            DangerIndicatorManager.instance.RemoveTilesToHighlight(this);
         }
     }
 }

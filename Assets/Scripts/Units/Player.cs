@@ -18,6 +18,7 @@ public class Player : Unit
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        health = 10 ;
         grGrid = FindFirstObjectByType<Gr_Grid>();
         InitialisePosition();
     }
@@ -183,5 +184,15 @@ public class Player : Unit
         }
 
         return false;
+    }
+
+    public override void TakeDamage()
+    {
+        Debug.Log("Player takes damage");
+        health -=1;
+        if (health <= 0)
+        {
+            Debug.Log("Game Over!");
+        }
     }
 }

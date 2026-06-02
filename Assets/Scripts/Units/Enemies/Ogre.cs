@@ -20,6 +20,11 @@ public enum Ogre_State
 public class Ogre : Enemy
 {
     public Ogre_State ogreState = Ogre_State.Patrol;
+
+    void Awake()
+    {
+        health = 3;
+    }
     
     public override void SelectAction()
     {
@@ -145,6 +150,22 @@ public class Ogre : Enemy
             {
                 SetState(Ogre_State.Patrol);
             }
+        }
+    }
+    public override void TakeDamage()
+    {
+        //base.TakeDamage();
+        health -= 1;
+        Debug.Log("Ogre takes damage");
+        Debug.Log("Current health of Ogre: " + health);
+        if(health <= 0)
+        {
+            gsm.RemoveEnemy(this);
+            gameObject.SetActive(false);
+            currentPosition.walkable = true;
+            currentPosition.occupant = null;
+            DangerIndicatorManager.instance.RemoveTilesToHighlight(this);
+
         }
     }
 }

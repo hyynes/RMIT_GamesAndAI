@@ -11,6 +11,7 @@ public abstract class Unit : MonoBehaviour
     [HideInInspector] public Gr_Grid grGrid;
     [HideInInspector] public bool isMoving = false;
     public abstract void ProcessAction();
+    
     [HideInInspector] public bool isFacingRight = true;
     [HideInInspector] private SpriteRenderer spriteRenderer;
 
@@ -91,8 +92,16 @@ public abstract class Unit : MonoBehaviour
         isMoving = false;
     }
 
-    public void TakeDamage()
+    public virtual void TakeDamage()
     {
         Debug.Log("Take Damage"); 
     }
+    /*
+    public void TakeDamage()
+    {
+        Debug.Log("Take Damage"); 
+    }*/
+
+    
+
 }

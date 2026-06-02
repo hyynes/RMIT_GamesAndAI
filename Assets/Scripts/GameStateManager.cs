@@ -5,7 +5,7 @@ public class GameStateManager : MonoBehaviour
 {
     public static GameStateManager instance { get; private set; }
 
-    public Enemy[] enemies;
+    public List<Enemy> enemies = new List<Enemy>();
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -18,7 +18,20 @@ public class GameStateManager : MonoBehaviour
 
     void GetAllEnemies()
     {
-        enemies = FindObjectsByType<Enemy>(FindObjectsSortMode.None);
+        enemies.AddRange(FindObjectsByType<Enemy>(FindObjectsSortMode.None));
+    }
+
+    public void RemoveEnemy(Enemy enemy)
+    {
+        enemies.Remove(enemy);
+        if(enemies.Count <= 0)
+        {
+            Debug.Log("No enemies remain. Door is open");
+        }
+        else
+        {
+            Debug.Log("Enemies remaining: " + enemies.Count);
+        }
     }
 
     public void ProcessAllEnemyActions()

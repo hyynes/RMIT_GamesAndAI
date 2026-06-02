@@ -50,4 +50,12 @@ public class Gr_Tile
             this.walkable = true;
         }
     }
+
+    public void RemoveOccupant()
+    {
+        if(occupant == null)
+        {
+            this.walkable = true;
+        }
+    }
 }

@@ -25,6 +25,11 @@ public enum Wizard_State
 public class Wizard : Enemy
 {
     public Wizard_State WizardState = Wizard_State.Patrol;
+
+    void Awake()
+    {
+        health = 1;
+    }
     
     // processing actions by state
     public override void SelectAction()
@@ -247,6 +252,21 @@ public class Wizard : Enemy
             {
                 WizardState = Wizard_State.Chasing;
             }
+        }
+    }
+    public override void TakeDamage()
+    {
+        //base.TakeDamage();
+        health -= 1;
+        Debug.Log("Wizard takes damage");
+        Debug.Log("Current health of Wizard: " + health);
+        if(health <= 0)
+        {
+            gsm.RemoveEnemy(this);
+            gameObject.SetActive(false);
+            currentPosition.walkable = true;
+            currentPosition.occupant = null;
+            DangerIndicatorManager.instance.RemoveTilesToHighlight(this);
         }
     }
 }
