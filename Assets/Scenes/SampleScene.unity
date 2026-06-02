@@ -190,7 +190,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!212 &168632734
 SpriteRenderer:
   serializedVersion: 2
@@ -404,7 +404,7 @@ MonoBehaviour:
   bCannotAttackOrMove: 0
   bJustAttacked: 0
   attack: {fileID: 11400000, guid: 6fcd4f2108491482494031b4092a7b2b, type: 2}
-  detectionRange: 3
+  detectionRange: 100
   WizardState: 0
 --- !u!50 &331688545
 Rigidbody2D:
@@ -488,7 +488,7 @@ Transform:
   m_GameObject: {fileID: 331688543}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 4.95546, y: -1.08215, z: -1}
+  m_LocalPosition: {x: 1.5, y: 2.5, z: -1}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2896,7 +2896,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &771201696
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7517,7 +7517,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1471009794
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9719,7 +9719,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1536672866
 MonoBehaviour:
   m_ObjectHideFlags: 0
