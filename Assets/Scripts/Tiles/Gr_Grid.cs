@@ -9,7 +9,9 @@ public class Gr_Grid : MonoBehaviour
     
     [Header("Tilemap References")]
     public Tilemap groundTilemap;      
-    public Tilemap obstacleTilemap;    
+    public Tilemap obstacleTilemap;   
+
+    public Tilemap doorTilemap; 
     
     public Vector2 gridWorldSize;
     public float gridSize; 
@@ -55,6 +57,12 @@ public class Gr_Grid : MonoBehaviour
         if (obstacleTilemap != null && obstacleTilemap.HasTile(cellPosition))
         {
             return false;
+        }
+
+        // check door tilemap
+        if(doorTilemap != null && doorTilemap.HasTile(cellPosition))
+        {
+            return true;
         }
         
         // Check ground tilemap exists
