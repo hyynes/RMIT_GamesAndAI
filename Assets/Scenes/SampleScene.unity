@@ -154,8 +154,10 @@ MonoBehaviour:
     m_Bits: 64
   groundTilemap: {fileID: 1491148930}
   obstacleTilemap: {fileID: 971111336}
-  gridWorldSize: {x: 30, y: 20}
-  gridSize: 0.5
+  doorTilemap: {fileID: 0}
+  groundTile: {fileID: 0}
+  obstacleTile: {fileID: 0}
+  bProcGen: 0
 --- !u!4 &23341607
 Transform:
   m_ObjectHideFlags: 0
@@ -352,13 +354,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Wizard
   moveDuration: 0.2
   health: 0
-  grGrid: {fileID: 0}
   isMoving: 0
   isFacingRight: 1
   player: {fileID: 0}
   playerRef: {fileID: 0}
   bCannotAttackOrMove: 0
   bJustAttacked: 0
+  gsm: {fileID: 0}
   attack: {fileID: 11400000, guid: 6fcd4f2108491482494031b4092a7b2b, type: 2}
   detectionRange: 3
   WizardState: 0
@@ -381,7 +383,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &331688544
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -396,13 +398,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Wizard
   moveDuration: 0.2
   health: 0
-  grGrid: {fileID: 0}
   isMoving: 0
   isFacingRight: 1
   player: {fileID: 0}
   playerRef: {fileID: 0}
   bCannotAttackOrMove: 0
   bJustAttacked: 0
+  gsm: {fileID: 0}
   attack: {fileID: 11400000, guid: 6fcd4f2108491482494031b4092a7b2b, type: 2}
   detectionRange: 100
   WizardState: 0
@@ -2911,13 +2913,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   moveDuration: 0.2
   health: 0
-  grGrid: {fileID: 0}
   isMoving: 0
   isFacingRight: 1
   player: {fileID: 0}
   playerRef: {fileID: 0}
   bCannotAttackOrMove: 0
   bJustAttacked: 0
+  gsm: {fileID: 0}
   attack: {fileID: 11400000, guid: 7fec57e7c8b8b46529425dc527bc17c7, type: 2}
   detectionRange: 4
   ogreState: 0
@@ -7355,7 +7357,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   moveDuration: 0.2
   health: 0
-  grGrid: {fileID: 23341606}
   isMoving: 0
   isFacingRight: 1
   attacks:
@@ -7408,6 +7409,9 @@ MonoBehaviour:
     maxStep: 0
   hasUpgradedFromAgentParameters: 1
   MaxStep: 1000
+  speedMultiplier: 0
+  player: {fileID: 0}
+  gsm: {fileID: 0}
 --- !u!114 &1129487361
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7517,7 +7521,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &1471009794
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7532,13 +7536,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   moveDuration: 0.2
   health: 0
-  grGrid: {fileID: 0}
   isMoving: 0
   isFacingRight: 1
   player: {fileID: 0}
   playerRef: {fileID: 0}
   bCannotAttackOrMove: 0
   bJustAttacked: 0
+  gsm: {fileID: 0}
   attack: {fileID: 11400000, guid: 7fec57e7c8b8b46529425dc527bc17c7, type: 2}
   detectionRange: 4
   ogreState: 0
@@ -9734,13 +9738,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Barbarian
   moveDuration: 0.2
   health: 0
-  grGrid: {fileID: 0}
   isMoving: 0
   isFacingRight: 1
   player: {fileID: 0}
   playerRef: {fileID: 0}
   bCannotAttackOrMove: 0
   bJustAttacked: 0
+  gsm: {fileID: 0}
   attack: {fileID: 11400000, guid: 7278a19b15f80b8468cb41b26052b3c6, type: 2}
   detectionRange: 3
   barbarianState: 0

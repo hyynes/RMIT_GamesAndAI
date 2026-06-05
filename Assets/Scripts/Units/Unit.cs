@@ -8,7 +8,6 @@ public abstract class Unit : MonoBehaviour
     public Gr_Tile currentPosition;
     [SerializeField] private float moveDuration = 0.2f;
     public int health;
-    [HideInInspector] public Gr_Grid grGrid;
     [HideInInspector] public bool isMoving = false;
     public abstract void ProcessAction();
     
@@ -18,7 +17,7 @@ public abstract class Unit : MonoBehaviour
     public void InitialisePosition()
     {
         // Get the existing tile from the grid
-        currentPosition = grGrid.NodeFromWorldPoint(transform.position);
+        currentPosition = Gr_Grid.instance.NodeFromWorldPoint(transform.position);
         spriteRenderer = GetComponent<SpriteRenderer>();
         
         if (currentPosition != null && currentPosition.walkable)
@@ -40,7 +39,7 @@ public abstract class Unit : MonoBehaviour
         }
     
         // Get the new tile from the grid (NOT create a new one)
-        Gr_Tile newTile = grGrid.NodeFromWorldPoint(newWorldPosition);
+        Gr_Tile newTile = Gr_Grid.instance.NodeFromWorldPoint(newWorldPosition);
     
         if (newTile != null && newTile.walkable)
         {

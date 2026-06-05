@@ -26,12 +26,10 @@ public abstract class Enemy : Unit
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        grGrid = FindFirstObjectByType<Gr_Grid>(); 
         player = GameObject.FindWithTag("Player");
         playerRef = player.GetComponent<Player>();
         gsm = GameObject.FindAnyObjectByType<GameStateManager>();
         
-        Debug.Log(player);
         InitialisePosition();
     }
 
@@ -49,22 +47,22 @@ public abstract class Enemy : Unit
         Gr_Tile playerPosition = player.GetComponent<Player>().currentPosition;
 
         // if the enemy is currently below the player
-        if (currentPosition.gridY < playerPosition.gridY)
+        if (currentPosition.worldPosition.y < playerPosition.worldPosition.y)
         {
             possibleDirections.Add(E_Direction.Up);
         }
 
-        if (currentPosition.gridY > playerPosition.gridY)
+        if (currentPosition.worldPosition.y > playerPosition.worldPosition.y)
         {
             possibleDirections.Add(E_Direction.Down);
         }
         
-        if (currentPosition.gridX < playerPosition.gridX)
+        if (currentPosition.worldPosition.x < playerPosition.worldPosition.x)
         {
             possibleDirections.Add(E_Direction.Right);
         }
         
-        if (currentPosition.gridX > playerPosition.gridX)
+        if (currentPosition.worldPosition.x > playerPosition.worldPosition.x)
         {
             possibleDirections.Add(E_Direction.Left);
         }
@@ -76,7 +74,7 @@ public abstract class Enemy : Unit
     public bool IsPlayerWithinDetectionRange()
     {
         Gr_Tile playerPosition = player.GetComponent<Player>().currentPosition;
-        return Mathf.Abs(currentPosition.gridY - playerPosition.gridY) <= detectionRange && Mathf.Abs(currentPosition.gridX - playerPosition.gridX) <= detectionRange;
+        return Mathf.Abs(currentPosition.worldPosition.y - playerPosition.worldPosition.y) <= detectionRange && Mathf.Abs(currentPosition.worldPosition.x - playerPosition.worldPosition.x) <= detectionRange;
     }
     
     // helper function to see if the enemy can see the player
@@ -112,12 +110,11 @@ public abstract class Enemy : Unit
     // checks if the player is within all directions of the attack
     public bool IsPlayerWithinAttackRange()
     {
-        Debug.Log("i am being called");
         List<Gr_Tile> tiles = new List<Gr_Tile>();
         
         if (attack.isOmnidirectional)
         {
-            tiles = attack.getAreaOfEffect(E_Direction.Up, grGrid, currentPosition);
+            tiles = attack.getAreaOfEffect(E_Direction.Up, currentPosition);
             
             foreach (Gr_Tile gt in tiles)
             {
@@ -134,7 +131,7 @@ public abstract class Enemy : Unit
         {
             foreach (E_Direction d in allDirections)
             {
-                tiles = attack.getAreaOfEffect(d, grGrid, currentPosition);
+                tiles = attack.getAreaOfEffect(d, currentPosition);
                 
                 foreach (Gr_Tile gt in tiles)
                 {
@@ -157,10 +154,10 @@ public abstract class Enemy : Unit
     {
         Vector2Int offset = GetDirectionOffset(direction);
 
-        int x = currentPosition.gridX + offset.x;
-        int y = currentPosition.gridY + offset.y;
+        int x = Mathf.FloorToInt(currentPosition.worldPosition.x) + offset.x;
+        int y = Mathf.FloorToInt(currentPosition.worldPosition.y) + offset.y;
             
-        Gr_Tile tile = grGrid.GetTileAtGridPosition(x, y);
+        Gr_Tile tile = Gr_Grid.instance.NodeFromWorldPoint(new Vector2(x, y));
 
         if (tile == null)
             return false;
@@ -190,7 +187,7 @@ public abstract class Enemy : Unit
     // this method executes the enemy's attack after being primed
     public void PerformAttack(E_Direction direction)
     {
-        List<Gr_Tile> effectRange = attack.getAreaOfEffect(direction, grGrid, currentPosition);
+        List<Gr_Tile> effectRange = attack.getAreaOfEffect(direction, currentPosition);
         attack.executeAttack(effectRange);
         DangerIndicatorManager.instance.RemoveTilesToHighlight(this);
     }
@@ -201,9 +198,9 @@ public abstract class Enemy : Unit
     // this method "primes" the attack to be used
     public void PrepareAttack(E_Direction direction)
     {
-        attack.UpdateSelectedDirection(direction, grGrid, currentPosition);
+        attack.UpdateSelectedDirection(direction, currentPosition);
         
-        List<Gr_Tile> tilesToHighlight = attack.getAreaOfEffect(direction, grGrid, currentPosition);
+        List<Gr_Tile> tilesToHighlight = attack.getAreaOfEffect(direction, currentPosition);
         
         // adds the current position to highlight tiles, looks nicer imo but can be removed if we want
         tilesToHighlight.Add(currentPosition);

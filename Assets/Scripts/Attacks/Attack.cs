@@ -27,7 +27,7 @@ public class Attack : ScriptableObject
     
     // this method returns a list of Gr_Tiles that will be affected by the attack
     // assume patterns[0] = up, patterns[1] = down, patterns[2] = left, patterns[3] = right
-    public List<Gr_Tile> getAreaOfEffect(E_Direction dir, Gr_Grid grGrid, Gr_Tile parentPosition)
+    public List<Gr_Tile> getAreaOfEffect(E_Direction dir, Gr_Tile parentPosition)
     {
         List<Gr_Tile> effectRange = new List<Gr_Tile>();
         List<Vector2Int> pattern = null;
@@ -58,10 +58,10 @@ public class Attack : ScriptableObject
 
         foreach (Vector2Int v in pattern)
         {
-            int x = parentPosition.gridX + v.x;
-            int y = parentPosition.gridY + v.y;
+            int x = Mathf.FloorToInt(parentPosition.worldPosition.x) + v.x;
+            int y = Mathf.FloorToInt(parentPosition.worldPosition.y) + v.y;
             
-            Gr_Tile tile = grGrid.GetTileAtGridPosition(x, y);
+            Gr_Tile tile = Gr_Grid.instance.NodeFromWorldPoint(new Vector2(x, y));
             if (tile != null)
             {
                 effectRange.Add(tile);
@@ -80,12 +80,12 @@ public class Attack : ScriptableObject
     }
     
     // Method to update and show effect range for a specific direction
-    public void UpdateSelectedDirection(E_Direction direction, Gr_Grid grGrid, Gr_Tile parentPosition)
+    public void UpdateSelectedDirection(E_Direction direction, Gr_Tile parentPosition)
     {
         if (!drawSquares) return;
         
         currentSelectedDirection = direction;
-        currentEffectRange = getAreaOfEffect(direction, grGrid, parentPosition);
+        currentEffectRange = getAreaOfEffect(direction, parentPosition);
     }
     
     // Stop drawing
@@ -114,7 +114,7 @@ public class Attack : ScriptableObject
         for (int i = 0; i < directions.Length; i++)
         {
             E_Direction dir = directions[i];
-            List<Gr_Tile> effectRange = getAreaOfEffect(dir, FindFirstObjectByType<Gr_Grid>(), parentPosition);
+            List<Gr_Tile> effectRange = getAreaOfEffect(dir, parentPosition);
             
             bool isSelected = (currentSelectedDirection == dir);
             Color cubeColor = isSelected ? Color.white : directionColors[i];

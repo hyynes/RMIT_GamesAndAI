@@ -18,8 +18,8 @@ public class Player : Unit
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        health = 10 ;
-        grGrid = FindFirstObjectByType<Gr_Grid>();
+        health = 10;
+        Move(Gr_Grid.instance.GetRandomGroundTile().worldPosition);
         InitialisePosition();
     }
     
@@ -44,22 +44,22 @@ public class Player : Unit
         
         if (Input.GetKeyDown(KeyCode.W))
         {
-            selectedAttack.UpdateSelectedDirection(E_Direction.Up, grGrid, currentPosition);
+            selectedAttack.UpdateSelectedDirection(E_Direction.Up, currentPosition);
         }
         
         if (Input.GetKeyDown(KeyCode.A))
         {
-            selectedAttack.UpdateSelectedDirection(E_Direction.Left, grGrid, currentPosition);
+            selectedAttack.UpdateSelectedDirection(E_Direction.Left, currentPosition);
         }
         
         if (Input.GetKeyDown(KeyCode.S))
         {
-            selectedAttack.UpdateSelectedDirection(E_Direction.Down, grGrid, currentPosition);
+            selectedAttack.UpdateSelectedDirection(E_Direction.Down, currentPosition);
         }
         
         if (Input.GetKeyDown(KeyCode.D))
         {
-            selectedAttack.UpdateSelectedDirection(E_Direction.Right, grGrid, currentPosition);
+            selectedAttack.UpdateSelectedDirection(E_Direction.Right, currentPosition);
         }
     }
 
@@ -87,7 +87,7 @@ public class Player : Unit
 
         if (selectedAttack != null)
         {
-            selectedAttack.UpdateSelectedDirection(E_Direction.Up, grGrid, currentPosition);
+            selectedAttack.UpdateSelectedDirection(E_Direction.Up, currentPosition);
             selectedAttack.ShowAttackRange(); 
         }
     }
@@ -129,7 +129,7 @@ public class Player : Unit
         if (Input.GetKeyDown(selectedAttackKeyCode.Value))
         {
             // Get the effect range for the selected direction
-            List<Gr_Tile> effectRange = selectedAttack.getAreaOfEffect(selectedAttack.currentSelectedDirection, grGrid, currentPosition);
+            List<Gr_Tile> effectRange = selectedAttack.getAreaOfEffect(selectedAttack.currentSelectedDirection, currentPosition);
             
             // Execute the attack
             selectedAttack.executeAttack(effectRange);
@@ -176,7 +176,7 @@ public class Player : Unit
             isFacingRight = true;
         }
 
-        if (movement.HasValue && grGrid.IsTileWalkable(movement.Value))
+        if (movement.HasValue && Gr_Grid.instance.IsTileWalkable(movement.Value))
         {
             Move(movement.Value);
             Flip();

@@ -3,18 +3,15 @@ using UnityEngine.Tilemaps;
 
 public class Door : MonoBehaviour
 {
-    public Gr_Grid grGrid;
     public Gr_Tile currentPosition;
 
     public Tilemap doorTilemap;
-    public GameStateManager gsm;
-
-
+    
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         Debug.Log(transform.position);
-        currentPosition = grGrid.NodeFromWorldPoint(transform.position); 
+        currentPosition = Gr_Grid.instance.NodeFromWorldPoint(transform.position); 
         Debug.Log("Door Position:" + currentPosition.worldPosition);
         currentPosition.walkable = false;
     }
@@ -22,7 +19,7 @@ public class Door : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if(gsm.enemies.Count <= 0 )
+        if(GameStateManager.instance.enemies.Count <= 0 )
         {
             this.gameObject.SetActive(false);
             currentPosition.walkable = true;

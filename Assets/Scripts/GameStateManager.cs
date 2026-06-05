@@ -7,11 +7,12 @@ public class GameStateManager : MonoBehaviour
 
     public List<Enemy> enemies = new List<Enemy>();
     
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    void Awake()
     {
         if (instance == null)
             instance = this;
+        else
+            Destroy(this);
         
         GetAllEnemies();
     }

@@ -63,9 +63,11 @@ public class PlayerAgent1 : Agent
         //sensor.AddObservation(1.0f);
         foreach(Enemy enemy in gsm.enemies)
         {
-            if(enemy.enabled)
-            sensor.AddObservation(enemy.currentPosition.gridX);
-            sensor.AddObservation(enemy.currentPosition.gridY);
+            if (enemy.enabled)
+            {
+                sensor.AddObservation(enemy.currentPosition.worldPosition.x);
+                sensor.AddObservation(enemy.currentPosition.worldPosition.y);   
+            }
         }
     }
 
@@ -114,28 +116,28 @@ public class PlayerAgent1 : Agent
             // attack top - melee
             case 5:
                 E_Direction DirUp = E_Direction.Up;
-                List<Gr_Tile> EffectRangeUp = player.attacks[0].getAreaOfEffect(DirUp, player.grGrid, player.currentPosition);
+                List<Gr_Tile> EffectRangeUp = player.attacks[0].getAreaOfEffect(DirUp, player.currentPosition);
                 player.attacks[0].executeAttack(EffectRangeUp);
                 gsm.ProcessAllEnemyActions();
                 break;
             // attack bottom - melee
             case 6:
                 E_Direction DirDown = E_Direction.Down;
-                List<Gr_Tile> EffectRangeDown = player.attacks[0].getAreaOfEffect(DirDown, player.grGrid, player.currentPosition);
+                List<Gr_Tile> EffectRangeDown = player.attacks[0].getAreaOfEffect(DirDown, player.currentPosition);
                 player.attacks[0].executeAttack(EffectRangeDown);
                 gsm.ProcessAllEnemyActions();
                 break;
             // attack right - melee
             case 7:
                 E_Direction DirRight = E_Direction.Right;
-                List<Gr_Tile> EffectRangeRight = player.attacks[0].getAreaOfEffect(DirRight, player.grGrid, player.currentPosition);
+                List<Gr_Tile> EffectRangeRight = player.attacks[0].getAreaOfEffect(DirRight, player.currentPosition);
                 player.attacks[0].executeAttack(EffectRangeRight);
                 gsm.ProcessAllEnemyActions();
                 break;
             // attack left  - melee
             case 8:
                 E_Direction DirLeft = E_Direction.Left;
-                List<Gr_Tile> EffectRangeLeft = player.attacks[0].getAreaOfEffect(DirLeft, player.grGrid, player.currentPosition);
+                List<Gr_Tile> EffectRangeLeft = player.attacks[0].getAreaOfEffect(DirLeft, player.currentPosition);
                 player.attacks[0].executeAttack(EffectRangeLeft);
                 gsm.ProcessAllEnemyActions();
                 break;

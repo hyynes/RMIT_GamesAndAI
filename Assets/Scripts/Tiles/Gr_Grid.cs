@@ -1,9 +1,12 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Tilemaps;
+using Random = UnityEngine.Random;
 
 public class Gr_Grid : MonoBehaviour
 {
+    public static Gr_Grid instance { get; private set; }
     public bool displayGridGizmos;
     public LayerMask unwalkableMask;
     
@@ -12,41 +15,102 @@ public class Gr_Grid : MonoBehaviour
     public Tilemap obstacleTilemap;   
 
     public Tilemap doorTilemap; 
+
+    public TileBase groundTile;
+    public TileBase obstacleTile;
     
-    public Vector2 gridWorldSize;
-    public float gridSize; 
+    public bool bProcGen = false;
     
-    Gr_Tile[,] grid;
-    float nodeDiameter;
-    int gridSizeX, gridSizeY;
-    
-    void Awake()
+    public Gr_Tile[,] grid;
+    public int gridSizeX, gridSizeY;
+    public int minRoomWidth = 7, minRoomHeight = 7;
+    public int roomOffset = 1;
+
+    void Start()
     {
-        nodeDiameter = gridSize * 2;
-        gridSizeX = Mathf.RoundToInt(gridWorldSize.x / nodeDiameter);
-        gridSizeY = Mathf.RoundToInt(gridWorldSize.y / nodeDiameter);
+        if (instance == null)
+            instance = this;
+        else
+            Destroy(this);
+
+        if (bProcGen)
+        {
+            HashSet<Vector2Int> ground = ProceduralRoomsGenerator.instance.ProcedurallyGenerateRooms(gridSizeX, gridSizeY, minRoomHeight, minRoomWidth, roomOffset);
+            HashSet<Vector2Int> walls = ProceduralRoomsGenerator.instance.CreateWalls(ground);
         
+            ClearTiles();
+            PaintWallTiles(walls);
+            PaintGroundTiles(ground);
+        }
+
         CreateGrid();
     }
-    
+
     public void CreateGrid()
     {
-        grid = new Gr_Tile[gridSizeX, gridSizeY];
-        
-        Vector2 worldBottomLeft = (Vector2)transform.position - Vector2.right * gridWorldSize.x / 2 - Vector2.up * gridWorldSize.y / 2;
-        
-        for (int x = 0; x < gridSizeX; x++)
+        BoundsInt bounds = groundTilemap.cellBounds;
+
+        grid = new Gr_Tile[bounds.size.x, bounds.size.y];
+
+        Vector3Int origin = bounds.min;
+
+        for (int x = 0; x < bounds.size.x; x++)
         {
-            for (int y = 0; y < gridSizeY; y++)
+            for (int y = 0; y < bounds.size.y; y++)
             {
-                Vector2 worldPoint = worldBottomLeft + Vector2.right * (x * nodeDiameter + gridSize) + Vector2.up * (y * nodeDiameter + gridSize);
-                
-                // NEW: Check walkability using tilemap
-                bool walkable = IsTileWalkable(worldPoint);
-                
-                grid[x, y] = new Gr_Tile(walkable, worldPoint, x, y);
+                Vector3Int cell = new Vector3Int(origin.x + x, origin.y + y, 0);
+
+                bool walkable = IsTileWalkableCell(cell);
+
+                grid[x, y] = new Gr_Tile(walkable, groundTilemap.GetCellCenterWorld(cell));
             }
         }
+    }
+    
+    public void PaintGroundTiles(IEnumerable<Vector2Int> positions)
+    {
+        foreach (var pos in positions)
+        {
+            Vector3Int cell = new Vector3Int(pos.x, pos.y, 0);
+            groundTilemap.SetTile(cell, groundTile);
+        }
+    }
+
+    public void PaintWallTiles(IEnumerable<Vector2Int> positions)
+    {
+        foreach (var pos in positions)
+        {
+            Vector3Int cell = new Vector3Int(pos.x, pos.y, 0);
+            obstacleTilemap.SetTile(cell, obstacleTile);
+        }
+    }
+
+    public void ClearTiles()
+    {
+        groundTilemap.ClearAllTiles();
+        obstacleTilemap.ClearAllTiles();
+    }
+    
+    public Gr_Tile GetRandomGroundTile()
+    {
+        BoundsInt bounds = groundTilemap.cellBounds;
+
+        List<Vector3Int> validCells = new List<Vector3Int>();
+
+        foreach (var pos in bounds.allPositionsWithin)
+        {
+            if (groundTilemap.HasTile(pos) && !obstacleTilemap.HasTile(pos))
+            {
+                validCells.Add(pos);
+            }
+        }
+
+        if (validCells.Count == 0)
+            return null;
+
+        Vector3Int chosen = validCells[Random.Range(0, validCells.Count)];
+
+        return new Gr_Tile(true, groundTilemap.GetCellCenterWorld(chosen));
     }
     
     public bool IsTileWalkable(Vector2 worldPoint)
@@ -74,103 +138,39 @@ public class Gr_Grid : MonoBehaviour
         return false;
     }
     
-    public List<Gr_Tile> GetNeighbours(Gr_Tile node, bool includeDiagonalNeighbours = true)
-    {
-        List<Gr_Tile> neighbours = new List<Gr_Tile>();
-        
-        // Cardinal directions (always included)
-        // Left
-        if (InBounds(node.gridX - 1, node.gridY))
-        {
-            neighbours.Add(grid[node.gridX - 1, node.gridY]);
-        }
-        
-        // Right
-        if (InBounds(node.gridX + 1, node.gridY))
-        {
-            neighbours.Add(grid[node.gridX + 1, node.gridY]);
-        }
-        
-        // Up (note: in screen coordinates, up might be y+1 or y-1 depending on your setup)
-        if (InBounds(node.gridX, node.gridY + 1))
-        {
-            neighbours.Add(grid[node.gridX, node.gridY + 1]);
-        }
-        
-        // Down
-        if (InBounds(node.gridX, node.gridY - 1))
-        {
-            neighbours.Add(grid[node.gridX, node.gridY - 1]);
-        }
-        
-        // Diagonal directions (only if requested)
-        if (includeDiagonalNeighbours)
-        {
-            // South-West (down-left)
-            if (InBounds(node.gridX - 1, node.gridY - 1))
-            {
-                neighbours.Add(grid[node.gridX - 1, node.gridY - 1]);
-            }
-            
-            // South-East (down-right)
-            if (InBounds(node.gridX + 1, node.gridY - 1))
-            {
-                neighbours.Add(grid[node.gridX + 1, node.gridY - 1]);
-            }
-            
-            // North-West (up-left)
-            if (InBounds(node.gridX - 1, node.gridY + 1))
-            {
-                neighbours.Add(grid[node.gridX - 1, node.gridY + 1]);
-            }
-            
-            // North-East (up-right)
-            if (InBounds(node.gridX + 1, node.gridY + 1))
-            {
-                neighbours.Add(grid[node.gridX + 1, node.gridY + 1]);
-            }
-        }
-        
-        return neighbours;
-    }
-    
     public Gr_Tile NodeFromWorldPoint(Vector2 worldPosition)
     {
-        float percentX = (worldPosition.x + gridWorldSize.x / 2) / gridWorldSize.x;
-        float percentY = (worldPosition.y + gridWorldSize.y / 2) / gridWorldSize.y;
-        percentX = Mathf.Clamp01(percentX);
-        percentY = Mathf.Clamp01(percentY);
-        
-        int x = Mathf.RoundToInt((gridSizeX - 1) * percentX);
-        int y = Mathf.RoundToInt((gridSizeY - 1) * percentY);
+        Vector3Int cell = groundTilemap.WorldToCell(worldPosition);
+        BoundsInt bounds = groundTilemap.cellBounds;
+
+        int x = cell.x - bounds.min.x;
+        int y = cell.y - bounds.min.y;
+
+        if (x < 0 || y < 0 || x >= grid.GetLength(0) || y >= grid.GetLength(1))
+            return null;
+
         return grid[x, y];
     }
-    
-    bool InBounds(int x, int y)
+
+    private bool IsTileWalkableCell(Vector3Int cell)
     {
-        return x >= 0 && x < gridSizeX && y >= 0 && y < gridSizeY;
+        if (obstacleTilemap != null && obstacleTilemap.HasTile(cell))
+            return false;
+
+        if (doorTilemap != null && doorTilemap.HasTile(cell))
+            return true;
+
+        if (groundTilemap != null && groundTilemap.HasTile(cell))
+            return true;
+
+        return false;
     }
-    
-    public Gr_Tile GetTileAtGridPosition(int gridX, int gridY)
-    {
-        if (gridX >= 0 && gridX < gridSizeX && gridY >= 0 && gridY < gridSizeY)
-        {
-            return grid[gridX, gridY];
-        }
-        return null;
-    }
-    
-    // idk how to implement this yet
-    public void UpdateGridTileOnAttack(List<Gr_Tile> gridTiles)
-    {
-        
-    }
-    
-    void OnDrawGizmos()
+
+    /*void OnDrawGizmos()
     {
         // Draw grid bounds
         Gizmos.DrawWireCube(transform.position, new Vector2(gridWorldSize.x, gridWorldSize.y));
-        
+
         // Check if we're in editor (not playing) and regenerate grid for visualization
         if (!Application.isPlaying)
         {
@@ -180,7 +180,7 @@ public class Gr_Grid : MonoBehaviour
                 nodeDiameter = gridSize * 2;
                 gridSizeX = Mathf.RoundToInt(gridWorldSize.x / nodeDiameter);
                 gridSizeY = Mathf.RoundToInt(gridWorldSize.y / nodeDiameter);
-                
+
                 if (gridSizeX > 0 && gridSizeY > 0)
                 {
                     CreateGrid();
@@ -191,13 +191,13 @@ public class Gr_Grid : MonoBehaviour
                 }
             }
         }
-        
+
         if (grid != null && displayGridGizmos)
         {
             foreach (Gr_Tile n in grid)
             {
                 if (n == null) continue;
-                
+
                 // Color based on walkability
                 if (!n.walkable)
                 {
@@ -215,23 +215,23 @@ public class Gr_Grid : MonoBehaviour
                         Gizmos.color = Color.white;
                     }
                 }
-                
+
                 // Draw cube for each tile
                 Gizmos.DrawCube(n.worldPosition, Vector3.one * (nodeDiameter - 0.1f));
-                
+
                 // Draw wireframe outline for better visibility in editor
                 if (!Application.isPlaying && n.walkable)
                 {
                     Gizmos.color = Color.gray;
                     Gizmos.DrawWireCube(n.worldPosition, Vector3.one * (nodeDiameter - 0.1f));
                 }
-                
+
                 // Optional: Draw coordinates in editor only
                 #if UNITY_EDITOR
                 if (!Application.isPlaying && displayGridGizmos)
                 {
                     UnityEditor.Handles.Label(n.worldPosition + Vector2.down * 0.2f, $"{n.gridX},{n.gridY}");
-                    
+
                     // Draw walkable indicator
                     if (n.walkable)
                     {
@@ -245,23 +245,5 @@ public class Gr_Grid : MonoBehaviour
                 #endif
             }
         }
-    }
-    
-    #if UNITY_EDITOR
-    void OnValidate()
-    {
-        // Regenerate grid when values change in the inspector
-        if (gridSize > 0 && gridWorldSize.x > 0 && gridWorldSize.y > 0)
-        {
-            nodeDiameter = gridSize * 2;
-            gridSizeX = Mathf.RoundToInt(gridWorldSize.x / nodeDiameter);
-            gridSizeY = Mathf.RoundToInt(gridWorldSize.y / nodeDiameter);
-            
-            if (gridSizeX > 0 && gridSizeY > 0)
-            {
-                CreateGrid();
-            }
-        }
-    }
-    #endif
+    }*/
 }

@@ -150,12 +150,10 @@ public class Wizard : Enemy
     // Determining whether the enemy is one tile close to the player 
     public bool isNearPlayer()
     {
-        Debug.Log("Checking if player is near me");
         Gr_Tile playerPosition = player.GetComponent<Player>().currentPosition;
-        Debug.Log("Distance X to player: "+ Math.Abs(playerPosition.gridX- currentPosition.gridX));
-        Debug.Log("Distance y axis to player: " + Math.Abs(playerPosition.gridY- currentPosition.gridY));
+        Debug.Log("Checking if player is near me");
 
-        if(Math.Abs(playerPosition.gridX- currentPosition.gridX) <= 1 && Math.Abs(playerPosition.gridY- currentPosition.gridY) <= 1 )
+        if(Math.Abs(playerPosition.worldPosition.x - currentPosition.worldPosition.x) <= 1 && Math.Abs(playerPosition.worldPosition.y - currentPosition.worldPosition.y) <= 1 )
         {
             Debug.Log("In attacking range");
             return true;
@@ -167,10 +165,8 @@ public class Wizard : Enemy
     {
         Debug.Log("Checking if player is near me");
         Gr_Tile playerPosition = player.GetComponent<Player>().currentPosition;
-        Debug.Log("Distance X to player: "+ Math.Abs(playerPosition.gridX- currentPosition.gridX));
-        Debug.Log("Distance y axis to player: " + Math.Abs(playerPosition.gridY- currentPosition.gridY));
 
-        if(Math.Abs(playerPosition.gridX- currentPosition.gridX) > 1 || Math.Abs(playerPosition.gridY- currentPosition.gridY) > 1 )
+        if(Math.Abs(playerPosition.worldPosition.x - currentPosition.worldPosition.x) > 1 || Math.Abs(playerPosition.worldPosition.y - currentPosition.worldPosition.y) > 1 )
         {
             Debug.Log("For away from range");
             return true;
