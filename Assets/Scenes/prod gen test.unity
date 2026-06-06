@@ -155,11 +155,14 @@ MonoBehaviour:
   groundTilemap: {fileID: 1491148930}
   obstacleTilemap: {fileID: 971111336}
   doorTilemap: {fileID: 0}
-  groundTile: {fileID: 11400000, guid: 338c4c65bcef0a84e9ce9c985832c74e, type: 2}
-  obstacleTile: {fileID: 11400000, guid: 3f3ab547cf4c468458dfb5942dc23ac7, type: 2}
-  gridWorldSize: {x: 30, y: 20}
-  gridSize: 0.5
+  groundTile: {fileID: 11400000, guid: e902214bd61f8dd4183fdf86bfc696f0, type: 2}
+  obstacleTile: {fileID: 11400000, guid: 68eb2e191574fe5489eb8bebafd39fa8, type: 2}
   bProcGen: 1
+  gridSizeX: 45
+  gridSizeY: 45
+  minRoomWidth: 9
+  minRoomHeight: 9
+  roomOffset: 3
 --- !u!4 &23341607
 Transform:
   m_ObjectHideFlags: 0
@@ -3405,11 +3408,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5d8891941a9b3a429ced66c6cdc8539, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProceduralRoomsGenerator
-  minRoomWidth: 10
-  minRoomHeight: 10
-  dungeonWidth: 100
-  dungeonHeight: 100
-  offset: 2
   variance: 2
 --- !u!4 &971130348
 Transform:
