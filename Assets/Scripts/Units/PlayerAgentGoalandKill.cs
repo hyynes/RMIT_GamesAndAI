@@ -46,16 +46,29 @@ public class PlayerAgentGoalandKill : Agent
     // Update is called once per frame
     public override void OnEpisodeBegin()
     {
-        Debug.Log($"=== EPISODE BEGIN ===");
+        //Debug.Log($"=== EPISODE BEGIN ===");
         Debug.Log("Starting Training: " + runCount);
         runCount++;
-        Debug.Log("Start Training");
-        Debug.Log("Number of enemies in the initial episde: " + enemies.Count);
+        //Debug.Log("Start Training");
+       // Debug.Log("Number of enemies in the initial episde: " + enemies.Count);
         //GameStateManager.instance.enemies = enemies;
         foreach(Enemy enemy in enemies)
         {
+            if(enemy is Ogre ogre)
+            {
+                enemy.health = 3;
+            }
+            if(enemy is Barbarian barbarian)
+            {
+                enemy.health = 2;
+            }
+            if(enemy is Wizard wizard)
+            {
+                enemy.health = 1;
+            }
+            Debug.Log("Current enemy hp: "+ enemy.health);
             enemy.gameObject.SetActive(true);
-            enemy.health = 1;
+            //enemy.health = 1;
             enemy.transform.position = enemy.currentPosition.worldPosition;
             enemy.currentPosition.SetOccupant(enemy);
             //GameStateManager.instance.enemies.Add(enemy);
@@ -95,8 +108,8 @@ public class PlayerAgentGoalandKill : Agent
 
     public override void OnActionReceived(ActionBuffers actions)
     {
-        Debug.Log("Gamestatemanager enemies count:" + GameStateManager.instance.enemies.Count);
-        Debug.Log("Activate Decision");
+        //Debug.Log("Gamestatemanager enemies count:" + GameStateManager.instance.enemies.Count);
+        //Debug.Log("Activate Decision");
         int action_chosen = actions.DiscreteActions[0];
         Debug.Log("Action chosen = " + action_chosen);
 
@@ -182,40 +195,35 @@ public class PlayerAgentGoalandKill : Agent
         int enemyCount = 0;
         foreach(Enemy enemy in GameStateManager.instance.enemies)
         {
-            Debug.Log("Enemy check");
-            Debug.Log(GameStateManager.instance.enemies.Count);
+            //Debug.Log("Enemy check");
+            //Debug.Log(GameStateManager.instance.enemies.Count);
             if (enemy.health<=0)
             {
                 AddReward(1f);
                 enemyCount += 1;
-                Debug.Log(runCount + " enemyCount = " + enemyCount);
+                //Debug.Log(runCount + " enemyCount = " + enemyCount);
                  if (enemyCount >= enemies.Count)
                  {
-                     Debug.Log("No enemies left");
-                     Debug.Log("End episode");
+                     //Debug.Log("No enemies left");
+                     //Debug.Log("End episode");
                      AddReward(1f);
                      enemiesKilled.Clear();
                      //GameStateManager.instance.enemies = enemies;
                      enemyCount = 0;
                      EndEpisode();
                  }
-                Debug.Log("Continue process");
+                //Debug.Log("Continue process");
             }
         }
-         if(GameStateManager.instance.enemies.Count <= 0)
-         {
-             Debug.Log("No enemies left");
-             Debug.Log("End episode");
-             //AddReward(1f);
-             enemiesKilled.Clear();
-             //GameStateManager.instance.enemies = enemies;
-             EndEpisode();
-         }
-         else
-         {
-             Debug.Log("There are enemies left");
-             Debug.Log("Number of enemies: " + enemies.Count);
-         }
+        //  if(GameStateManager.instance.enemies.Count <= 0)
+        //  {
+        //      //Debug.Log("No enemies left");
+        //      //Debug.Log("End episode");
+        //      //AddReward(1f);
+        //      //enemiesKilled.Clear();
+        //      //GameStateManager.instance.enemies = enemies;
+        //      EndEpisode();
+        //  }
     }
 
     public void HandleGotoGoal()
