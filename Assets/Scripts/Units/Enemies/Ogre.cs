@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.ComponentModel;
 using UnityEngine;
 
@@ -32,7 +33,6 @@ public class Ogre : Enemy
         if (ogreState == Ogre_State.Patrol)
         {
             var dir = Wander();
-            
             if (dir.HasValue)
             {
                 offset = GetDirectionOffset(dir.Value);
@@ -40,17 +40,37 @@ public class Ogre : Enemy
         }
         else if (ogreState == Ogre_State.Chasing)
         {
-            offset = GetDirectionOffset(PickRandomDirection(GetDirectionToPlayer()));
+            List<E_Direction> directionsToPlayer = GetDirectionToPlayer();
+            if (directionsToPlayer != null && directionsToPlayer.Count > 0)
+            {
+                offset = GetDirectionOffset(PickRandomDirection(directionsToPlayer));
+            }
+            else
+            {
+                var dir = Wander();
+                if (dir.HasValue)
+                {
+                    offset = GetDirectionOffset(dir.Value);
+                }
+            }
         }
         else if (ogreState == Ogre_State.Attacking)
         {
-            PrepareAttack(PickRandomDirection(GetDirectionToPlayer()));
+            List<E_Direction> directionsToPlayer = GetDirectionToPlayer();
+            if (directionsToPlayer != null && directionsToPlayer.Count > 0)
+            {
+                PrepareAttack(PickRandomDirection(directionsToPlayer));
+            }
         }
         else if (ogreState == Ogre_State.Benign)
         {
-            PerformAttack(PickRandomDirection(GetDirectionToPlayer()));
+            List<E_Direction> directionsToPlayer = GetDirectionToPlayer();
+            if (directionsToPlayer != null && directionsToPlayer.Count > 0)
+            {
+                PerformAttack(PickRandomDirection(directionsToPlayer));
+            }
         }
-        
+    
         if (offset != null)
         {
             if (offset.Value.x > 0)
@@ -61,7 +81,7 @@ public class Ogre : Enemy
             {
                 isFacingRight = false;
             }
-            
+        
             offset += currentPosition.worldPosition; 
             Move(offset.Value);
             Flip();
@@ -156,11 +176,12 @@ public class Ogre : Enemy
     {
         //base.TakeDamage();
         health -= 1;
-        Debug.Log("Ogre takes damage");
-        Debug.Log("Current health of Ogre: " + health);
+        // Debug.Log("Ogre takes damage");
+        // Debug.Log("Current health of Ogre: " + health);
         if(health <= 0)
         {
             //gsm.RemoveEnemy(this);
+            SetState(Ogre_State.Patrol);
             gameObject.SetActive(false);
             currentPosition.walkable = true;
             currentPosition.occupant = null;

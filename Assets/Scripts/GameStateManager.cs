@@ -39,7 +39,16 @@ public class GameStateManager : MonoBehaviour
     {
         foreach (Enemy e in enemies)
         {
-            e.ProcessAction();
+            if (e != null && e.gameObject.activeSelf && e.health > 0)
+            {
+                e.ProcessAction();
+            } 
         }
+    }
+    
+    public void RefreshEnemiesList()
+    {
+        enemies.Clear();
+        GetAllEnemies();
     }
 }

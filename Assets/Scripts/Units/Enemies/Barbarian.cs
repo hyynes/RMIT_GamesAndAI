@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public enum Barbarian_Event
@@ -23,7 +24,6 @@ public class Barbarian : Enemy
     void Awake()
     {
         health = 2;
-        Debug.Log("Barbarian's current health:" + health);
     }
 
     
@@ -34,7 +34,6 @@ public class Barbarian : Enemy
         if (barbarianState == Barbarian_State.Patrol)
         {
             var dir = Wander();
-            
             if (dir.HasValue)
             {
                 offset = GetDirectionOffset(dir.Value);
@@ -42,15 +41,35 @@ public class Barbarian : Enemy
         }
         else if (barbarianState == Barbarian_State.Chasing)
         {
-            offset = GetDirectionOffset(PickRandomDirection(GetDirectionToPlayer()));
+            List<E_Direction> directionsToPlayer = GetDirectionToPlayer();
+            if (directionsToPlayer != null && directionsToPlayer.Count > 0)
+            {
+                offset = GetDirectionOffset(PickRandomDirection(directionsToPlayer));
+            }
+            else
+            {
+                var dir = Wander();
+                if (dir.HasValue)
+                {
+                    offset = GetDirectionOffset(dir.Value);
+                }
+            }
         }
         else if (barbarianState == Barbarian_State.Attacking)
         {
-            PrepareAttack(PickRandomDirection(GetDirectionToPlayer()));
+            List<E_Direction> directionsToPlayer = GetDirectionToPlayer();
+            if (directionsToPlayer != null && directionsToPlayer.Count > 0)
+            {
+                PrepareAttack(PickRandomDirection(directionsToPlayer));
+            }
         }
         else if (barbarianState == Barbarian_State.Benign) 
         {
-            PerformAttack(PickRandomDirection(GetDirectionToPlayer()));
+            List<E_Direction> directionsToPlayer = GetDirectionToPlayer();
+            if (directionsToPlayer != null && directionsToPlayer.Count > 0)
+            {
+                PerformAttack(PickRandomDirection(directionsToPlayer));
+            }
         }
 
         if (offset != null)
@@ -159,11 +178,12 @@ public class Barbarian : Enemy
     {
         //base.TakeDamage();
         health -= 1;
-        Debug.Log("Barbarian takes damage");
-        Debug.Log("Current health of barbarian: " + health);
+        // Debug.Log("Barbarian takes damage");
+        // Debug.Log("Current health of barbarian: " + health);
         if(health <= 0)
         {
             //gsm.RemoveEnemy(this);
+            SetState(Barbarian_State.Patrol);
             gameObject.SetActive(false);
             currentPosition.walkable = true;
             currentPosition.occupant = null;

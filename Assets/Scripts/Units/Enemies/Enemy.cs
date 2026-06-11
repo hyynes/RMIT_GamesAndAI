@@ -91,6 +91,11 @@ public abstract class Enemy : Unit
     // helper function which picks a random direction from a list
     public E_Direction PickRandomDirection(List<E_Direction> possibleDirections)
     {
+        if (possibleDirections == null || possibleDirections.Count == 0)
+        {
+            // Return a default direction (Up) - but this should be handled by caller
+            return E_Direction.Up;
+        }
         return possibleDirections[Random.Range(0, possibleDirections.Count)];
     }
 
@@ -152,11 +157,17 @@ public abstract class Enemy : Unit
     // helper method to check if a direction is walkable or not
     public bool IsDirectionWalkable(E_Direction direction)
     {
+        if (currentPosition == null || currentPosition.worldPosition == null)
+            return false;
+        
         Vector2Int offset = GetDirectionOffset(direction);
 
         int x = Mathf.FloorToInt(currentPosition.worldPosition.x) + offset.x;
         int y = Mathf.FloorToInt(currentPosition.worldPosition.y) + offset.y;
-            
+    
+        if (Gr_Grid.instance == null)
+            return false;
+        
         Gr_Tile tile = Gr_Grid.instance.NodeFromWorldPoint(new Vector2(x, y));
 
         if (tile == null)
@@ -169,7 +180,7 @@ public abstract class Enemy : Unit
     public E_Direction? Wander()
     {
         List<E_Direction> validDirections = new List<E_Direction>();
-        
+    
         foreach (E_Direction dir in allDirections)
         {
             if (IsDirectionWalkable(dir))
@@ -180,7 +191,7 @@ public abstract class Enemy : Unit
 
         if (validDirections.Count == 0)
             return null;
-        
+    
         return PickRandomDirection(validDirections);
     }
     

@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 public enum Wizard_Event
@@ -33,61 +34,84 @@ public class Wizard : Enemy
     
     // processing actions by state
     public override void SelectAction()
+{
+    Vector2? Distance = null;
+    
+    if(WizardState == Wizard_State.Patrol)
     {
-        // initialize vector for moving to a space based on states
-        Vector2? Distance = null;
-        // doing stuff during patrol state
-        if(WizardState == Wizard_State.Patrol)
+        E_Direction? Direction = Wander();
+        if(Direction.HasValue)
         {
-            // enemy getting the direction from the available options
+            Distance = GetDirectionOffset(Direction.Value);
+        }
+    }
+    else if(WizardState == Wizard_State.Chasing)
+    {
+        List<E_Direction> directionsToPlayer = GetDirectionToPlayer();
+        if (directionsToPlayer != null && directionsToPlayer.Count > 0)
+        {
+            Distance = GetDirectionOffset(PickRandomDirection(directionsToPlayer));
+        }
+        // If no valid direction to player, just wander
+        else
+        {
             E_Direction? Direction = Wander();
-            // update Movement variable 
             if(Direction.HasValue)
             {
                 Distance = GetDirectionOffset(Direction.Value);
             }
         }
-        // doing stuff during chasing state 
-        else if(WizardState == Wizard_State.Chasing)
+    }
+    else if(WizardState == Wizard_State.Attacking)
+    {
+        List<E_Direction> directionsToPlayer = GetDirectionToPlayer();
+        if (directionsToPlayer != null && directionsToPlayer.Count > 0)
         {
-            // get direction and offset based on the player
-            Distance = GetDirectionOffset(PickRandomDirection(GetDirectionToPlayer()));
-        }
-        // doing stuff during attacking state
-        else if(WizardState == Wizard_State.Attacking)
-        {
-            PrepareAttack(PickRandomDirection(GetDirectionToPlayer()));
-
-        }
-        // doing stuff during benign state
-        else if(WizardState == Wizard_State.Benign)
-        {
-            PerformAttack(PickRandomDirection(GetDirectionToPlayer()));
-        }
-
-        // doing stuff in fleeing state
-        else if(WizardState == Wizard_State.Fleeing)
-        {
-            Debug.Log("In fleeing state");
-            Distance = -GetDirectionOffset(PickRandomDirection(GetDirectionToPlayer()));
-        }
-
-        if (Distance != null)
-        {
-            if (Distance.Value.x > 0)
-            {
-                isFacingRight = true;
-            }
-            else if (Distance.Value.x < 0)
-            {
-                isFacingRight = false;
-            }
-            
-            Distance += currentPosition.worldPosition; 
-            Move(Distance.Value);
-            Flip();
+            PrepareAttack(PickRandomDirection(directionsToPlayer));
         }
     }
+    else if(WizardState == Wizard_State.Benign)
+    {
+        List<E_Direction> directionsToPlayer = GetDirectionToPlayer();
+        if (directionsToPlayer != null && directionsToPlayer.Count > 0)
+        {
+            PerformAttack(PickRandomDirection(directionsToPlayer));
+        }
+    }
+    else if(WizardState == Wizard_State.Fleeing)
+    {
+        List<E_Direction> directionsToPlayer = GetDirectionToPlayer();
+        if (directionsToPlayer != null && directionsToPlayer.Count > 0)
+        {
+            Vector2 fleeDirection = -GetDirectionOffset(PickRandomDirection(directionsToPlayer));
+            Distance = fleeDirection;
+        }
+        else
+        {
+            E_Direction? Direction = Wander();
+            if(Direction.HasValue)
+            {
+                Distance = GetDirectionOffset(Direction.Value);
+            }
+        }
+    }
+
+    if (Distance != null)
+    {
+        if (Distance.Value.x > 0)
+        {
+            isFacingRight = true;
+        }
+        else if (Distance.Value.x < 0)
+        {
+            isFacingRight = false;
+        }
+        
+        Distance += currentPosition.worldPosition; 
+        Move(Distance.Value);
+        Flip();
+    }
+}
     
     // conditions that lead to an event 
     public override void UpdateEnemyState()
@@ -109,7 +133,6 @@ public class Wizard : Enemy
             }
             else if (isNearPlayer())
             {
-                Debug.Log("Change to fleeing state");
                 HandleEvent(Wizard_Event.InPlayerAttackingRange);
             }
             else if (!CanEnemySeePlayer() || !IsPlayerWithinDetectionRange())
@@ -151,11 +174,9 @@ public class Wizard : Enemy
     public bool isNearPlayer()
     {
         Gr_Tile playerPosition = player.GetComponent<Player>().currentPosition;
-        Debug.Log("Checking if player is near me");
 
         if(Math.Abs(playerPosition.worldPosition.x - currentPosition.worldPosition.x) <= 1 && Math.Abs(playerPosition.worldPosition.y - currentPosition.worldPosition.y) <= 1 )
         {
-            Debug.Log("In attacking range");
             return true;
         }
         return false;
@@ -163,12 +184,10 @@ public class Wizard : Enemy
 
     public bool isFarfromPlayer()
     {
-        Debug.Log("Checking if player is near me");
         Gr_Tile playerPosition = player.GetComponent<Player>().currentPosition;
 
         if(Math.Abs(playerPosition.worldPosition.x - currentPosition.worldPosition.x) > 1 || Math.Abs(playerPosition.worldPosition.y - currentPosition.worldPosition.y) > 1 )
         {
-            Debug.Log("For away from range");
             return true;
         }
         return false;
@@ -193,7 +212,6 @@ public class Wizard : Enemy
             // when they are chasing, if they decided to approach near the player
             if(WEvent== Wizard_Event.InPlayerAttackingRange)
             {
-                Debug.Log("Change to fleeing state");
                 WizardState = Wizard_State.Fleeing;
             }
             // If the wizard can attack the player
@@ -254,15 +272,21 @@ public class Wizard : Enemy
     {
         //base.TakeDamage();
         health -= 1;
-        Debug.Log("Wizard takes damage");
-        Debug.Log("Current health of Wizard: " + health);
+        // Debug.Log("Wizard takes damage");
+        // Debug.Log("Current health of Wizard: " + health);
         if(health <= 0)
         {
             //gsm.RemoveEnemy(this);
+            WizardState = Wizard_State.Patrol;
             gameObject.SetActive(false);
-            currentPosition.walkable = true;
-            currentPosition.occupant = null;
+            if (currentPosition != null)
+            {
+                currentPosition.walkable = true;
+                currentPosition.occupant = null;
+            }
             DangerIndicatorManager.instance.RemoveTilesToHighlight(this);
+            
+            gameObject.SetActive(false);
         }
     }
 }

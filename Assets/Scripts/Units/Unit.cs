@@ -32,6 +32,18 @@ public abstract class Unit : MonoBehaviour
     }
     public void Move(Vector2 newWorldPosition)
     {
+        // Don't try to move if the gameObject is inactive
+        if (!gameObject.activeInHierarchy)
+        {
+            return;
+        }
+        
+        // Don't try to move if already moving
+        if (isMoving)
+        {
+            return;
+        }
+        
         // Clear occupant from current tile
         if (currentPosition != null)
         {
@@ -50,6 +62,7 @@ public abstract class Unit : MonoBehaviour
             Vector3 newPosition = currentPosition.worldPosition;
             newPosition.z = transform.position.z; // Keep the original Z value
             // transform.position = newPosition;
+            
             
             StartCoroutine(LerpMove(newPosition));
         }
@@ -93,7 +106,6 @@ public abstract class Unit : MonoBehaviour
 
     public virtual void TakeDamage()
     {
-        Debug.Log("Take Damage"); 
     }
     /*
     public void TakeDamage()

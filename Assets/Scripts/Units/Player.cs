@@ -15,6 +15,8 @@ public class Player : Unit
     // this is bad implementation imo
     private KeyCode? selectedAttackKeyCode = null;
     
+    public PlayerAgent2 playerAgent;
+    
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -188,11 +190,17 @@ public class Player : Unit
 
     public override void TakeDamage()
     {
-        Debug.Log("Player takes damage");
         health -=1;
+        
+        if (playerAgent != null)
+        {
+            playerAgent.AddReward(-0.5f); // Punish for taking damage
+            Debug.Log("Punished for taking damage");
+        }
+        
         if (health <= 0)
         {
-            Debug.Log("Game Over!");
+            // Debug.Log("Game Over!");
         }
     }
 }
