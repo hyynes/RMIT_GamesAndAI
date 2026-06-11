@@ -12,7 +12,7 @@ public class Goal : Gr_Tile
     
     public override void OnEnter(Unit unit)
     {
-        Debug.Log("hai ^_^");
+        GameStateManager.instance.MoveToNextFloor();
         /*if (unit is Player)
         {
             if (unit.gameObject.GetComponent<PlayerAgentGoalandKill>() != null)
@@ -24,20 +24,5 @@ public class Goal : Gr_Tile
                 unit.gameObject.GetComponent<PlayerAgent2>().HandleGoToGoal();
             }
         }   */
-    }
-    public void OnTriggerEnter2D(Collision2D collider)
-    {
-        Debug.Log("Collide");
-        if (collider is Player)
-        {
-            if (collider.gameObject.GetComponent<PlayerAgentGoalandKill>() != null)
-            {
-                collider.gameObject.GetComponent<PlayerAgentGoalandKill>().HandleGoToGoal();
-            }
-            else if (collider.gameObject.GetComponent<PlayerAgent2>() != null)
-            {
-                collider.gameObject.GetComponent<PlayerAgent2>().HandleGoToGoal();
-            }
-        }   
     }
 }

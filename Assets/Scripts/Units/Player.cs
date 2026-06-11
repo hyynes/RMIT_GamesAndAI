@@ -21,7 +21,7 @@ public class Player : Unit
     void Start()
     {
         health = 10;
-        Move(Gr_Grid.instance.spawnInfo.spawn);
+        ImmediatelyMove(Gr_Grid.instance.spawnInfo.spawn);
         InitialisePosition();
     }
     

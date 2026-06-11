@@ -42,8 +42,8 @@ public static class ProceduralRoomsGenerator
         HashSet<Vector2Int> floor = new HashSet<Vector2Int>();
         foreach (var room in roomList)
         {
-            var offsetX = offset + Random.Range(-variance, variance);
-            var offsetY = offset + Random.Range(-variance, variance);
+            var offsetX = offset + Random.Range(0, variance);
+            var offsetY = offset + Random.Range(0, variance);
             for (int col = offsetX; col < room.size.x - offsetX; col++)
             {
                 for (int row = offsetY; row < room.size.y - offsetY; row++)

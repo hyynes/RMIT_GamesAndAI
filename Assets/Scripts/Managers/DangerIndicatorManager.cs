@@ -40,24 +40,19 @@ public class DangerIndicatorManager : MonoBehaviour
     {
         if (parent == null)
         {
-            Debug.LogWarning("Attempted to set tiles with null parent");
             return;
         }
         
         if (tiles == null || tiles.Count == 0)
         {
-            Debug.LogWarning("Attempted to set empty or null tiles list");
             return;
         }
         
-        // IMPORTANT FIX: Remove existing entry first to avoid duplicate key
         if (enemyAttackRanges.ContainsKey(parent))
         {
-            // Remove old tiles from highlight counts before adding new ones
             RemoveTilesToHighlight(parent);
         }
         
-        // Now add the new range
         enemyAttackRanges.Add(parent, tiles);
         
         foreach (Gr_Tile tile in tiles)

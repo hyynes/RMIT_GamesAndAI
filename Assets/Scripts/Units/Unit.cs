@@ -64,7 +64,6 @@ public abstract class Unit : MonoBehaviour
             newPosition.z = transform.position.z; // Keep the original Z value
             // transform.position = newPosition;
             
-            
             StartCoroutine(LerpMove(newPosition));
         }
         else
@@ -76,6 +75,18 @@ public abstract class Unit : MonoBehaviour
         }
     }
 
+    public void ImmediatelyMove(Vector2 newWorldPosition)
+    {
+        Gr_Tile newTile = Gr_Grid.instance.NodeFromWorldPoint(newWorldPosition);
+        if (newTile != null && newTile.walkable)
+        {
+            currentPosition = newTile;
+            currentPosition.SetOccupant(this);
+            currentPosition.OnEnter(this);
+            transform.position = currentPosition.worldPosition;
+        }
+    }
+    
     private IEnumerator LerpMove(Vector3 targetPosition)
     {
         isMoving = true;

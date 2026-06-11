@@ -22,6 +22,8 @@ public class Gr_Grid : MonoBehaviour
     public static Gr_Grid instance { get; private set; }
     public GridInfo gridInfo;
     public SpawnInfo spawnInfo;
+    public List<Enemy> enemiesToSpawn;
+    public int maxEnemiesPerRoom = 2;
     
     [Header("Tilemap References")]
     public Tilemap groundTilemap;      
@@ -39,7 +41,12 @@ public class Gr_Grid : MonoBehaviour
     public int gridSizeX, gridSizeY;
     public int minRoomWidth = 7, minRoomHeight = 7;
     public int roomOffset = 1;
+    Dictionary<BoundsInt, List<Vector2Int>> roomBounds = new();
 
+    public Enemy GetRandomEnemy()
+    {
+        return enemiesToSpawn[Random.Range(0, enemiesToSpawn.Count)];
+    }
     public void GenerateRooms()
     {
         List<BoundsInt> rooms = ProceduralRoomsGenerator.BinarySpacePartitioning(new BoundsInt(Vector3Int.zero, new Vector3Int(gridSizeX, gridSizeY, 0)), minRoomHeight, minRoomWidth);
@@ -54,9 +61,7 @@ public class Gr_Grid : MonoBehaviour
         {
             for (int j = i + 1; j < rooms.Count; j++)
             {
-                float dist = Vector2.Distance(
-                    rooms[i].center,
-                    rooms[j].center);
+                float dist = Vector2.Distance(rooms[i].center, rooms[j].center);
 
                 if (dist > maxDistance)
                 {
@@ -75,8 +80,20 @@ public class Gr_Grid : MonoBehaviour
         foreach (var room in rooms)
         {
             roomCenters.Add(ProceduralRoomsGenerator.GetRoomCenter(room));
-        }
             
+            List<Vector2Int> tiles = new();
+            
+            foreach (var tile in gridInfo.rooms)
+            {
+                Vector3Int indexedTile = new Vector3Int(tile.x, tile.y, 0);
+                if (room.Contains(indexedTile))
+                    tiles.Add(tile);
+            }
+
+            roomBounds[room] = tiles;
+        }
+        
+        
         gridInfo.corridors = ProceduralRoomsGenerator.ConnectRooms(roomCenters);
         HashSet<Vector2Int> floorTiles = new(gridInfo.rooms);
         floorTiles.UnionWith(gridInfo.corridors);
@@ -87,6 +104,24 @@ public class Gr_Grid : MonoBehaviour
         PaintWallTiles(walls);
         PaintGroundTiles(floorTiles);
         PaintDoorTile(spawnInfo.destination);
+    }
+
+    // FIX THIS DANNY
+    void SpawnEnemies()
+    {
+        foreach (var room in roomBounds)
+        {
+            int enemiesToSpawn = Random.Range(1, maxEnemiesPerRoom);
+
+            for (int i = 0; i < enemiesToSpawn; i++)
+            {
+                Vector2Int spawnTile = room.Value[Random.Range(0, room.Value.Count)];
+                Vector3 worldPos = groundTilemap.GetCellCenterWorld((Vector3Int)spawnTile);
+
+                Enemy enemy = Instantiate(GetRandomEnemy(), worldPos, Quaternion.identity);
+                enemy.ImmediatelyMove(worldPos);
+            }
+        }
     }
     
     void Start()
@@ -102,6 +137,7 @@ public class Gr_Grid : MonoBehaviour
         }
         
         CreateGrid();
+        SpawnEnemies();
     }
 
     public void CreateGrid()
@@ -150,6 +186,7 @@ public class Gr_Grid : MonoBehaviour
         {
             Vector3Int cell = new Vector3Int(pos.x, pos.y, 0);
             obstacleTilemap.SetTile(cell, obstacleTile);
+            groundTilemap.SetTile(cell, obstacleTile);
         }
     }
 
