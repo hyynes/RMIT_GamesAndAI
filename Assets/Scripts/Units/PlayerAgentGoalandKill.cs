@@ -40,15 +40,15 @@ public class PlayerAgentGoalandKill : Agent
         enemiesKilled = new List<Unit>();
         Debug.Log("Enemy Count:" + enemies.Count);
         initialEnemyCount= enemies.Count;
-        goal.gameObject.SetActive(false);
     }
 
     // Update is called once per frame
     public override void OnEpisodeBegin()
     {
-        //Debug.Log($"=== EPISODE BEGIN ===");
+        Debug.Log($"=== EPISODE BEGIN ===");
         Debug.Log("Starting Training: " + runCount);
         runCount++;
+        goal.gameObject.SetActive(true);
         //Debug.Log("Start Training");
        // Debug.Log("Number of enemies in the initial episde: " + enemies.Count);
         //GameStateManager.instance.enemies = enemies;
@@ -66,7 +66,7 @@ public class PlayerAgentGoalandKill : Agent
             {
                 enemy.health = 1;
             }
-            Debug.Log("Current enemy hp: "+ enemy.health);
+            //Debug.Log("Current enemy hp: "+ enemy.health);
             enemy.gameObject.SetActive(true);
             //enemy.health = 1;
             enemy.transform.position = enemy.currentPosition.worldPosition;
@@ -119,25 +119,35 @@ public class PlayerAgentGoalandKill : Agent
             case 0:
                 AddReward(-1f);
                 Debug.Log("Do Nothing");
+                //GameStateManager.instance.ProcessAllEnemyActions();
+                HandlePlayerDead(player.health);
                 break;
             // move up
             case 1:
                 //HandleHitWall(new Vector2(transform.position.x, transform.position.y + 1));
                 player.Move(new Vector2(transform.position.x, transform.position.y + 1));
+                //GameStateManager.instance.ProcessAllEnemyActions();
+                HandlePlayerDead(player.health);
                 break;
             // move right
             case 2:
                 //HandleHitWall(new Vector2(transform.position.x - 1, transform.position.y));
                 player.Move(new Vector2(transform.position.x - 1, transform.position.y));
+                //GameStateManager.instance.ProcessAllEnemyActions();
+                HandlePlayerDead(player.health);
                 break;
             // move down
             case 3:
                 //HandleHitWall(new Vector2(transform.position.x, transform.position.y - 1));
                 player.Move(new Vector2(transform.position.x, transform.position.y - 1));
+                //GameStateManager.instance.ProcessAllEnemyActions();
+                HandlePlayerDead(player.health);
                 break;
             case 4:
                 //HandleHitWall(new Vector2(transform.position.x + 1, transform.position.y));
                 player.Move(new Vector2(transform.position.x + 1, transform.position.y));
+               // GameStateManager.instance.ProcessAllEnemyActions();
+                HandlePlayerDead(player.health);
                 break;
             // attack top - melee
             case 5:
@@ -147,6 +157,8 @@ public class PlayerAgentGoalandKill : Agent
                 HandleHitEnemy(EffectRangeUp);
                 player.attacks[0].executeAttack(EffectRangeUp);
                 HandleKillAllEnemies();
+                //GameStateManager.instance.ProcessAllEnemyActions();
+                HandlePlayerDead(player.health);
                 break;
             // attack bottom - melee
             case 6:
@@ -156,6 +168,8 @@ public class PlayerAgentGoalandKill : Agent
                 HandleHitEnemy(EffectRangeDown);
                 player.attacks[0].executeAttack(EffectRangeDown);
                 HandleKillAllEnemies();
+                //GameStateManager.instance.ProcessAllEnemyActions();
+                HandlePlayerDead(player.health);                
                 break;
             // attack right - melee
             case 7:
@@ -165,6 +179,8 @@ public class PlayerAgentGoalandKill : Agent
                 HandleHitEnemy(EffectRangeRight);
                 player.attacks[0].executeAttack(EffectRangeRight);
                 HandleKillAllEnemies();
+               // GameStateManager.instance.ProcessAllEnemyActions();
+                HandlePlayerDead(player.health);                
                 break;
             // attack left  - melee
             case 8:
@@ -174,18 +190,19 @@ public class PlayerAgentGoalandKill : Agent
                 HandleHitEnemy(EffectRangeLeft);
                 player.attacks[0].executeAttack(EffectRangeLeft);
                 HandleKillAllEnemies();
+                //GameStateManager.instance.ProcessAllEnemyActions();
+                HandlePlayerDead(player.health);    
                 break;
         }
     }
 
-    public void HandleGettingHit(int health)
+    public void HandlePlayerDead(int health)
     {
+        // if it dies 
         if(health <=0)
         {
-        }
-        else
-        {
             AddReward(-1f);
+            EndEpisode();
         }
     }
 
@@ -199,19 +216,20 @@ public class PlayerAgentGoalandKill : Agent
             //Debug.Log(GameStateManager.instance.enemies.Count);
             if (enemy.health<=0)
             {
-                AddReward(1f);
+                AddReward(2f);
                 enemyCount += 1;
                 //Debug.Log(runCount + " enemyCount = " + enemyCount);
-                 if (enemyCount >= enemies.Count)
-                 {
-                     //Debug.Log("No enemies left");
-                     //Debug.Log("End episode");
-                     AddReward(1f);
-                     enemiesKilled.Clear();
-                     //GameStateManager.instance.enemies = enemies;
-                     enemyCount = 0;
-                     EndEpisode();
-                 }
+                 //if (enemyCount >= enemies.Count)
+                 //{
+                    //  //Debug.Log("No enemies left");
+                    //  //Debug.Log("End episode");
+                    //  AddReward(1f);
+                    //  enemiesKilled.Clear();
+                    //  //GameStateManager.instance.enemies = enemies;
+                    //  enemyCount = 0;
+                    //  EndEpisode();
+                    //goal.gameObject.SetActive(true);
+                 //}
                 //Debug.Log("Continue process");
             }
         }
@@ -234,6 +252,7 @@ public class PlayerAgentGoalandKill : Agent
         }
         else
         {
+            AddReward(1f);
             Debug.Log("Went to goal");
             Debug.Log("End Episode");
             EndEpisode();

@@ -191,7 +191,7 @@ GameObject:
   - component: {fileID: 168632737}
   - component: {fileID: 168632736}
   - component: {fileID: 168632738}
-  m_Layer: 3
+  m_Layer: 7
   m_Name: Wizard
   m_TagString: Enemies
   m_Icon: {fileID: 0}
@@ -382,7 +382,7 @@ GameObject:
   - component: {fileID: 331688545}
   - component: {fileID: 331688544}
   - component: {fileID: 331688548}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Wizard
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2895,7 +2895,7 @@ GameObject:
   - component: {fileID: 763481132}
   - component: {fileID: 763481131}
   - component: {fileID: 763481130}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: goalCollider
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2992,7 +2992,7 @@ GameObject:
   - component: {fileID: 771201698}
   - component: {fileID: 771201697}
   - component: {fileID: 771201696}
-  m_Layer: 3
+  m_Layer: 7
   m_Name: Ogre (1)
   m_TagString: Enemies
   m_Icon: {fileID: 0}
@@ -7606,7 +7606,7 @@ MonoBehaviour:
   m_RayLength: 50
   m_RayLayerMask:
     serializedVersion: 2
-    m_Bits: 4294967048
+    m_Bits: 4294967168
   m_ObservationStacks: 1
   m_AlternatingRayOrder: 1
   m_UseBatchedRaycasts: 0
@@ -7639,7 +7639,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f67c7e722ba14acd9153bb4488bff6e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.ML-Agents::Unity.MLAgents.Sensors.RayPerceptionSensorComponent2D
-  m_SensorName: RayPerceptionSensor
+  m_SensorName: GoalSensor
   m_DetectableTags: []
   m_RaysPerDirection: 50
   m_MaxRayDegrees: 70
@@ -7647,7 +7647,7 @@ MonoBehaviour:
   m_RayLength: 20
   m_RayLayerMask:
     serializedVersion: 2
-    m_Bits: 4294967168
+    m_Bits: 4294967048
   m_ObservationStacks: 1
   m_AlternatingRayOrder: 1
   m_UseBatchedRaycasts: 0
@@ -7692,7 +7692,7 @@ GameObject:
   - component: {fileID: 1471009796}
   - component: {fileID: 1471009795}
   - component: {fileID: 1471009794}
-  m_Layer: 3
+  m_Layer: 7
   m_Name: Ogre
   m_TagString: Enemies
   m_Icon: {fileID: 0}
@@ -9894,7 +9894,7 @@ GameObject:
   - component: {fileID: 1536672868}
   - component: {fileID: 1536672867}
   - component: {fileID: 1536672866}
-  m_Layer: 3
+  m_Layer: 7
   m_Name: Barbarian
   m_TagString: Enemies
   m_Icon: {fileID: 0}
