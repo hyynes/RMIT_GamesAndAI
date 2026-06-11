@@ -21,7 +21,7 @@ public class Player : Unit
     void Start()
     {
         health = 10;
-        Move(Gr_Grid.instance.GetRandomGroundTile().worldPosition);
+        Move(Gr_Grid.instance.spawnInfo.spawn);
         InitialisePosition();
     }
     

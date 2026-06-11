@@ -1,30 +1,28 @@
+using NUnit.Framework.Constraints;
+using Unity.VisualScripting;
 using UnityEngine;
 
-public class Goal : MonoBehaviour
+public class Goal : Gr_Tile
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public Goal(Vector2 _worldPos)
     {
-        
+        walkable = true;
+        worldPosition = _worldPos;
     }
-
-    // Update is called once per frame
-    void Update()
+    
+    public override void OnEnter(Unit unit)
     {
-        
-    }
-
-    public void OnTriggerEnter2D(Collider2D collider)
-    {
-        if (collider.gameObject.CompareTag("Player"))
+        Debug.Log("hai ^_^");
+        /*if (unit is Player)
         {
-            if (collider.gameObject.GetComponent<PlayerAgentGoalandKill>() != null)
+            if (unit.gameObject.GetComponent<PlayerAgentGoalandKill>() != null)
             {
-                collider.gameObject.GetComponent<PlayerAgentGoalandKill>().HandleGotoGoal();
-            } else if (collider.gameObject.GetComponent<PlayerAgent2>() != null)
-            {
-                collider.gameObject.GetComponent<PlayerAgent2>().HandleGoToGoal();
+                unit.gameObject.GetComponent<PlayerAgentGoalandKill>().HandleGoToGoal();
             }
-        }
+            else if (unit.gameObject.GetComponent<PlayerAgent2>() != null)
+            {
+                unit.gameObject.GetComponent<PlayerAgent2>().HandleGoToGoal();
+            }
+        }   */
     }
 }

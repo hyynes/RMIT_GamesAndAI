@@ -47,7 +47,8 @@ public class PlayerAgentGoalandKill : Agent
         Debug.Log($"=== EPISODE BEGIN ===");
         Debug.Log("Starting Training: " + runCount);
         runCount++;
-        goal.gameObject.SetActive(true);
+        // goal.gameObject.SetActive(true);
+        
         //Debug.Log("Start Training");
        // Debug.Log("Number of enemies in the initial episde: " + enemies.Count);
         //GameStateManager.instance.enemies = enemies;
@@ -243,9 +244,9 @@ public class PlayerAgentGoalandKill : Agent
         //  }
     }
 
-    public void HandleGotoGoal()
+    public void HandleGoToGoal()
     {
-        if(goal.gameObject.activeSelf == false)
+        /*if(goal.gameObject.activeSelf == false)
         {
             AddReward(-1f);
         }
@@ -255,7 +256,7 @@ public class PlayerAgentGoalandKill : Agent
             Debug.Log("Went to goal");
             Debug.Log("End Episode");
             EndEpisode();
-        }
+        }*/
     }
 
     public void HandleHitEnemy(List<Gr_Tile> effectRange)

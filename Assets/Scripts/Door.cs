@@ -1,8 +1,10 @@
+using NUnit.Framework.Constraints;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
 public class Door : MonoBehaviour
 {
+    
     public Gr_Tile currentPosition;
 
     public Tilemap doorTilemap;

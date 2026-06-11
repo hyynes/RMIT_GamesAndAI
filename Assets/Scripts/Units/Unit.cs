@@ -58,6 +58,7 @@ public abstract class Unit : MonoBehaviour
             // Update position to the existing grid tile
             currentPosition = newTile;
             currentPosition.SetOccupant(this);
+            currentPosition.OnEnter(this);
             
             Vector3 newPosition = currentPosition.worldPosition;
             newPosition.z = transform.position.z; // Keep the original Z value

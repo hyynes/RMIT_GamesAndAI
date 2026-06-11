@@ -36,4 +36,6 @@ public class Gr_Tile
             this.walkable = true;
         }
     }
+    
+    public virtual void OnEnter(Unit unit) { }
 }

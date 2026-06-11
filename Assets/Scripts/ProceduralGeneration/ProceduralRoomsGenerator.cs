@@ -55,7 +55,11 @@ public static class ProceduralRoomsGenerator
         }
         return floor;
     }
-    
+
+    public static Vector2Int GetRoomCenter(BoundsInt room)
+    {
+        return (Vector2Int)Vector3Int.RoundToInt(room.center);
+    }
     public static HashSet<Vector2Int> ConnectRooms(List<Vector2Int> roomCenters)
     {
         HashSet<Vector2Int> corridors = new HashSet<Vector2Int>();

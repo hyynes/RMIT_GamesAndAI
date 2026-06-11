@@ -71,14 +71,14 @@ public class PlayerAgent2 : Agent
         }
     
         // Reset goal
-        int randomInt = UnityEngine.Random.Range(0, goalList.Length);
+        /*int randomInt = UnityEngine.Random.Range(0, goalList.Length);
         foreach (Goal goal in goalList)
         {
             if (goal != null)
                 goal.gameObject.SetActive(false);
         }
         if (goalList[randomInt] != null)
-            goalList[randomInt].gameObject.SetActive(true);
+            goalList[randomInt].gameObject.SetActive(true);*/
     }
 
     private int GetEnemyMaxHealth(Enemy enemy)
@@ -117,7 +117,7 @@ public class PlayerAgent2 : Agent
               }
           }
 
-          foreach (Goal goal in goalList)
+          /*foreach (Goal goal in goalList)
           {
               if (goal.enabled)
               {
@@ -132,7 +132,7 @@ public class PlayerAgent2 : Agent
                   sensor.AddObservation(-1.0f); 
                   sensor.AddObservation(-1.0f);
               }
-          }
+          }*/
      }
 
     public override void OnActionReceived(ActionBuffers actions)
@@ -255,7 +255,7 @@ public class PlayerAgent2 : Agent
         }
         
         // Don't loop through all goals - just check if the active goal is reached
-        foreach (Goal goal in goalList)
+        /*foreach (Goal goal in goalList)
         {
             if (goal.gameObject.activeSelf)
             {
@@ -265,7 +265,7 @@ public class PlayerAgent2 : Agent
                 EndEpisode();
                 return;  // Exit after handling
             }
-        }
+        }*/
     
         // If we get here, no active goal was found (shouldn't happen if called from trigger)
         Debug.LogWarning("HandleGoToGoal called but no active goal found");
