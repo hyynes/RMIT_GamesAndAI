@@ -19,8 +19,8 @@ behaviors:
       extrinsic:
         gamma: 0.99
         strength: 1.0
-    max_steps: 999999999
+    max_steps: 99999999
     time_horizon: 64
     summary_freq: 500
-    keep_checkpoints: 5
-    checkpoint_interval: 100
+    keep_checkpoints: true
+    checkpoint_interval: 1000

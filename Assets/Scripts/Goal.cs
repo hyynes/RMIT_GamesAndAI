@@ -18,7 +18,7 @@ public class Goal : MonoBehaviour
     {
         if(collider.gameObject.CompareTag("Player"))
         {
-            collider.gameObject.GetComponent<PlayerAgent1>().HandleGotoGoal();
+            collider.gameObject.GetComponent<PlayerAgentGoalandKill>().HandleGotoGoal();
         }
     }
 }

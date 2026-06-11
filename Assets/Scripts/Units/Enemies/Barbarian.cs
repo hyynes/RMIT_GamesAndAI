@@ -163,7 +163,7 @@ public class Barbarian : Enemy
         Debug.Log("Current health of barbarian: " + health);
         if(health <= 0)
         {
-            gsm.RemoveEnemy(this);
+            //gsm.RemoveEnemy(this);
             gameObject.SetActive(false);
             currentPosition.walkable = true;
             currentPosition.occupant = null;

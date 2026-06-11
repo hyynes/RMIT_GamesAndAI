@@ -154,8 +154,15 @@ MonoBehaviour:
     m_Bits: 64
   groundTilemap: {fileID: 1491148930}
   obstacleTilemap: {fileID: 971111336}
-  gridWorldSize: {x: 30, y: 20}
-  gridSize: 0.5
+  doorTilemap: {fileID: 0}
+  groundTile: {fileID: 0}
+  obstacleTile: {fileID: 0}
+  bProcGen: 0
+  gridSizeX: 0
+  gridSizeY: 0
+  minRoomWidth: 7
+  minRoomHeight: 7
+  roomOffset: 1
 --- !u!4 &23341607
 Transform:
   m_ObjectHideFlags: 0
@@ -352,7 +359,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Wizard
   moveDuration: 0.2
   health: 0
-  grGrid: {fileID: 0}
   isMoving: 0
   isFacingRight: 1
   player: {fileID: 0}
@@ -397,7 +403,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Wizard
   moveDuration: 0.2
   health: 0
-  grGrid: {fileID: 0}
   isMoving: 0
   isFacingRight: 1
   player: {fileID: 0}
@@ -3008,7 +3013,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   moveDuration: 0.2
   health: 0
-  grGrid: {fileID: 0}
   isMoving: 0
   isFacingRight: 1
   player: {fileID: 0}
@@ -7343,8 +7347,8 @@ GameObject:
   - component: {fileID: 1129487361}
   - component: {fileID: 1129487363}
   - component: {fileID: 1129487364}
-  - component: {fileID: 1129487365}
   - component: {fileID: 1129487366}
+  - component: {fileID: 1129487367}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -7456,14 +7460,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   moveDuration: 0.2
   health: 0
-  grGrid: {fileID: 23341606}
   isMoving: 0
   isFacingRight: 1
   attacks:
   - {fileID: 11400000, guid: 7278a19b15f80b8468cb41b26052b3c6, type: 2}
   - {fileID: 11400000, guid: 6fcd4f2108491482494031b4092a7b2b, type: 2}
   - {fileID: 11400000, guid: 7fec57e7c8b8b46529425dc527bc17c7, type: 2}
-  selectedAttack: {fileID: 0}
 --- !u!114 &1129487358
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7625,32 +7627,6 @@ MonoBehaviour:
   DecisionPeriod: 5
   DecisionStep: 0
   TakeActionsBetweenDecisions: 1
---- !u!114 &1129487365
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1129487352}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 94aafa7a065b08249a8e438c907c272b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerAgent1
-  agentParameters:
-    maxStep: 0
-  hasUpgradedFromAgentParameters: 1
-  MaxStep: 0
-  speedMultiplier: 200
-  player: {fileID: 1129487356}
-  root: {fileID: 0}
-  enemies:
-  - {fileID: 168632738}
-  - {fileID: 771201696}
-  - {fileID: 1471009794}
-  - {fileID: 1536672866}
-  grid: {fileID: 23341606}
-  goal: {fileID: 763481130}
 --- !u!114 &1129487366
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7677,6 +7653,32 @@ MonoBehaviour:
   m_UseBatchedRaycasts: 0
   rayHitColor: {r: 0.17368424, g: 1, b: 0, a: 1}
   rayMissColor: {r: 1, g: 1, b: 1, a: 1}
+--- !u!114 &1129487367
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1129487352}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 88049776b8ef9433988125f2155b65f7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerAgentGoalandKill
+  agentParameters:
+    maxStep: 0
+  hasUpgradedFromAgentParameters: 1
+  MaxStep: 0
+  speedMultiplier: 200
+  player: {fileID: 1129487356}
+  root: {fileID: 0}
+  enemies:
+  - {fileID: 168632738}
+  - {fileID: 1536672866}
+  - {fileID: 1471009794}
+  - {fileID: 771201696}
+  grid: {fileID: 23341606}
+  goal: {fileID: 763481130}
 --- !u!1 &1471009793
 GameObject:
   m_ObjectHideFlags: 0
@@ -7711,7 +7713,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   moveDuration: 0.2
   health: 0
-  grGrid: {fileID: 0}
   isMoving: 0
   isFacingRight: 1
   player: {fileID: 0}
@@ -9914,7 +9915,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Barbarian
   moveDuration: 0.2
   health: 0
-  grGrid: {fileID: 0}
   isMoving: 0
   isFacingRight: 1
   player: {fileID: 0}

@@ -258,7 +258,7 @@ public class Wizard : Enemy
         Debug.Log("Current health of Wizard: " + health);
         if(health <= 0)
         {
-            gsm.RemoveEnemy(this);
+            //gsm.RemoveEnemy(this);
             gameObject.SetActive(false);
             currentPosition.walkable = true;
             currentPosition.occupant = null;

@@ -189,16 +189,16 @@ public class PlayerAgentGoalandKill : Agent
                 AddReward(1f);
                 enemyCount += 1;
                 Debug.Log(runCount + " enemyCount = " + enemyCount);
-                // if (enemyCount >= enemies.Count)
-                // {
-                //     Debug.Log("No enemies left");
-                //     Debug.Log("End episode");
-                //     //AddReward(1f);
-                //     enemiesKilled.Clear();
-                //     //GameStateManager.instance.enemies = enemies;
-                //     enemyCount = 0;
-                //     EndEpisode();
-                // }
+                 if (enemyCount >= enemies.Count)
+                 {
+                     Debug.Log("No enemies left");
+                     Debug.Log("End episode");
+                     AddReward(1f);
+                     enemiesKilled.Clear();
+                     //GameStateManager.instance.enemies = enemies;
+                     enemyCount = 0;
+                     EndEpisode();
+                 }
                 Debug.Log("Continue process");
             }
         }
