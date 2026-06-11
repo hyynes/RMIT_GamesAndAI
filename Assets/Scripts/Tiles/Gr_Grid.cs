@@ -1,14 +1,20 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Rendering.VirtualTexturing;
 using UnityEngine.Tilemaps;
 using Random = UnityEngine.Random;
+
+public struct GridInfo
+{
+    public HashSet<Vector2Int> corridors;
+    public HashSet<Vector2Int> rooms;
+}
 
 public class Gr_Grid : MonoBehaviour
 {
     public static Gr_Grid instance { get; private set; }
-    public bool displayGridGizmos;
-    public LayerMask unwalkableMask;
+    public GridInfo gridInfo;
     
     [Header("Tilemap References")]
     public Tilemap groundTilemap;      
@@ -35,12 +41,25 @@ public class Gr_Grid : MonoBehaviour
 
         if (bProcGen)
         {
-            HashSet<Vector2Int> ground = ProceduralRoomsGenerator.instance.ProcedurallyGenerateRooms(gridSizeX, gridSizeY, minRoomHeight, minRoomWidth, roomOffset);
-            HashSet<Vector2Int> walls = ProceduralRoomsGenerator.instance.CreateWalls(ground);
+            List<BoundsInt> roomList = ProceduralRoomsGenerator.BinarySpacePartitioning(new BoundsInt(Vector3Int.zero, new Vector3Int(gridSizeX, gridSizeY, 0)), minRoomHeight, minRoomWidth);
+            gridInfo.rooms = ProceduralRoomsGenerator.CreateRooms(roomList, roomOffset);
+            
+            List<Vector2Int> roomCenters = new List<Vector2Int>();
         
+            foreach (var room in roomList)
+            {
+                roomCenters.Add((Vector2Int)Vector3Int.RoundToInt(room.center));
+            }
+            
+            gridInfo.corridors = ProceduralRoomsGenerator.ConnectRooms(roomCenters);
+            HashSet<Vector2Int> floorTiles = new(gridInfo.rooms);
+            floorTiles.UnionWith(gridInfo.corridors);
+            
+            HashSet<Vector2Int> walls = ProceduralRoomsGenerator.CreateWalls(floorTiles);
+            
             ClearTiles();
             PaintWallTiles(walls);
-            PaintGroundTiles(ground);
+            PaintGroundTiles(floorTiles);
         }
 
         CreateGrid();

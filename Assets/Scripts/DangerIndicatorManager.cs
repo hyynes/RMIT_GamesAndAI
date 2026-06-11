@@ -12,6 +12,7 @@ public class DangerIndicatorManager : MonoBehaviour
     public float pulseFrequency = 3f;
     public float pulseStrength = 0.5f;
     public Dictionary<Enemy, List<Gr_Tile>> enemyAttackRanges = new Dictionary<Enemy, List<Gr_Tile>>();
+    public Dictionary<Vector3Int, int> tileHighlightCounts = new Dictionary<Vector3Int, int>();
 
     public void Awake()
     {
@@ -42,9 +43,19 @@ public class DangerIndicatorManager : MonoBehaviour
         {
             Vector3 worldPos = tile.worldPosition;
             Vector3Int cellPos = groundTilemap.WorldToCell(worldPos);
+            
             if (groundTilemap.GetTile(cellPos) != null)
             {
                 highlightTilemap.SetTile(cellPos, groundTilemap.GetTile(cellPos));
+            }
+            
+            if (tileHighlightCounts.ContainsKey(cellPos))
+            {
+                tileHighlightCounts[cellPos]++;
+            }
+            else
+            {
+                tileHighlightCounts[cellPos] = 1;
             }
         }
     }
@@ -61,7 +72,14 @@ public class DangerIndicatorManager : MonoBehaviour
         {
             Vector3 worldPos = tile.worldPosition;
             Vector3Int cellPos = groundTilemap.WorldToCell(worldPos);
-            highlightTilemap.SetTile(cellPos, null);
+            
+            tileHighlightCounts[cellPos]--;
+
+            if (tileHighlightCounts[cellPos] <= 0)
+            {
+                tileHighlightCounts.Remove(cellPos);
+                highlightTilemap.SetTile(cellPos, null);
+            }
         }
     }
 }

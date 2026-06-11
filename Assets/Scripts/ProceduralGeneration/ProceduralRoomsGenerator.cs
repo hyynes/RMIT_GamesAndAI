@@ -2,40 +2,10 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
-public class ProceduralRoomsGenerator : MonoBehaviour
+public static class ProceduralRoomsGenerator
 {
-    public static ProceduralRoomsGenerator instance { get; private set;}
-    public int variance = 2;
-    
-    // public List<Room> rooms = new List<Room>();
-    
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Awake()
-    {
-        if (instance == null)
-            instance = this;
-        else
-        {
-            Destroy(gameObject);
-        }
-    }
-    
-    public HashSet<Vector2Int> ProcedurallyGenerateRooms(int dungeonWidth, int dungeonHeight, int minRoomHeight, int minRoomWidth, int offset)
-    {
-        var roomList = BinarySpacePartitioning(new BoundsInt(Vector3Int.zero, new Vector3Int(dungeonWidth, dungeonHeight, 0)), minRoomHeight, minRoomWidth);
-        HashSet<Vector2Int> ground = CreateRooms(roomList, offset);
-        List<Vector2Int> roomCenters = new List<Vector2Int>();
-        foreach (var room in roomList)
-        {
-            roomCenters.Add((Vector2Int)Vector3Int.RoundToInt(room.center));
-        }
-
-        HashSet<Vector2Int> corridors = ConnectRooms(roomCenters);
-        ground.UnionWith(corridors);
-        return ground;
-    }
-    
-    public HashSet<Vector2Int> CreateWalls(HashSet<Vector2Int> floor)
+    public static int variance = 2;
+    public static HashSet<Vector2Int> CreateWalls(HashSet<Vector2Int> floor)
     {
         HashSet<Vector2Int> walls = new HashSet<Vector2Int>();
 
@@ -67,7 +37,7 @@ public class ProceduralRoomsGenerator : MonoBehaviour
         return walls;
     }
     
-    private HashSet<Vector2Int> CreateRooms(List<BoundsInt> roomList, int offset)
+    public static HashSet<Vector2Int> CreateRooms(List<BoundsInt> roomList, int offset)
     {
         HashSet<Vector2Int> floor = new HashSet<Vector2Int>();
         foreach (var room in roomList)
@@ -86,7 +56,7 @@ public class ProceduralRoomsGenerator : MonoBehaviour
         return floor;
     }
     
-    private HashSet<Vector2Int> ConnectRooms(List<Vector2Int> roomCenters)
+    public static HashSet<Vector2Int> ConnectRooms(List<Vector2Int> roomCenters)
     {
         HashSet<Vector2Int> corridors = new HashSet<Vector2Int>();
         var currentRoomCenter = roomCenters[Random.Range(0, roomCenters.Count)];
@@ -96,14 +66,14 @@ public class ProceduralRoomsGenerator : MonoBehaviour
         {
             Vector2Int closest = FindClosestPoint(currentRoomCenter, roomCenters);
             roomCenters.Remove(closest);
-            HashSet<Vector2Int> newCorridor = CreateCorridor(currentRoomCenter, closest);
+            HashSet<Vector2Int> newCorridor = CreateCorridors(currentRoomCenter, closest);
             currentRoomCenter = closest;
             corridors.UnionWith(newCorridor);
         }
         return corridors;
     }
     
-    private Vector2Int FindClosestPoint(Vector2Int currentRoomCenter, List<Vector2Int> roomCenters)
+    public static Vector2Int FindClosestPoint(Vector2Int currentRoomCenter, List<Vector2Int> roomCenters)
     {
         Vector2Int closest = Vector2Int.zero;
         float distance = float.MaxValue;
@@ -119,7 +89,7 @@ public class ProceduralRoomsGenerator : MonoBehaviour
         return closest;
     }
     
-    private HashSet<Vector2Int> CreateCorridor(Vector2Int currentRoomCenter, Vector2Int destination)
+    public static HashSet<Vector2Int> CreateCorridors(Vector2Int currentRoomCenter, Vector2Int destination)
     {
         HashSet<Vector2Int> corridor = new HashSet<Vector2Int>();
         var position = currentRoomCenter;
@@ -150,7 +120,7 @@ public class ProceduralRoomsGenerator : MonoBehaviour
         return corridor;
     }
     
-    public List<BoundsInt> BinarySpacePartitioning(BoundsInt spaceToSplit, int minRoomHeight, int minRoomWidth)
+    public static List<BoundsInt> BinarySpacePartitioning(BoundsInt spaceToSplit, int minRoomHeight, int minRoomWidth)
     {
         Queue<BoundsInt> roomsQueue = new Queue<BoundsInt>();
         List<BoundsInt> roomsList = new List<BoundsInt>();
@@ -204,7 +174,7 @@ public class ProceduralRoomsGenerator : MonoBehaviour
         return roomsList;
     }
 
-    public Vector2Int GetRandomDirection()
+    public static Vector2Int GetRandomDirection()
     {
         return Random.value < 0.5f ? Vector2Int.up :
             Random.value < 0.5f  ? Vector2Int.down :
@@ -212,7 +182,7 @@ public class ProceduralRoomsGenerator : MonoBehaviour
             Vector2Int.right;
     }
     
-    private void SplitVertically(int minWidth, Queue<BoundsInt> roomsQueue, BoundsInt room)
+    private static void SplitVertically(int minWidth, Queue<BoundsInt> roomsQueue, BoundsInt room)
     {
         // find random split within range
         int xSplit = Random.Range(minWidth, room.size.x - minWidth + 1);
@@ -228,7 +198,7 @@ public class ProceduralRoomsGenerator : MonoBehaviour
         }
     }
 
-    private void SplitHorizontally(int minHeight, Queue<BoundsInt> roomsQueue, BoundsInt room)
+    private static void SplitHorizontally(int minHeight, Queue<BoundsInt> roomsQueue, BoundsInt room)
     {
         // find random split within range
         int ySplit = Random.Range(minHeight, room.size.y - minHeight + 1);
