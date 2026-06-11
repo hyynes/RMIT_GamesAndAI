@@ -27,6 +27,7 @@ public class Goal : Gr_Tile
     }
     public void OnTriggerEnter2D(Collision2D collider)
     {
+        Debug.Log("Collide");
         if (collider is Player)
         {
             if (collider.gameObject.GetComponent<PlayerAgentGoalandKill>() != null)
