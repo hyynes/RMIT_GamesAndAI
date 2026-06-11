@@ -148,15 +148,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 67031822910e6824cbaf9e83ddfb2dd0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Grid
-  displayGridGizmos: 0
-  unwalkableMask:
-    serializedVersion: 2
-    m_Bits: 0
   groundTilemap: {fileID: 1522064699}
   obstacleTilemap: {fileID: 1626833801}
   doorTilemap: {fileID: 1027463976}
   groundTile: {fileID: 11400000, guid: 338c4c65bcef0a84e9ce9c985832c74e, type: 2}
   obstacleTile: {fileID: 11400000, guid: 435260d9ecc346940a424649a666739a, type: 2}
+  doorTile: {fileID: 0}
   bProcGen: 0
   gridSizeX: 0
   gridSizeY: 0
@@ -7945,6 +7942,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 7278a19b15f80b8468cb41b26052b3c6, type: 2}
   - {fileID: 11400000, guid: 6fcd4f2108491482494031b4092a7b2b, type: 2}
   - {fileID: 11400000, guid: 7fec57e7c8b8b46529425dc527bc17c7, type: 2}
+  playerAgent: {fileID: 0}
 --- !u!4 &1002996345
 Transform:
   m_ObjectHideFlags: 0
@@ -7983,9 +7981,6 @@ MonoBehaviour:
   root: {fileID: 0}
   enemies: []
   grid: {fileID: 23341606}
-  goalList:
-  - {fileID: 763481130}
-  - {fileID: 1874531417}
 --- !u!114 &1002996347
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8266,6 +8261,7 @@ GameObject:
   - component: {fileID: 1129487364}
   - component: {fileID: 1129487366}
   - component: {fileID: 1129487367}
+  - component: {fileID: 1129487368}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -8383,6 +8379,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 7278a19b15f80b8468cb41b26052b3c6, type: 2}
   - {fileID: 11400000, guid: 6fcd4f2108491482494031b4092a7b2b, type: 2}
   - {fileID: 11400000, guid: 7fec57e7c8b8b46529425dc527bc17c7, type: 2}
+  playerAgent: {fileID: 0}
 --- !u!114 &1129487358
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8585,10 +8582,9 @@ MonoBehaviour:
   agentParameters:
     maxStep: 0
   hasUpgradedFromAgentParameters: 1
-  MaxStep: 50000
+  MaxStep: 5000
   speedMultiplier: 200
   player: {fileID: 1129487356}
-  root: {fileID: 0}
   enemies:
   - {fileID: 168632738}
   - {fileID: 1536672866}
@@ -8596,10 +8592,29 @@ MonoBehaviour:
   - {fileID: 771201696}
   - {fileID: 331688544}
   - {fileID: 763896505}
+  goalLayer:
+    serializedVersion: 2
+    m_Bits: 0
   grid: {fileID: 23341606}
   goals:
-  - {fileID: 763481130}
-  - {fileID: 1874531417}
+  - {fileID: 763481129}
+  - {fileID: 1874531416}
+--- !u!114 &1129487368
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1129487352}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 88b6042bc9a5d4aa58d931eae49442e5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.ML-Agents::Unity.MLAgents.Agent
+  agentParameters:
+    maxStep: 0
+  hasUpgradedFromAgentParameters: 1
+  MaxStep: 0
 --- !u!1 &1471009793
 GameObject:
   m_ObjectHideFlags: 0

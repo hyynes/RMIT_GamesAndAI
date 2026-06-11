@@ -18,18 +18,23 @@ public class PlayerAgentGoalandKill : Agent
     Vector3 initialPosition;
 
     //public List<Enemy> initialenemies;
-    public GameObject root;
     public List<Enemy> enemies;
+
+    [SerializeField] public LayerMask goalLayer;
+
     public Gr_Grid grid;
     private List<Unit> enemiesKilled; 
 
     private int initialEnemyCount;
 
-    public List<Goal> goals;
+    [SerializeField] GameObject[] goals;
+
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        goals = FindObjectsByLayer(goalLayer);
+   
         Application.runInBackground = true;
         player = FindAnyObjectByType<Player>();
         initialPosition = transform.position;
@@ -37,14 +42,39 @@ public class PlayerAgentGoalandKill : Agent
         enemiesKilled = new List<Unit>();
         Debug.Log("Enemy Count:" + enemies.Count);
         initialEnemyCount= enemies.Count;
+
+
+    }
+
+      GameObject[] FindObjectsByLayer(LayerMask layerMask)
+    {
+        GameObject[] allObjects = FindObjectsOfType<GameObject>();
+        List<GameObject> objectsInLayer = new List<GameObject>();
+        
+        foreach (GameObject obj in allObjects)
+        {
+            if (layerMask == (layerMask | (1 << obj.layer)))
+            {
+                objectsInLayer.Add(obj);
+            }
+        }
+        
+        return objectsInLayer.ToArray();
     }
 
     // Update is called once per frame
     public override void OnEpisodeBegin()
     {
+        //goals = FindObjectsByLayer(goalLayer);
         Debug.Log($"=== EPISODE BEGIN ===");
+        foreach (GameObject go in goals)
+        {
+            Debug.Log("Goal: " + go.transform.position);
+        }
         Debug.Log("Starting Training: " + runCount);
         runCount++;
+        //goals = GetAllTilesFromLayer(targetTilemapLayer);
+
         //goal.gameObject.SetActive(true);
         //foreach(Goal goal in goals)
         //{
@@ -130,7 +160,8 @@ public class PlayerAgentGoalandKill : Agent
                 player.Move(new Vector2(transform.position.x, transform.position.y + 1));
                 //GameStateManager.instance.ProcessAllEnemyActions();
                 //AddReward(1f);
-                HandleNearDoor(player.currentPosition.worldPosition);
+                //HandleNearDoor(player.currentPosition.worldPosition);
+                CheckOnGoal(player.currentPosition.worldPosition);
                 HandlePlayerDead(player.health);
                 break;
             // move left
@@ -139,7 +170,8 @@ public class PlayerAgentGoalandKill : Agent
                 HandleHitWall(new Vector2(transform.position.x - 1, transform.position.y));
                 player.Move(new Vector2(transform.position.x - 1, transform.position.y));
                 //GameStateManager.instance.ProcessAllEnemyActions();
-                HandleNearDoor(player.currentPosition.worldPosition);
+               // HandleNearDoor(player.currentPosition.worldPosition);
+                CheckOnGoal(player.currentPosition.worldPosition);
                 HandlePlayerDead(player.health);
                 //AddReward(1f);
                 break;
@@ -149,7 +181,8 @@ public class PlayerAgentGoalandKill : Agent
                 HandleHitWall(new Vector2(transform.position.x, transform.position.y - 1));                
                 player.Move(new Vector2(transform.position.x, transform.position.y - 1));
                 //GameStateManager.instance.ProcessAllEnemyActions();
-                HandleNearDoor(player.currentPosition.worldPosition);
+               // HandleNearDoor(player.currentPosition.worldPosition);
+                CheckOnGoal(player.currentPosition.worldPosition);
                 HandlePlayerDead(player.health);
                 //AddReward(1f);
                 break;
@@ -159,7 +192,8 @@ public class PlayerAgentGoalandKill : Agent
                 HandleHitWall(new Vector2(transform.position.x + 1, transform.position.y));               
                 player.Move(new Vector2(transform.position.x + 1, transform.position.y));
                // GameStateManager.instance.ProcessAllEnemyActions();
-                HandleNearDoor(player.currentPosition.worldPosition);
+               // HandleNearDoor(player.currentPosition.worldPosition);
+                CheckOnGoal(player.currentPosition.worldPosition);
                 HandlePlayerDead(player.health);
                 //AddReward(1f);
                 break;
@@ -296,27 +330,38 @@ public class PlayerAgentGoalandKill : Agent
         }
     }
 
-     public void HandleNearDoor(Vector2 position)
-     {
-        foreach(Goal goal in goals)
-        {
-        float distance = (position - (Vector2)goal.worldPosition).magnitude;
+    //  public void HandleNearDoor(Vector2 position)
+    //  {
+    //     foreach(GameObject goal in goals)
+    //     {
+    //     float distance = (position - (Vector2)goal.worldPosition).magnitude;
         
-        if (distance < 0.5f) // Increased from 1 to 0.5 for more precise detection
+    //     if (distance < 0.5f) // Increased from 1 to 0.5 for more precise detection
+    //     {
+    //         Debug.Log($"REACHED GOAL at {goal.worldPosition}!");
+    //         HandleGoToGoal();
+    //         return;
+    //     }
+    //     else if (distance < 3f) // Increased from 5 to 3 for better proximity rewards
+    //     {
+    //         // Progressive rewards based on distance
+    //         float proximityReward = (3f - distance) / 3f * 0.5f; // Max 0.5 reward when very close
+    //         AddReward(proximityReward);
+    //         Debug.Log($"Near goal! Distance: {distance}, Reward: {proximityReward}");
+    //     }
+    // }
+    // }
+
+     public void CheckOnGoal(Vector2 position)
+     {
+        foreach(GameObject goal in goals)
         {
-            Debug.Log($"REACHED GOAL at {goal.worldPosition}!");
-            HandleGoToGoal();
-            return;
+            if(position == (Vector2)goal.transform.position)
+            {
+                HandleGoToGoal();
+            }
         }
-        else if (distance < 3f) // Increased from 5 to 3 for better proximity rewards
-        {
-            // Progressive rewards based on distance
-            float proximityReward = (3f - distance) / 3f * 0.5f; // Max 0.5 reward when very close
-            AddReward(proximityReward);
-            Debug.Log($"Near goal! Distance: {distance}, Reward: {proximityReward}");
-        }
-    }
-    }
+     }
 
       public void HandleHitWall(Vector2 direction)
       {
