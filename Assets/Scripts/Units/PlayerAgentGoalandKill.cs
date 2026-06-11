@@ -10,7 +10,7 @@ using System.Data.Common;
 using System.Linq;
 using System.Runtime.InteropServices;
 
-public class PlayerAgent1 : Agent
+public class PlayerAgentGoalandKill : Agent
 {
     public float speedMultiplier;
 
@@ -130,7 +130,7 @@ public class PlayerAgent1 : Agent
             case 5:
                 //AddReward(1f);
                 E_Direction DirUp = E_Direction.Up;
-                List<Gr_Tile> EffectRangeUp = player.attacks[0].getAreaOfEffect(DirUp, player.grGrid, player.currentPosition);
+                List<Gr_Tile> EffectRangeUp = player.attacks[0].getAreaOfEffect(DirUp,  player.currentPosition);
                 HandleHitEnemy(EffectRangeUp);
                 player.attacks[0].executeAttack(EffectRangeUp);
                 HandleKillAllEnemies();
@@ -139,7 +139,7 @@ public class PlayerAgent1 : Agent
             case 6:
                 //AddReward(1f);
                 E_Direction DirDown = E_Direction.Down;
-                List<Gr_Tile> EffectRangeDown = player.attacks[0].getAreaOfEffect(DirDown, player.grGrid, player.currentPosition);
+                List<Gr_Tile> EffectRangeDown = player.attacks[0].getAreaOfEffect(DirDown, player.currentPosition);
                 HandleHitEnemy(EffectRangeDown);
                 player.attacks[0].executeAttack(EffectRangeDown);
                 HandleKillAllEnemies();
@@ -148,7 +148,7 @@ public class PlayerAgent1 : Agent
             case 7:
                 //AddReward(1f);
                 E_Direction DirRight = E_Direction.Right;
-                List<Gr_Tile> EffectRangeRight = player.attacks[0].getAreaOfEffect(DirRight, player.grGrid, player.currentPosition);
+                List<Gr_Tile> EffectRangeRight = player.attacks[0].getAreaOfEffect(DirRight, player.currentPosition);
                 HandleHitEnemy(EffectRangeRight);
                 player.attacks[0].executeAttack(EffectRangeRight);
                 HandleKillAllEnemies();
@@ -157,7 +157,7 @@ public class PlayerAgent1 : Agent
             case 8:
                 //AddReward(1f);
                 E_Direction DirLeft = E_Direction.Left;
-                List<Gr_Tile> EffectRangeLeft = player.attacks[0].getAreaOfEffect(DirLeft, player.grGrid, player.currentPosition);
+                List<Gr_Tile> EffectRangeLeft = player.attacks[0].getAreaOfEffect(DirLeft,  player.currentPosition);
                 HandleHitEnemy(EffectRangeLeft);
                 player.attacks[0].executeAttack(EffectRangeLeft);
                 HandleKillAllEnemies();
