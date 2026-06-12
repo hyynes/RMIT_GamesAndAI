@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class GameStateManager : MonoBehaviour
@@ -17,10 +18,14 @@ public class GameStateManager : MonoBehaviour
             Destroy(this);
         
         player = FindFirstObjectByType<Player>();
+    }
+
+    void Start()
+    {
         GetAllEnemies();
     }
     
-    void GetAllEnemies()
+    public void GetAllEnemies()
     {
         enemies.AddRange(FindObjectsByType<Enemy>(FindObjectsSortMode.None));
     }
@@ -65,10 +70,20 @@ public class GameStateManager : MonoBehaviour
         // wait for fade duration
         yield return new WaitForSeconds(UIManager.instance.fadeDuration);
 
+        foreach (Enemy e in enemies)
+        {
+            Destroy(e.gameObject);
+        }
+        
         // generate next floor
         Gr_Grid.instance.GenerateRooms();
         Gr_Grid.instance.CreateGrid();
+        Gr_Grid.instance.SpawnEnemies();
 
+        yield return null;
+        
+        RefreshEnemiesList();
+        
         // move player
         player.ImmediatelyMove(Gr_Grid.instance.spawnInfo.spawn);
 
@@ -83,6 +98,7 @@ public class GameStateManager : MonoBehaviour
     public void RefreshEnemiesList()
     {
         enemies.Clear();
+        Debug.Log(enemies.Count);
         GetAllEnemies();
     }
 }

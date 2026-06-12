@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Grpc.Core.Logging;
 using UnityEngine;
 using UnityEngine.Rendering.VirtualTexturing;
 using UnityEngine.Tilemaps;
@@ -20,23 +21,28 @@ public struct SpawnInfo
 public class Gr_Grid : MonoBehaviour
 {
     public static Gr_Grid instance { get; private set; }
-    public GridInfo gridInfo;
-    public SpawnInfo spawnInfo;
+    [HideInInspector] public GridInfo gridInfo;
+    [HideInInspector] public SpawnInfo spawnInfo;
+    
+    [Header("Enemy Spawn Params")]
     public List<Enemy> enemiesToSpawn;
-    public int maxEnemiesPerRoom = 2;
+
+    public int enemiesPerFloor = 20;
+    public float minimumDistanceFromPlayerToSpawn = 5;
     
     [Header("Tilemap References")]
     public Tilemap groundTilemap;      
     public Tilemap obstacleTilemap;   
-
     public Tilemap doorTilemap; 
 
+    [Header("Tilebases")]
     public TileBase groundTile;
     public TileBase obstacleTile;
     public TileBase doorTile;
     
     public bool bProcGen = false;
     
+    [Header("Grid Params")]
     public Gr_Tile[,] grid;
     public int gridSizeX, gridSizeY;
     public int minRoomWidth = 7, minRoomHeight = 7;
@@ -49,6 +55,8 @@ public class Gr_Grid : MonoBehaviour
     }
     public void GenerateRooms()
     {
+        roomBounds.Clear();
+        
         List<BoundsInt> rooms = ProceduralRoomsGenerator.BinarySpacePartitioning(new BoundsInt(Vector3Int.zero, new Vector3Int(gridSizeX, gridSizeY, 0)), minRoomHeight, minRoomWidth);
         gridInfo.rooms = ProceduralRoomsGenerator.CreateRooms(rooms, roomOffset);
             
@@ -83,16 +91,16 @@ public class Gr_Grid : MonoBehaviour
             
             List<Vector2Int> tiles = new();
             
+            
             foreach (var tile in gridInfo.rooms)
             {
-                Vector3Int indexedTile = new Vector3Int(tile.x, tile.y, 0);
-                if (room.Contains(indexedTile))
+                bool inside = tile.x >= room.xMin && tile.x < room.xMax && tile.y >= room.yMin && tile.y < room.yMax;
+                if (inside)
                     tiles.Add(tile);
             }
 
             roomBounds[room] = tiles;
         }
-        
         
         gridInfo.corridors = ProceduralRoomsGenerator.ConnectRooms(roomCenters);
         HashSet<Vector2Int> floorTiles = new(gridInfo.rooms);
@@ -107,15 +115,30 @@ public class Gr_Grid : MonoBehaviour
     }
 
     // FIX THIS DANNY
-    void SpawnEnemies()
+    public void SpawnEnemies()
     {
+        int baseEnemiesPerRoom = enemiesPerFloor / roomBounds.Count;
+        int remainder = enemiesPerFloor % roomBounds.Count;
+
         foreach (var room in roomBounds)
         {
-            int enemiesToSpawn = Random.Range(1, maxEnemiesPerRoom);
+            int enemiesThisRoom = baseEnemiesPerRoom;
 
-            for (int i = 0; i < enemiesToSpawn; i++)
+            if (remainder > 0)
             {
-                Vector2Int spawnTile = room.Value[Random.Range(0, room.Value.Count)];
+                enemiesThisRoom++;
+                remainder--;
+            }
+
+            for (int i = 0; i < enemiesThisRoom; i++)
+            {
+                Vector2Int spawnTile;
+                do
+                {
+                    spawnTile = room.Value[Random.Range(0, room.Value.Count)];
+                }
+                while (Vector2.Distance(spawnTile, spawnInfo.spawn) <= minimumDistanceFromPlayerToSpawn);
+
                 Vector3 worldPos = groundTilemap.GetCellCenterWorld((Vector3Int)spawnTile);
 
                 Enemy enemy = Instantiate(GetRandomEnemy(), worldPos, Quaternion.identity);

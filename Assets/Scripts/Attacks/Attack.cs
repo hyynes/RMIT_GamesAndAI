@@ -84,21 +84,24 @@ public class Attack : ScriptableObject
     {
         if (!drawSquares) return;
         
+        DangerIndicatorManager.instance.RemovePlayerTilesToHighlight();
         currentSelectedDirection = direction;
         currentEffectRange = getAreaOfEffect(direction, parentPosition);
+        DangerIndicatorManager.instance.SetPlayerTilesToHighlight(currentEffectRange);
     }
     
     // Stop drawing
     public void StopDrawing()
     {
         drawSquares = false;
+        DangerIndicatorManager.instance.RemovePlayerTilesToHighlight();
         currentEffectRange = null;
     }
     
     // Call this in Update from AttackManager to draw persistently
     public void DrawCurrentAttackRange(Gr_Tile parentPosition)
     {
-        if (!drawSquares) return;
+        return;
         
         float tileSize = 0.9f;
         Vector3 attackerWorldPos = new Vector3(
