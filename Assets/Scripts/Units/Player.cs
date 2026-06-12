@@ -195,7 +195,7 @@ public class Player : Unit
         if (playerAgent != null)
         {
             playerAgent.AddReward(-0.5f); // Punish for taking damage
-            Debug.Log("Punished for taking damage");
+            // Debug.Log("Punished for taking damage");
         }
         
         if (health <= 0)

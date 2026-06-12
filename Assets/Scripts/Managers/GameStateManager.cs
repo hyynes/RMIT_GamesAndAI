@@ -98,7 +98,7 @@ public class GameStateManager : MonoBehaviour
     public void RefreshEnemiesList()
     {
         enemies.Clear();
-        Debug.Log(enemies.Count);
+        // Debug.Log(enemies.Count);
         GetAllEnemies();
     }
 }

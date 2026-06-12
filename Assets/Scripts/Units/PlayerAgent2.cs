@@ -41,43 +41,43 @@ public class PlayerAgent2 : Agent
     {
         Application.runInBackground = true;
         player = FindAnyObjectByType<Player>();
-        initialPosition = transform.position;
-        enemiesKilled = new List<Unit>();
+        // initialPosition = transform.position;
+        // enemiesKilled = new List<Unit>();
         // Debug.Log("Enemy Count:" + enemies.Count);
-        enemies = FindObjectsByType<Enemy>(FindObjectsSortMode.None).ToList();
-        initialEnemyCount= enemies.Count;
-        enemyInitialPositionList = new List<Vector2>();
-        foreach (Enemy enemy in enemies)
-        {
-            enemyInitialPositionList.Add(enemy.transform.position);
-        }
+        // enemies = FindObjectsByType<Enemy>(FindObjectsSortMode.None).ToList();
+        // initialEnemyCount= enemies.Count;
+        // enemyInitialPositionList = new List<Vector2>();
+        // foreach (Enemy enemy in enemies)
+        // {
+        //     enemyInitialPositionList.Add(enemy.transform.position);
+        // }
         
-        int randomInt = UnityEngine.Random.Range(0, 1);
-        if (randomInt == 0)
-        {
-            Vector2Int doorLocation = new Vector2Int(10, 15);
-            
-            // Vector2Int doorLocation = new Vector2Int(0, 0);
-            Vector3Int goalCell = new Vector3Int(10, 15, 0);
-            Vector2 goalWorldPos = groundTilemap.GetCellCenterWorld(goalCell);
-            Gr_Grid.instance.grid[doorLocation.x, doorLocation.y] = new Goal(goalWorldPos);
-            Debug.Log(Gr_Grid.instance);
-            
-            Debug.Log("Goal Northside" + Gr_Grid.instance.grid[doorLocation.x, doorLocation.y]);
-            grid.PaintDoorTile(doorLocation);
-        }
-        else
-        {
-            // Vector2Int doorLocation2 = new Vector2Int(-12, -15);
-            Vector2Int doorLocation2 = new Vector2Int(-12, -15);
-            Vector3Int goalCell = new Vector3Int(-12, -15, 0);
-            Vector2 goalWorldPos = groundTilemap.GetCellCenterWorld(goalCell);
-            Gr_Grid.instance.grid[doorLocation2.x, doorLocation2.y] = new Goal(goalWorldPos);
-            Debug.Log(Gr_Grid.instance);
-            
-            Debug.Log("Goal Southside" + Gr_Grid.instance.grid[doorLocation2.x, doorLocation2.y]);
-            grid.PaintDoorTile(doorLocation2);
-        }
+        // int randomInt = UnityEngine.Random.Range(0, 1);
+        // if (randomInt == 0)
+        // {
+        //     Vector2Int doorLocation = new Vector2Int(10, 15);
+        //     
+        //     // Vector2Int doorLocation = new Vector2Int(0, 0);
+        //     Vector3Int goalCell = new Vector3Int(10, 15, 0);
+        //     Vector2 goalWorldPos = groundTilemap.GetCellCenterWorld(goalCell);
+        //     Gr_Grid.instance.grid[doorLocation.x, doorLocation.y] = new Goal(goalWorldPos);
+        //     Debug.Log(Gr_Grid.instance);
+        //     
+        //     Debug.Log("Goal Northside" + Gr_Grid.instance.grid[doorLocation.x, doorLocation.y]);
+        //     grid.PaintDoorTile(doorLocation);
+        // }
+        // else
+        // {
+        //     // Vector2Int doorLocation2 = new Vector2Int(-12, -15);
+        //     Vector2Int doorLocation2 = new Vector2Int(-12, -15);
+        //     Vector3Int goalCell = new Vector3Int(-12, -15, 0);
+        //     Vector2 goalWorldPos = groundTilemap.GetCellCenterWorld(goalCell);
+        //     Gr_Grid.instance.grid[doorLocation2.x, doorLocation2.y] = new Goal(goalWorldPos);
+        //     Debug.Log(Gr_Grid.instance);
+        //     
+        //     Debug.Log("Goal Southside" + Gr_Grid.instance.grid[doorLocation2.x, doorLocation2.y]);
+        //     grid.PaintDoorTile(doorLocation2);
+        // }
     }
 
     public override void OnEpisodeBegin()
@@ -87,62 +87,64 @@ public class PlayerAgent2 : Agent
         
         // Reset player
         player.health = 100;
-        player.Move(initialPosition);
+        
+        GameStateManager.instance.MoveToNextFloor();
+        // player.Move(initialPosition);
     
         // Reset enemies to initial positions
-        for (int i = 0; i < enemies.Count && i < enemyInitialPositionList.Count; i++)
-        {
-            if (enemies[i] != null)
-            {
-                enemies[i].gameObject.SetActive(true);
-                enemies[i].Move(enemyInitialPositionList[i]);
-                enemies[i].health = GetEnemyMaxHealth(enemies[i]);
-            }
-        }
+        // for (int i = 0; i < enemies.Count && i < enemyInitialPositionList.Count; i++)
+        // {
+        //     if (enemies[i] != null)
+        //     {
+        //         enemies[i].gameObject.SetActive(true);
+        //         enemies[i].Move(enemyInitialPositionList[i]);
+        //         enemies[i].health = GetEnemyMaxHealth(enemies[i]);
+        //     }
+        // }
     }
 
-    private int GetEnemyMaxHealth(Enemy enemy)
-    {
-        if (enemy is Ogre) return 3;
-        if (enemy is Barbarian) return 2;
-        if (enemy is Wizard) return 1;
-        return 1;
-    }
+    // private int GetEnemyMaxHealth(Enemy enemy)
+    // {
+    //     if (enemy is Ogre) return 3;
+    //     if (enemy is Barbarian) return 2;
+    //     if (enemy is Wizard) return 1;
+    //     return 1;
+    // }
 
     public override void CollectObservations(VectorSensor sensor)
      {
-         // Debug.Log("activated finding observations");
-         // //sensor.AddObservation(1.0f);
-          foreach(Enemy enemy in enemies)
-          {
-              if(enemy.enabled)
-              { 
-                  //sensor.AddObservation(enemy.currentPosition.gridX);
-                  ////sensor.AddObservation(enemy.currentPosition.gridY);
-                  Vector2 relativePosition = enemy.transform.position - transform.position;
-                  //sensor.AddObservation(enemy.transform.position.x);
-                  //sensor.AddObservation(enemy.transform.position.y);
-                  sensor.AddObservation(relativePosition.x);
-                  sensor.AddObservation(relativePosition.y);
-              }
-              else
-              {
-                  sensor.AddObservation(-1.0f); 
-                  sensor.AddObservation(-1.0f);
-              }
-          }
-          
-          if (goal != null)
-          {
-              Vector2 relativePosition = goal.worldPosition - (Vector2)transform.position;
-              sensor.AddObservation(relativePosition.x);
-              sensor.AddObservation(relativePosition.y);
-          }
-          else
-          {
-              sensor.AddObservation(-1.0f); 
-              sensor.AddObservation(-1.0f);
-          }
+         // // Debug.Log("activated finding observations");
+         // // //sensor.AddObservation(1.0f);
+         //  foreach(Enemy enemy in enemies)
+         //  {
+         //      if(enemy.enabled)
+         //      { 
+         //          //sensor.AddObservation(enemy.currentPosition.gridX);
+         //          ////sensor.AddObservation(enemy.currentPosition.gridY);
+         //          Vector2 relativePosition = enemy.transform.position - transform.position;
+         //          //sensor.AddObservation(enemy.transform.position.x);
+         //          //sensor.AddObservation(enemy.transform.position.y);
+         //          sensor.AddObservation(relativePosition.x);
+         //          sensor.AddObservation(relativePosition.y);
+         //      }
+         //      else
+         //      {
+         //          sensor.AddObservation(-1.0f); 
+         //          sensor.AddObservation(-1.0f);
+         //      }
+         //  }
+         //  
+         //  if (goal != null)
+         //  {
+         //      Vector2 relativePosition = goal.worldPosition - (Vector2)transform.position;
+         //      sensor.AddObservation(relativePosition.x);
+         //      sensor.AddObservation(relativePosition.y);
+         //  }
+         //  else
+         //  {
+         //      sensor.AddObservation(-1.0f); 
+         //      sensor.AddObservation(-1.0f);
+         //  }
      }
 
     public override void OnActionReceived(ActionBuffers actions)
@@ -258,7 +260,7 @@ public class PlayerAgent2 : Agent
     {
         // This is the active goal that the player reached
         Debug.Log("Rewarded for reaching goal");
-        AddReward(10f);
+        AddReward(100f);
         EndEpisode();
     }
 
@@ -275,7 +277,7 @@ public class PlayerAgent2 : Agent
                 if(box.occupant.health == 1)
                 {
                     // AddReward(1f);
-                    enemiesKilled.Add(box.occupant);
+                    // enemiesKilled.Add(box.occupant);
                 }
             }
         }

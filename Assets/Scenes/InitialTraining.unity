@@ -149,7 +149,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Grid
   enemiesToSpawn: []
-  maxEnemiesPerRoom: 2
+  enemiesPerFloor: 20
+  minimumDistanceFromPlayerToSpawn: 5
   groundTilemap: {fileID: 1522064699}
   obstacleTilemap: {fileID: 1626833801}
   doorTilemap: {fileID: 1027463976}
@@ -2423,8 +2424,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DangerIndicatorManager
   groundTilemap: {fileID: 1491148930}
+  obstacleTilemap: {fileID: 0}
+  playerHighlightTilemap: {fileID: 0}
   highlightTilemap: {fileID: 458368545}
-  startingColour: {r: 1, g: 0, b: 0, a: 1}
+  enemyColour: {r: 1, g: 0, b: 0, a: 1}
+  playerColour: {r: 0.4980392, g: 1, b: 0.8313726, a: 1}
   pulseFrequency: 3.4
   pulseStrength: 0.5
 --- !u!1 &519420028
@@ -7794,6 +7798,7 @@ MonoBehaviour:
   root: {fileID: 0}
   enemies: []
   grid: {fileID: 23341606}
+  groundTilemap: {fileID: 1522064699}
 --- !u!114 &1002996347
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8623,8 +8628,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DangerIndicatorManager
   groundTilemap: {fileID: 1522064699}
+  obstacleTilemap: {fileID: 0}
+  playerHighlightTilemap: {fileID: 0}
   highlightTilemap: {fileID: 1473860124}
-  startingColour: {r: 1, g: 0, b: 0, a: 1}
+  enemyColour: {r: 1, g: 0, b: 0, a: 1}
+  playerColour: {r: 0.4980392, g: 1, b: 0.8313726, a: 1}
   pulseFrequency: 3.4
   pulseStrength: 0.5
 --- !u!50 &1473860122
