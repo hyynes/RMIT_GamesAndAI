@@ -7022,6 +7022,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1371988366}
+  - component: {fileID: 1371988365}
   - component: {fileID: 1371988364}
   m_Layer: 5
   m_Name: Text (TMP)
