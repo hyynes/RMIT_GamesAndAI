@@ -31,11 +31,6 @@ public class Player : Unit
         if (isMoving)
             return;
         
-        if (selectedAttack != null)
-        {
-            selectedAttack.DrawCurrentAttackRange(currentPosition);
-        }
-        
         ProcessAction();
     }
 

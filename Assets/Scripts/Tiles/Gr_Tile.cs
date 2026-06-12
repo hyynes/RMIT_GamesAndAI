@@ -18,7 +18,7 @@ public class Gr_Tile
         occupant = null;
     }
     
-    public Gr_Tile(bool _walkable, Vector2 _worldPos, float _cost = 0)
+    public Gr_Tile(bool _walkable, Vector2 _worldPos)
     {
         walkable = _walkable;
         worldPosition = _worldPos;

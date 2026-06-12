@@ -79,7 +79,7 @@ public class GameStateManager : MonoBehaviour
         Gr_Grid.instance.GenerateRooms();
         Gr_Grid.instance.CreateGrid();
         Gr_Grid.instance.SpawnEnemies();
-
+        DangerIndicatorManager.instance.RemovePlayerTilesToHighlight();
         yield return null;
         
         RefreshEnemiesList();

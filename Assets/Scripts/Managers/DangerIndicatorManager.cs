@@ -152,14 +152,14 @@ public class DangerIndicatorManager : MonoBehaviour
         }
     }
     
-    // Optional: Add a method to clear all danger zones (useful for episode resets)
-    public void ClearAllDangerZones()
+    public void RemoveAllHighlights()
     {
         // Clear all highlighted tiles
         foreach (var cellPos in tileHighlightCounts.Keys)
         {
             highlightTilemap.SetTile(cellPos, null);
         }
+        RemovePlayerTilesToHighlight();
         
         // Clear dictionaries
         enemyAttackRanges.Clear();

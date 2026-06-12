@@ -213,9 +213,6 @@ public abstract class Enemy : Unit
         
         List<Gr_Tile> tilesToHighlight = attack.getAreaOfEffect(direction, currentPosition);
         
-        // adds the current position to highlight tiles, looks nicer imo but can be removed if we want
-        tilesToHighlight.Add(currentPosition);
-        
         DangerIndicatorManager.instance.SetTilesToHighlight(tilesToHighlight, this);
     }
     
