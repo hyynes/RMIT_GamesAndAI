@@ -111,7 +111,6 @@ public class Player : Unit
         
         if (hasDoneSomething)
         {
-            GameStateManager.instance.MoveToNextFloor();
             GameStateManager.instance.ProcessAllEnemyActions();
         }
     }
