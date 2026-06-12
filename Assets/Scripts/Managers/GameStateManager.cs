@@ -72,6 +72,7 @@ public class GameStateManager : MonoBehaviour
 
         foreach (Enemy e in enemies)
         {
+            e.gameObject.SetActive(true);
             Destroy(e.gameObject);
         }
         

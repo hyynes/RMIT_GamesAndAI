@@ -2,22 +2,22 @@
     "PlayerBehaviourTest": {
         "checkpoints": [
             {
-                "steps": 8618,
-                "file_path": "results\\playerAgent2TestingProdGen\\PlayerBehaviourTest\\PlayerBehaviourTest-8618.onnx",
+                "steps": 9584,
+                "file_path": "results\\playerAgent2TestingProdGen\\PlayerBehaviourTest\\PlayerBehaviourTest-9584.onnx",
                 "reward": null,
-                "creation_time": 1781243007.2767513,
+                "creation_time": 1781243942.0847836,
                 "auxillary_file_paths": [
-                    "results\\playerAgent2TestingProdGen\\PlayerBehaviourTest\\PlayerBehaviourTest-8618.pt"
+                    "results\\playerAgent2TestingProdGen\\PlayerBehaviourTest\\PlayerBehaviourTest-9584.pt"
                 ]
             }
         ],
         "final_checkpoint": {
-            "steps": 8618,
+            "steps": 9584,
             "file_path": "results\\playerAgent2TestingProdGen\\PlayerBehaviourTest.onnx",
             "reward": null,
-            "creation_time": 1781243007.2767513,
+            "creation_time": 1781243942.0847836,
             "auxillary_file_paths": [
-                "results\\playerAgent2TestingProdGen\\PlayerBehaviourTest\\PlayerBehaviourTest-8618.pt"
+                "results\\playerAgent2TestingProdGen\\PlayerBehaviourTest\\PlayerBehaviourTest-9584.pt"
             ]
         }
     },

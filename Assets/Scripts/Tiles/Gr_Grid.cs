@@ -143,6 +143,7 @@ public class Gr_Grid : MonoBehaviour
 
                 Enemy enemy = Instantiate(GetRandomEnemy(), worldPos, Quaternion.identity);
                 enemy.ImmediatelyMove(worldPos);
+                enemy.gameObject.layer = LayerMask.NameToLayer("Enemy");
             }
         }
     }
@@ -192,6 +193,7 @@ public class Gr_Grid : MonoBehaviour
         Vector2 goalWorldPos = groundTilemap.GetCellCenterWorld(goalCell);
         
         grid[spawnInfo.destination.x, spawnInfo.destination.y] = new Goal(goalWorldPos);
+        Debug.Log("Goal Location at: " + goalWorldPos);
     }
     
     public void PaintDoorTile(Vector2Int pos)
