@@ -88,13 +88,13 @@ public class GameStateManager : MonoBehaviour
         
         // move player
         player.ImmediatelyMove(Gr_Grid.instance.spawnInfo.spawn);
-
-        // update UI
-        UIManager.instance.SetFloorText(floor);
-
-        // fade in
-        UIManager.instance.TogglePanel(false);
-        player.isMoving = false;
+        //
+        // // update UI
+        // UIManager.instance.SetFloorText(floor);
+        //
+        // // fade in
+        // UIManager.instance.TogglePanel(false);
+        // player.isMoving = false;
     }
     
     public void RefreshEnemiesList()

@@ -32,7 +32,10 @@ public class PlayerAgent2 : Agent
 
     public Gr_Tile goal;
     
-    public Tilemap groundTilemap;  
+    public Tilemap groundTilemap;
+
+    private Vector2 distPlayerToGoal = Vector2.zero; 
+    private float shortestDistanceToGoal = 999999999f; 
     
 
     //int i = 0;
@@ -89,8 +92,10 @@ public class PlayerAgent2 : Agent
         player.health = 100;
         
         GameStateManager.instance.MoveToNextFloor();
+        shortestDistanceToGoal = 999999999f;
+
         // player.Move(initialPosition);
-    
+
         // Reset enemies to initial positions
         // for (int i = 0; i < enemies.Count && i < enemyInitialPositionList.Count; i++)
         // {
@@ -158,7 +163,7 @@ public class PlayerAgent2 : Agent
             return;
         }
         
-        AddReward(-0.01f);
+        AddReward(-0.001f);
         int action_chosen = actions.DiscreteActions[0];
         // Debug.Log("Action chosen = " + action_chosen);
 
@@ -251,7 +256,7 @@ public class PlayerAgent2 : Agent
         // if it dies 
         if(health <=0)
         {
-            AddReward(-1f);
+            AddReward(-100f);
             EndEpisode();
         }
     }
@@ -260,7 +265,7 @@ public class PlayerAgent2 : Agent
     {
         // This is the active goal that the player reached
         Debug.Log("Rewarded for reaching goal");
-        AddReward(100f);
+        AddReward(1000f);
         EndEpisode();
     }
 
@@ -276,7 +281,7 @@ public class PlayerAgent2 : Agent
                 AddReward(1f);
                 if(box.occupant.health == 1)
                 {
-                    // AddReward(1f);
+                    AddReward(4f);
                     // enemiesKilled.Add(box.occupant);
                 }
             }

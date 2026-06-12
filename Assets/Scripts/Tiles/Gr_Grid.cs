@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Grpc.Core.Logging;
+using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 using UnityEngine.Rendering.VirtualTexturing;
 using UnityEngine.Tilemaps;
@@ -269,6 +270,11 @@ public class Gr_Grid : MonoBehaviour
         if (groundTilemap != null && groundTilemap.HasTile(cellPosition))
         {
             return true;
+        }
+        
+        if (NodeFromWorldPoint(worldPoint).occupant != null)
+        {
+            return false;
         }
         
         return false;
