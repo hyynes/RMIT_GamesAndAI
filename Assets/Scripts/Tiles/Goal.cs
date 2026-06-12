@@ -12,9 +12,11 @@ public class Goal : Gr_Tile
     
     public override void OnEnter(Unit unit)
     {
-        GameStateManager.instance.MoveToNextFloor();
-        /*if (unit is Player)
+        Debug.Log("This on enter called by type: " + unit);
+        // GameStateManager.instance.MoveToNextFloor();
+        if (unit is Player)
         {
+            Debug.Log("ASDFBASHFGSAKJLFHBASF");
             if (unit.gameObject.GetComponent<PlayerAgentGoalandKill>() != null)
             {
                 unit.gameObject.GetComponent<PlayerAgentGoalandKill>().HandleGoToGoal();
@@ -23,6 +25,6 @@ public class Goal : Gr_Tile
             {
                 unit.gameObject.GetComponent<PlayerAgent2>().HandleGoToGoal();
             }
-        }   */
+        } 
     }
 }

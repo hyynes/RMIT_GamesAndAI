@@ -146,8 +146,8 @@ public class Gr_Grid : MonoBehaviour
             }
         }
     }
-    
-    void Start()
+
+    private void Awake()
     {
         if (instance == null)
             instance = this;
@@ -161,6 +161,11 @@ public class Gr_Grid : MonoBehaviour
         
         CreateGrid();
         SpawnEnemies();
+    }
+
+    void Start()
+    {
+        
     }
 
     public void CreateGrid()

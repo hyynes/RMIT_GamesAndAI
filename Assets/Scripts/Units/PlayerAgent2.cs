@@ -10,6 +10,8 @@ using System.Data.Common;
 using System.Linq;
 using System.Runtime.InteropServices;
 using System.Transactions;
+using UnityEngine.Tilemaps;
+using Random = System.Random;
 
 public class PlayerAgent2 : Agent
 {
@@ -28,7 +30,9 @@ public class PlayerAgent2 : Agent
 
     private int initialEnemyCount;
 
-    public Goal[] goalList;
+    public Gr_Tile goal;
+    
+    public Tilemap groundTilemap;  
     
 
     //int i = 0;
@@ -38,7 +42,6 @@ public class PlayerAgent2 : Agent
         Application.runInBackground = true;
         player = FindAnyObjectByType<Player>();
         initialPosition = transform.position;
-        grid = FindAnyObjectByType<Gr_Grid>();
         enemiesKilled = new List<Unit>();
         // Debug.Log("Enemy Count:" + enemies.Count);
         enemies = FindObjectsByType<Enemy>(FindObjectsSortMode.None).ToList();
@@ -47,6 +50,33 @@ public class PlayerAgent2 : Agent
         foreach (Enemy enemy in enemies)
         {
             enemyInitialPositionList.Add(enemy.transform.position);
+        }
+        
+        int randomInt = UnityEngine.Random.Range(0, 1);
+        if (randomInt == 0)
+        {
+            Vector2Int doorLocation = new Vector2Int(10, 15);
+            
+            // Vector2Int doorLocation = new Vector2Int(0, 0);
+            Vector3Int goalCell = new Vector3Int(10, 15, 0);
+            Vector2 goalWorldPos = groundTilemap.GetCellCenterWorld(goalCell);
+            Gr_Grid.instance.grid[doorLocation.x, doorLocation.y] = new Goal(goalWorldPos);
+            Debug.Log(Gr_Grid.instance);
+            
+            Debug.Log("Goal Northside" + Gr_Grid.instance.grid[doorLocation.x, doorLocation.y]);
+            grid.PaintDoorTile(doorLocation);
+        }
+        else
+        {
+            // Vector2Int doorLocation2 = new Vector2Int(-12, -15);
+            Vector2Int doorLocation2 = new Vector2Int(-12, -15);
+            Vector3Int goalCell = new Vector3Int(-12, -15, 0);
+            Vector2 goalWorldPos = groundTilemap.GetCellCenterWorld(goalCell);
+            Gr_Grid.instance.grid[doorLocation2.x, doorLocation2.y] = new Goal(goalWorldPos);
+            Debug.Log(Gr_Grid.instance);
+            
+            Debug.Log("Goal Southside" + Gr_Grid.instance.grid[doorLocation2.x, doorLocation2.y]);
+            grid.PaintDoorTile(doorLocation2);
         }
     }
 
@@ -69,16 +99,6 @@ public class PlayerAgent2 : Agent
                 enemies[i].health = GetEnemyMaxHealth(enemies[i]);
             }
         }
-    
-        // Reset goal
-        /*int randomInt = UnityEngine.Random.Range(0, goalList.Length);
-        foreach (Goal goal in goalList)
-        {
-            if (goal != null)
-                goal.gameObject.SetActive(false);
-        }
-        if (goalList[randomInt] != null)
-            goalList[randomInt].gameObject.SetActive(true);*/
     }
 
     private int GetEnemyMaxHealth(Enemy enemy)
@@ -88,11 +108,6 @@ public class PlayerAgent2 : Agent
         if (enemy is Wizard) return 1;
         return 1;
     }
-
-    //public void Update()
-    //{
-      //  HandleKillAllEnemies();
-    //}
 
     public override void CollectObservations(VectorSensor sensor)
      {
@@ -116,23 +131,18 @@ public class PlayerAgent2 : Agent
                   sensor.AddObservation(-1.0f);
               }
           }
-
-          /*foreach (Goal goal in goalList)
+          
+          if (goal != null)
           {
-              if (goal.enabled)
-              {
-                  Vector2 relativePosition = goal.transform.position - transform.position;
-                  //sensor.AddObservation(goal.transform.position.x);
-                  //sensor.AddObservation(enemy.transform.position.y);
-                  sensor.AddObservation(relativePosition.x);
-                  sensor.AddObservation(relativePosition.y);
-              }
-              else
-              {
-                  sensor.AddObservation(-1.0f); 
-                  sensor.AddObservation(-1.0f);
-              }
-          }*/
+              Vector2 relativePosition = goal.worldPosition - (Vector2)transform.position;
+              sensor.AddObservation(relativePosition.x);
+              sensor.AddObservation(relativePosition.y);
+          }
+          else
+          {
+              sensor.AddObservation(-1.0f); 
+              sensor.AddObservation(-1.0f);
+          }
      }
 
     public override void OnActionReceived(ActionBuffers actions)
@@ -246,30 +256,10 @@ public class PlayerAgent2 : Agent
 
     public void HandleGoToGoal()
     {
-        if (goalList == null || goalList.Length == 0)
-        {
-            Debug.LogError("Goal list is empty or null!");
-            AddReward(-1f);
-            EndEpisode();
-            return;
-        }
-        
-        // Don't loop through all goals - just check if the active goal is reached
-        /*foreach (Goal goal in goalList)
-        {
-            if (goal.gameObject.activeSelf)
-            {
-                // This is the active goal that the player reached
-                Debug.Log("Rewarded for reaching goal");
-                AddReward(10f);
-                EndEpisode();
-                return;  // Exit after handling
-            }
-        }*/
-    
-        // If we get here, no active goal was found (shouldn't happen if called from trigger)
-        Debug.LogWarning("HandleGoToGoal called but no active goal found");
-        AddReward(-1f);
+        // This is the active goal that the player reached
+        Debug.Log("Rewarded for reaching goal");
+        AddReward(10f);
+        EndEpisode();
     }
 
     public void HandleHitEnemy(List<Gr_Tile> effectRange)
@@ -280,7 +270,7 @@ public class PlayerAgent2 : Agent
             if(box.occupant != null)
             {
                 bEnemyHit = true;
-                Debug.Log("Rewarded for hitting the enemy");
+                //Debug.Log("Rewarded for hitting the enemy");
                 AddReward(1f);
                 if(box.occupant.health == 1)
                 {
@@ -291,7 +281,7 @@ public class PlayerAgent2 : Agent
         }
         if(!bEnemyHit)
         {
-            Debug.Log("Punished for attacking nothing.");
+            //Debug.Log("Punished for attacking nothing.");
             AddReward(-1f);
         }
     }
@@ -300,7 +290,7 @@ public class PlayerAgent2 : Agent
     {
         if(!grid.IsTileWalkable(direction))
         {
-            Debug.Log("Punished for walking into the wall");
+            //Debug.Log("Punished for walking into the wall");
             AddReward(-0.1f);
             return true; // Hit wall
         }

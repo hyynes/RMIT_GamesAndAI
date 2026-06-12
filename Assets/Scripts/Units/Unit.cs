@@ -38,12 +38,6 @@ public abstract class Unit : MonoBehaviour
             return;
         }
         
-        // Don't try to move if already moving
-        if (isMoving)
-        {
-            return;
-        }
-        
         // Clear occupant from current tile
         if (currentPosition != null)
         {
