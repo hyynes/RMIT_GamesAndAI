@@ -1,0 +1,29 @@
+{
+    "PlayerBehaviourTest": {
+        "checkpoints": [
+            {
+                "steps": 16927,
+                "file_path": "results/playerTestKillandGoal/PlayerBehaviourTest/PlayerBehaviourTest-16927.onnx",
+                "reward": null,
+                "creation_time": 1781229485.42326,
+                "auxillary_file_paths": [
+                    "results/playerTestKillandGoal/PlayerBehaviourTest/PlayerBehaviourTest-16927.pt"
+                ]
+            }
+        ],
+        "final_checkpoint": {
+            "steps": 16927,
+            "file_path": "results/playerTestKillandGoal/PlayerBehaviourTest.onnx",
+            "reward": null,
+            "creation_time": 1781229485.42326,
+            "auxillary_file_paths": [
+                "results/playerTestKillandGoal/PlayerBehaviourTest/PlayerBehaviourTest-16927.pt"
+            ]
+        }
+    },
+    "metadata": {
+        "stats_format_version": "0.3.0",
+        "mlagents_version": "1.2.0.dev0",
+        "torch_version": "2.1.1"
+    }
+}

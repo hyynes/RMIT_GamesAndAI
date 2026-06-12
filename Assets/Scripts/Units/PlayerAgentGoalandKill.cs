@@ -162,7 +162,7 @@ public class PlayerAgentGoalandKill : Agent
             //     break;
             // move up
             case 0:
-                //AddReward(0.1f);
+                AddReward(0.2f);
                 HandleHitWall(new Vector2(transform.position.x, transform.position.y + 1)); 
                 player.Move(new Vector2(transform.position.x, transform.position.y + 1));
                 //GameStateManager.instance.ProcessAllEnemyActions();
@@ -173,7 +173,7 @@ public class PlayerAgentGoalandKill : Agent
                 break;
             // move left
             case 1:
-                //AddReward(0.1f);
+                AddReward(0.1f);
                 HandleHitWall(new Vector2(transform.position.x - 1, transform.position.y));
                 player.Move(new Vector2(transform.position.x - 1, transform.position.y));
                 //GameStateManager.instance.ProcessAllEnemyActions();
@@ -184,7 +184,7 @@ public class PlayerAgentGoalandKill : Agent
                 break;
             // move down
             case 2:
-                //AddReward(0.1f);
+                AddReward(0.2f);
                 HandleHitWall(new Vector2(transform.position.x, transform.position.y - 1));                
                 player.Move(new Vector2(transform.position.x, transform.position.y - 1));
                 //GameStateManager.instance.ProcessAllEnemyActions();
@@ -195,7 +195,7 @@ public class PlayerAgentGoalandKill : Agent
                 break;
             // move right
             case 3:
-                //AddReward(0.1f);
+                AddReward(0.1f);
                 HandleHitWall(new Vector2(transform.position.x + 1, transform.position.y));               
                 player.Move(new Vector2(transform.position.x + 1, transform.position.y));
                // GameStateManager.instance.ProcessAllEnemyActions();
@@ -206,7 +206,7 @@ public class PlayerAgentGoalandKill : Agent
                 break;
             // attack top - melee
             case 4:
-                //AddReward(1f);
+                AddReward(0.1f);
                 E_Direction DirUp = E_Direction.Up;
                 List<Gr_Tile> EffectRangeUp = player.attacks[0].getAreaOfEffect(DirUp,  player.currentPosition);
                 HandleHitEnemy(EffectRangeUp);
@@ -219,7 +219,7 @@ public class PlayerAgentGoalandKill : Agent
                 break;
             // attack bottom - melee
             case 5:
-                //AddReward(1f);
+                AddReward(0.1f);
                 E_Direction DirDown = E_Direction.Down;
                 List<Gr_Tile> EffectRangeDown = player.attacks[0].getAreaOfEffect(DirDown, player.currentPosition);
                 HandleHitEnemy(EffectRangeDown);
@@ -231,7 +231,7 @@ public class PlayerAgentGoalandKill : Agent
                 break;
             // attack right - melee
             case 6:
-                //AddReward(1f);
+                AddReward(0.1f);
                 E_Direction DirRight = E_Direction.Right;
                 List<Gr_Tile> EffectRangeRight = player.attacks[0].getAreaOfEffect(DirRight, player.currentPosition);
                 HandleHitEnemy(EffectRangeRight);
@@ -243,7 +243,7 @@ public class PlayerAgentGoalandKill : Agent
                 break;
             // attack left  - melee
             case 7:
-                //AddReward(1f);
+                AddReward(0.1f);
                 E_Direction DirLeft = E_Direction.Left;
                 List<Gr_Tile> EffectRangeLeft = player.attacks[0].getAreaOfEffect(DirLeft,  player.currentPosition);
                 HandleHitEnemy(EffectRangeLeft);

@@ -8367,7 +8367,7 @@ MonoBehaviour:
   agentParameters:
     maxStep: 0
   hasUpgradedFromAgentParameters: 1
-  MaxStep: 0
+  MaxStep: 50000
   speedMultiplier: 200
   player: {fileID: 1129487356}
   enemies:
@@ -8383,7 +8383,7 @@ MonoBehaviour:
   goals:
   - {fileID: 763481129}
   - {fileID: 1874531416}
-  killCount: 0
+  enemiesKilled: []
 --- !u!1 &1471009793
 GameObject:
   m_ObjectHideFlags: 0
