@@ -6967,7 +6967,7 @@ MonoBehaviour:
   agentParameters:
     maxStep: 0
   hasUpgradedFromAgentParameters: 1
-  MaxStep: 50000
+  MaxStep: 20000
   speedMultiplier: 200
   player: {fileID: 2001913031}
   enemies:
@@ -6986,6 +6986,7 @@ MonoBehaviour:
     m_Bits: 8
   grid: {fileID: 0}
   goals: []
+  killCount: 0
   enemiesKilled: []
 --- !u!114 &2001913024
 MonoBehaviour:
@@ -7019,7 +7020,7 @@ MonoBehaviour:
   m_RaysPerDirection: 30
   m_MaxRayDegrees: 180
   m_SphereCastRadius: 0.5
-  m_RayLength: 10
+  m_RayLength: 40
   m_RayLayerMask:
     serializedVersion: 2
     m_Bits: 4294966912
@@ -7273,10 +7274,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.ML-Agents::Unity.MLAgents.Sensors.RayPerceptionSensorComponent2D
   m_SensorName: GoalSensor
   m_DetectableTags: []
-  m_RaysPerDirection: 10
-  m_MaxRayDegrees: 70
+  m_RaysPerDirection: 30
+  m_MaxRayDegrees: 180
   m_SphereCastRadius: 0.5
-  m_RayLength: 20
+  m_RayLength: 30
   m_RayLayerMask:
     serializedVersion: 2
     m_Bits: 4294967040
@@ -7284,7 +7285,7 @@ MonoBehaviour:
   m_AlternatingRayOrder: 1
   m_UseBatchedRaycasts: 0
   rayHitColor: {r: 0.013093591, g: 1, b: 0, a: 1}
-  rayMissColor: {r: 1, g: 1, b: 1, a: 1}
+  rayMissColor: {r: 0.754717, g: 0.5446778, b: 0.5446778, a: 1}
 --- !u!114 &2001913034
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7299,10 +7300,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.ML-Agents::Unity.MLAgents.Sensors.RayPerceptionSensorComponent2D
   m_SensorName: ObstacleSensor
   m_DetectableTags: []
-  m_RaysPerDirection: 10
-  m_MaxRayDegrees: 70
+  m_RaysPerDirection: 5
+  m_MaxRayDegrees: 180
   m_SphereCastRadius: 0.5
-  m_RayLength: 20
+  m_RayLength: 10
   m_RayLayerMask:
     serializedVersion: 2
     m_Bits: 4294966848
@@ -7310,7 +7311,7 @@ MonoBehaviour:
   m_AlternatingRayOrder: 1
   m_UseBatchedRaycasts: 0
   rayHitColor: {r: 1, g: 0.5668888, b: 0, a: 1}
-  rayMissColor: {r: 1, g: 1, b: 1, a: 1}
+  rayMissColor: {r: 0.612745, g: 0.9339623, b: 0.5683072, a: 1}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
