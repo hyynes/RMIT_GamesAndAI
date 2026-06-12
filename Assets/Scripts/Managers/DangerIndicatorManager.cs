@@ -7,6 +7,7 @@ public class DangerIndicatorManager : MonoBehaviour
 {
     public static DangerIndicatorManager instance { get; private set; }
     public Tilemap groundTilemap;
+    public Tilemap obstacleTilemap;
     public Tilemap playerHighlightTilemap;
     public Tilemap highlightTilemap;
     public Color enemyColour = Color.red;
@@ -52,7 +53,7 @@ public class DangerIndicatorManager : MonoBehaviour
             
             playerTiles.Add(tile);
             
-            if (groundTilemap.GetTile(cellPos) != null)
+            if (groundTilemap.GetTile(cellPos) != null && obstacleTilemap.GetTile(cellPos) == null)
             {
                 playerHighlightTilemap.SetTile(cellPos, groundTilemap.GetTile(cellPos));
             }
@@ -67,8 +68,9 @@ public class DangerIndicatorManager : MonoBehaviour
             
             Vector3 worldPos = tile.worldPosition;
             Vector3Int cellPos = groundTilemap.WorldToCell(worldPos);
-            
+
             playerHighlightTilemap.SetTile(cellPos, null);
+            
         }
 
         playerTiles = new List<Gr_Tile>();
@@ -99,10 +101,10 @@ public class DangerIndicatorManager : MonoBehaviour
             
             Vector3 worldPos = tile.worldPosition;
             Vector3Int cellPos = groundTilemap.WorldToCell(worldPos);
-            
-            if (groundTilemap.GetTile(cellPos) != null)
+
+            if (groundTilemap.GetTile(cellPos) != null && obstacleTilemap.GetTile(cellPos) == null)
             {
-                highlightTilemap.SetTile(cellPos, groundTilemap.GetTile(cellPos));
+                highlightTilemap.SetTile(cellPos, groundTilemap.GetTile(cellPos));   
             }
             
             if (tileHighlightCounts.ContainsKey(cellPos))

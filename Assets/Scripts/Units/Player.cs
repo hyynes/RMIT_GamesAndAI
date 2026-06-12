@@ -89,8 +89,8 @@ public class Player : Unit
 
         if (selectedAttack != null)
         {
-            selectedAttack.UpdateSelectedDirection(E_Direction.Up, currentPosition);
             selectedAttack.ShowAttackRange(); 
+            selectedAttack.UpdateSelectedDirection(E_Direction.Up, currentPosition);
         }
     }
     public override void ProcessAction()

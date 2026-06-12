@@ -2263,6 +2263,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DangerIndicatorManager
   groundTilemap: {fileID: 1491148930}
+  obstacleTilemap: {fileID: 971111336}
   playerHighlightTilemap: {fileID: 1186072134}
   highlightTilemap: {fileID: 458368545}
   enemyColour: {r: 1, g: 0, b: 0, a: 1}
