@@ -56,9 +56,9 @@ public abstract class Unit : MonoBehaviour
             
             Vector3 newPosition = currentPosition.worldPosition;
             newPosition.z = transform.position.z; // Keep the original Z value
-            transform.position = newPosition;
+            // transform.position = newPosition;
             
-            // StartCoroutine(LerpMove(newPosition));
+            StartCoroutine(LerpMove(newPosition));
             
         }
         else
@@ -114,12 +114,4 @@ public abstract class Unit : MonoBehaviour
     public virtual void TakeDamage()
     {
     }
-    /*
-    public void TakeDamage()
-    {
-        Debug.Log("Take Damage"); 
-    }*/
-
-    
-
 }

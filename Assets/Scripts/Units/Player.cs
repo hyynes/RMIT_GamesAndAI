@@ -23,6 +23,7 @@ public class Player : Unit
         health = 10;
         ImmediatelyMove(Gr_Grid.instance.spawnInfo.spawn);
         InitialisePosition();
+        UIManager.instance.UpdateHealth(health);
     }
     
     // Update is called once per frame
@@ -86,6 +87,7 @@ public class Player : Unit
         {
             selectedAttack.ShowAttackRange(); 
             selectedAttack.UpdateSelectedDirection(E_Direction.Up, currentPosition);
+            UIManager.instance.ToggleControlsUI();
         }
     }
     public override void ProcessAction()
@@ -140,6 +142,7 @@ public class Player : Unit
     private void CancelAttack()
     {
         selectedAttack.StopDrawing();
+        UIManager.instance.ToggleControlsUI();
         selectedAttack = null;
         selectedAttackKeyCode = null;
     }
@@ -195,7 +198,7 @@ public class Player : Unit
         
         if (health <= 0)
         {
-            // Debug.Log("Game Over!");
+            GameStateManager.instance.HandleGameOver();
         }
     }
 }

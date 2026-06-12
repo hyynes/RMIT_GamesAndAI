@@ -103,4 +103,9 @@ public class GameStateManager : MonoBehaviour
         // Debug.Log(enemies.Count);
         GetAllEnemies();
     }
+
+    public void HandleGameOver()
+    {
+        throw new System.NotImplementedException();
+    }
 }

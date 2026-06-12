@@ -11,10 +11,13 @@ public class UIManager : MonoBehaviour
 
     public Image fadePanel;
     public TextMeshProUGUI floorText;
+    public GameObject attackInactiveControls;
+    public GameObject attackActiveControls;
+    public TextMeshProUGUI healthText;
 
     public float fadeDuration = 1f;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    void Awake()
     {
         if (instance == null)
         {
@@ -22,8 +25,26 @@ public class UIManager : MonoBehaviour
         }
         else
             Destroy(gameObject);
+    }
 
+    void Start()
+    {
         TogglePanel(false);
+        attackActiveControls.SetActive(false);
+    }
+
+    public void ToggleControlsUI()
+    {
+        if (attackActiveControls.activeSelf)
+        {
+            attackActiveControls.SetActive(false);
+            attackInactiveControls.SetActive(true);
+        }
+        else
+        {
+            attackActiveControls.SetActive(true);
+            attackInactiveControls.SetActive(false);
+        }
     }
 
     public void SetFloorText(int floor)
@@ -55,5 +76,10 @@ public class UIManager : MonoBehaviour
 
         color.a = targetAlpha;
         fadePanel.color = color;
+    }
+
+    public void UpdateHealth(int health)
+    {
+        healthText.text = "Health: " + health;
     }
 }
