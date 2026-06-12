@@ -33,9 +33,6 @@ public class PlayerAgent2 : Agent
     public Gr_Tile goal;
     
     public Tilemap groundTilemap;
-
-    private Vector2 distPlayerToGoal = Vector2.zero; 
-    private float shortestDistanceToGoal = 999999999f; 
     
 
     //int i = 0;
@@ -92,7 +89,6 @@ public class PlayerAgent2 : Agent
         player.health = 100;
         
         GameStateManager.instance.MoveToNextFloor();
-        shortestDistanceToGoal = 999999999f;
 
         // player.Move(initialPosition);
 
@@ -265,7 +261,7 @@ public class PlayerAgent2 : Agent
     {
         // This is the active goal that the player reached
         Debug.Log("Rewarded for reaching goal");
-        AddReward(1000f);
+        AddReward(100f);
         EndEpisode();
     }
 
