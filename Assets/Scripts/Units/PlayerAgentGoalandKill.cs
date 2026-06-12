@@ -86,7 +86,7 @@ public class PlayerAgentGoalandKill : Agent
         //Debug.Log("Start Training");
        // Debug.Log("Number of enemies in the initial episde: " + enemies.Count);
         //GameStateManager.instance.enemies = enemies;
-        enemies = GetComponentsInChildren<Enemy>().ToList<Enemy>();
+        enemies = GameStateManager.instance.enemies; 
         Debug.Log("Current Enemy count: " + enemies.Count);
         foreach(Enemy enemy in enemies)
         {
@@ -163,7 +163,7 @@ public class PlayerAgentGoalandKill : Agent
             //     break;
             // move up
             case 0:
-                AddReward(0.2f);
+                //AddReward(0.1f);
                 HandleHitWall(new Vector2(transform.position.x, transform.position.y + 1)); 
                 player.Move(new Vector2(transform.position.x, transform.position.y + 1));
                 //GameStateManager.instance.ProcessAllEnemyActions();
@@ -174,7 +174,7 @@ public class PlayerAgentGoalandKill : Agent
                 break;
             // move left
             case 1:
-                AddReward(0.1f);
+                //AddReward(0.1f);
                 HandleHitWall(new Vector2(transform.position.x - 1, transform.position.y));
                 player.Move(new Vector2(transform.position.x - 1, transform.position.y));
                 //GameStateManager.instance.ProcessAllEnemyActions();
@@ -185,7 +185,7 @@ public class PlayerAgentGoalandKill : Agent
                 break;
             // move down
             case 2:
-                AddReward(0.2f);
+                //AddReward(0.1f);
                 HandleHitWall(new Vector2(transform.position.x, transform.position.y - 1));                
                 player.Move(new Vector2(transform.position.x, transform.position.y - 1));
                 //GameStateManager.instance.ProcessAllEnemyActions();
@@ -196,7 +196,7 @@ public class PlayerAgentGoalandKill : Agent
                 break;
             // move right
             case 3:
-                AddReward(0.1f);
+                //AddReward(0.1f);
                 HandleHitWall(new Vector2(transform.position.x + 1, transform.position.y));               
                 player.Move(new Vector2(transform.position.x + 1, transform.position.y));
                // GameStateManager.instance.ProcessAllEnemyActions();
@@ -207,7 +207,7 @@ public class PlayerAgentGoalandKill : Agent
                 break;
             // attack top - melee
             case 4:
-                AddReward(0.1f);
+                //AddReward(0.2f);
                 E_Direction DirUp = E_Direction.Up;
                 List<Gr_Tile> EffectRangeUp = player.attacks[0].getAreaOfEffect(DirUp,  player.currentPosition);
                 HandleHitEnemy(EffectRangeUp);
@@ -220,7 +220,7 @@ public class PlayerAgentGoalandKill : Agent
                 break;
             // attack bottom - melee
             case 5:
-                AddReward(0.1f);
+                //AddReward(0.2f);
                 E_Direction DirDown = E_Direction.Down;
                 List<Gr_Tile> EffectRangeDown = player.attacks[0].getAreaOfEffect(DirDown, player.currentPosition);
                 HandleHitEnemy(EffectRangeDown);
@@ -232,7 +232,7 @@ public class PlayerAgentGoalandKill : Agent
                 break;
             // attack right - melee
             case 6:
-                AddReward(0.1f);
+                //AddReward(0.2f);
                 E_Direction DirRight = E_Direction.Right;
                 List<Gr_Tile> EffectRangeRight = player.attacks[0].getAreaOfEffect(DirRight, player.currentPosition);
                 HandleHitEnemy(EffectRangeRight);
@@ -244,7 +244,7 @@ public class PlayerAgentGoalandKill : Agent
                 break;
             // attack left  - melee
             case 7:
-                AddReward(0.1f);
+                //AddReward(0.2f);
                 E_Direction DirLeft = E_Direction.Left;
                 List<Gr_Tile> EffectRangeLeft = player.attacks[0].getAreaOfEffect(DirLeft,  player.currentPosition);
                 HandleHitEnemy(EffectRangeLeft);
@@ -272,7 +272,7 @@ public class PlayerAgentGoalandKill : Agent
      public void HandleKillEnemy()
      {
          //int enemyCount = 0;
-         foreach(Enemy enemy in enemies)
+         foreach(Enemy enemy in GameStateManager.instance.enemies)
          {
              //Debug.Log("Enemy check");
              //Debug.Log(GameStateManager.instance.enemies.Count);
@@ -281,6 +281,7 @@ public class PlayerAgentGoalandKill : Agent
                 Debug.Log("Dead");
                  //AddReward(1f);
                  //killCount += 1;
+                 AddReward(1f);
                  enemiesKilled.Add(enemy);
                  //Debug.Log(runCount + " enemyCount = " + enemyCount);
                   //if (enemyCount >= enemies.Count)
@@ -310,7 +311,7 @@ public class PlayerAgentGoalandKill : Agent
 
     public void HandleGoToGoal()
     {
-            AddReward(10f);
+            AddReward(100f);
             Debug.Log("Went to goal");
             Debug.Log("End Episode");
             EndEpisode();
@@ -319,11 +320,12 @@ public class PlayerAgentGoalandKill : Agent
     public void HandleHitEnemy(List<Gr_Tile> effectRange)
     {
         //player.attacks[0].currentSelectedDirection = dir;
-        int noOccupantorUnwalkable = 0;
+        bool hit = false;
         foreach(Gr_Tile box in effectRange)
         {
             if(box.occupant != null && box.walkable == true)
             {
+                hit = true;
                 Debug.Log("Occupant's HP:" + box.occupant.health);
                 // for killing enemy
                 if(box.occupant.health == 1)
@@ -332,29 +334,22 @@ public class PlayerAgentGoalandKill : Agent
                     //enemiesKilled.Add(box.occupant);
                     //killCount += 1;
                     Debug.Log("Kill Count:" + enemiesKilled.Count);
-                    //box.occupant.gameObject.SetActive(false);
+                    box.occupant.gameObject.SetActive(false);
                 }
                 // if it is still alive after getting hit
                 else
                 {
-                    AddReward(0.1f);
+                    AddReward(0.5f);
                 }
                 break;
             }
-            else if (box.walkable == false)
-            {
-                noOccupantorUnwalkable += 1;
-            }
-            else if(box.walkable == true && box.occupant == null)
-            {
-                noOccupantorUnwalkable += 1;
-            }
         }
-        if(noOccupantorUnwalkable >= effectRange.Count)
+        if(!hit)
         {
-            AddReward(-0.3f);
+            AddReward(-1f);
         }
     }
+
     public void  HandleClosetoEnemy()
     {
         
