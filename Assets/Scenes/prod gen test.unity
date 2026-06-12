@@ -6222,6 +6222,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UIManager
   fadePanel: {fileID: 30822894}
   floorText: {fileID: 481618911}
+  attackInactiveControls: {fileID: 0}
+  attackActiveControls: {fileID: 0}
+  healthText: {fileID: 0}
+  gameOverText: {fileID: 0}
   fadeDuration: 1.23
 --- !u!114 &1519675723
 MonoBehaviour:
@@ -6334,7 +6338,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1566378774
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6951,7 +6955,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &2001913023
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7051,7 +7055,7 @@ MonoBehaviour:
     VectorActionDescriptions: []
     VectorActionSpaceType: 0
     hasUpgradedBrainParametersWithActionSpec: 1
-  m_Model: {fileID: 0}
+  m_Model: {fileID: 5022602860645237092, guid: c59c94120a0ee49af8f2a19cf374ad68, type: 3}
   m_InferenceDevice: 0
   m_BehaviorType: 0
   m_BehaviorName: PlayerBehaviourTest
