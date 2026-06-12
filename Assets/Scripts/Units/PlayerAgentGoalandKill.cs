@@ -42,6 +42,7 @@ public class PlayerAgentGoalandKill : Agent
         initialPosition = transform.position;
         grid = FindAnyObjectByType<Gr_Grid>();
         enemiesKilled = new List<Enemy>();
+        enemies = GetComponentsInChildren<Enemy>().ToList<Enemy>();
         Debug.Log("Enemy Count:" + enemies.Count);
         initialEnemyCount= enemies.Count;
     }
@@ -85,7 +86,7 @@ public class PlayerAgentGoalandKill : Agent
         //Debug.Log("Start Training");
        // Debug.Log("Number of enemies in the initial episde: " + enemies.Count);
         //GameStateManager.instance.enemies = enemies;
-        //enemies = GetComponentsInChildren<Enemy>().ToList<>();
+        enemies = GetComponentsInChildren<Enemy>().ToList<Enemy>();
         Debug.Log("Current Enemy count: " + enemies.Count);
         foreach(Enemy enemy in enemies)
         {
@@ -113,8 +114,8 @@ public class PlayerAgentGoalandKill : Agent
             //GameStateManager.instance.enemies.Add(enemy);
         }
         //transform.position = player.currentPosition.worldPosition;
-        player.Move(Vector2.zero);
-        transform.position = Vector2.zero;
+        //player.Move(Vector2.zero);
+        //transform.position = Vector2.zero;
     }
 
     //public void Update()
