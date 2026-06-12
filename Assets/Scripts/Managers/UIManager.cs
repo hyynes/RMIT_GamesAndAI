@@ -14,6 +14,7 @@ public class UIManager : MonoBehaviour
     public GameObject attackInactiveControls;
     public GameObject attackActiveControls;
     public TextMeshProUGUI healthText;
+    public GameObject gameOverText;
 
     public float fadeDuration = 1f;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -31,6 +32,7 @@ public class UIManager : MonoBehaviour
     {
         TogglePanel(false);
         attackActiveControls.SetActive(false);
+        gameOverText.SetActive(false);
     }
 
     public void ToggleControlsUI()
@@ -81,5 +83,10 @@ public class UIManager : MonoBehaviour
     public void UpdateHealth(int health)
     {
         healthText.text = "Health: " + health;
+    }
+
+    public void ToggleGameOverScreen()
+    {
+        gameOverText.SetActive(true);
     }
 }

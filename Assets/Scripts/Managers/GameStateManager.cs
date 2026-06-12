@@ -106,6 +106,7 @@ public class GameStateManager : MonoBehaviour
 
     public void HandleGameOver()
     {
-        throw new System.NotImplementedException();
+        UIManager.instance.TogglePanel(true);
+        UIManager.instance.ToggleGameOverScreen();
     }
 }
