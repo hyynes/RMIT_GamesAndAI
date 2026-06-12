@@ -23,7 +23,7 @@ public class Goal : Gr_Tile
             }
             else if (unit.gameObject.GetComponent<PlayerAgent2>() != null)
             {
-                unit.gameObject.GetComponent<PlayerAgent2>().HandleGoToGoal();
+                // unit.gameObject.GetComponent<PlayerAgent2>().HandleGoToGoal();
             }
         } 
     }

@@ -1,6 +1,9 @@
 [![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/rS17tEnD)
 # Games and Artificial Intelligence Techniques (COSC2527/COSC3144) - Assignment 3 - Semester 1 2026
 
+# IMPORTANT NOTE!!
+# When running the game, it will be alot more visually appealing to watch it from the Scene tab rather than from the Game tab
+
 - **Student1 ID:** \*\*\*S4209120\*\*\*
 - **Student1 Name:** \*\*\*Andrew Huan Zhen Xiang\*\*\*
 	- _Contribution_: \*\*\* Initial Grid Implementation, Tilemap, Deprecated Attack Indicator (Gizmos), AI Agent 2 \*\*\*

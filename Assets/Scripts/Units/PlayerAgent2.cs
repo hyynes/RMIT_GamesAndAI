@@ -33,7 +33,6 @@ public class PlayerAgent2 : Agent
     public Gr_Tile goal;
     
     public Tilemap groundTilemap;
-    
 
     //int i = 0;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -41,111 +40,24 @@ public class PlayerAgent2 : Agent
     {
         Application.runInBackground = true;
         player = FindAnyObjectByType<Player>();
-        // initialPosition = transform.position;
-        // enemiesKilled = new List<Unit>();
-        // Debug.Log("Enemy Count:" + enemies.Count);
-        // enemies = FindObjectsByType<Enemy>(FindObjectsSortMode.None).ToList();
-        // initialEnemyCount= enemies.Count;
-        // enemyInitialPositionList = new List<Vector2>();
-        // foreach (Enemy enemy in enemies)
-        // {
-        //     enemyInitialPositionList.Add(enemy.transform.position);
-        // }
-        
-        // int randomInt = UnityEngine.Random.Range(0, 1);
-        // if (randomInt == 0)
-        // {
-        //     Vector2Int doorLocation = new Vector2Int(10, 15);
-        //     
-        //     // Vector2Int doorLocation = new Vector2Int(0, 0);
-        //     Vector3Int goalCell = new Vector3Int(10, 15, 0);
-        //     Vector2 goalWorldPos = groundTilemap.GetCellCenterWorld(goalCell);
-        //     Gr_Grid.instance.grid[doorLocation.x, doorLocation.y] = new Goal(goalWorldPos);
-        //     Debug.Log(Gr_Grid.instance);
-        //     
-        //     Debug.Log("Goal Northside" + Gr_Grid.instance.grid[doorLocation.x, doorLocation.y]);
-        //     grid.PaintDoorTile(doorLocation);
-        // }
-        // else
-        // {
-        //     // Vector2Int doorLocation2 = new Vector2Int(-12, -15);
-        //     Vector2Int doorLocation2 = new Vector2Int(-12, -15);
-        //     Vector3Int goalCell = new Vector3Int(-12, -15, 0);
-        //     Vector2 goalWorldPos = groundTilemap.GetCellCenterWorld(goalCell);
-        //     Gr_Grid.instance.grid[doorLocation2.x, doorLocation2.y] = new Goal(goalWorldPos);
-        //     Debug.Log(Gr_Grid.instance);
-        //     
-        //     Debug.Log("Goal Southside" + Gr_Grid.instance.grid[doorLocation2.x, doorLocation2.y]);
-        //     grid.PaintDoorTile(doorLocation2);
-        // }
+        UIManager.instance.gameObject.SetActive(false);
     }
 
     public override void OnEpisodeBegin()
     {
         Debug.Log("Starting Training: " + runCount);
         runCount++;
-        
+
         // Reset player
         player.health = 100;
-        
+
         GameStateManager.instance.MoveToNextFloor();
 
-        // player.Move(initialPosition);
-
-        // Reset enemies to initial positions
-        // for (int i = 0; i < enemies.Count && i < enemyInitialPositionList.Count; i++)
-        // {
-        //     if (enemies[i] != null)
-        //     {
-        //         enemies[i].gameObject.SetActive(true);
-        //         enemies[i].Move(enemyInitialPositionList[i]);
-        //         enemies[i].health = GetEnemyMaxHealth(enemies[i]);
-        //     }
-        // }
     }
-
-    // private int GetEnemyMaxHealth(Enemy enemy)
-    // {
-    //     if (enemy is Ogre) return 3;
-    //     if (enemy is Barbarian) return 2;
-    //     if (enemy is Wizard) return 1;
-    //     return 1;
-    // }
 
     public override void CollectObservations(VectorSensor sensor)
      {
-         // // Debug.Log("activated finding observations");
-         // // //sensor.AddObservation(1.0f);
-         //  foreach(Enemy enemy in enemies)
-         //  {
-         //      if(enemy.enabled)
-         //      { 
-         //          //sensor.AddObservation(enemy.currentPosition.gridX);
-         //          ////sensor.AddObservation(enemy.currentPosition.gridY);
-         //          Vector2 relativePosition = enemy.transform.position - transform.position;
-         //          //sensor.AddObservation(enemy.transform.position.x);
-         //          //sensor.AddObservation(enemy.transform.position.y);
-         //          sensor.AddObservation(relativePosition.x);
-         //          sensor.AddObservation(relativePosition.y);
-         //      }
-         //      else
-         //      {
-         //          sensor.AddObservation(-1.0f); 
-         //          sensor.AddObservation(-1.0f);
-         //      }
-         //  }
-         //  
-         //  if (goal != null)
-         //  {
-         //      Vector2 relativePosition = goal.worldPosition - (Vector2)transform.position;
-         //      sensor.AddObservation(relativePosition.x);
-         //      sensor.AddObservation(relativePosition.y);
-         //  }
-         //  else
-         //  {
-         //      sensor.AddObservation(-1.0f); 
-         //      sensor.AddObservation(-1.0f);
-         //  }
+
      }
 
     public override void OnActionReceived(ActionBuffers actions)
@@ -210,7 +122,6 @@ public class PlayerAgent2 : Agent
                 List<Gr_Tile> EffectRangeUp = player.attacks[0].getAreaOfEffect(DirUp,  player.currentPosition);
                 HandleHitEnemy(EffectRangeUp);
                 player.attacks[0].executeAttack(EffectRangeUp);
-                // HandleKillAllEnemies();
                 GameStateManager.instance.ProcessAllEnemyActions();
                 HandlePlayerDead(player.health);
                 break;
@@ -220,7 +131,6 @@ public class PlayerAgent2 : Agent
                 List<Gr_Tile> EffectRangeDown = player.attacks[0].getAreaOfEffect(DirDown, player.currentPosition);
                 HandleHitEnemy(EffectRangeDown);
                 player.attacks[0].executeAttack(EffectRangeDown);
-                // HandleKillAllEnemies();
                 GameStateManager.instance.ProcessAllEnemyActions();
                 HandlePlayerDead(player.health);                
                 break;
@@ -230,7 +140,6 @@ public class PlayerAgent2 : Agent
                 List<Gr_Tile> EffectRangeRight = player.attacks[0].getAreaOfEffect(DirRight, player.currentPosition);
                 HandleHitEnemy(EffectRangeRight);
                 player.attacks[0].executeAttack(EffectRangeRight);
-                // HandleKillAllEnemies();
                 GameStateManager.instance.ProcessAllEnemyActions();
                 HandlePlayerDead(player.health);                
                 break;
@@ -240,7 +149,6 @@ public class PlayerAgent2 : Agent
                 List<Gr_Tile> EffectRangeLeft = player.attacks[0].getAreaOfEffect(DirLeft,  player.currentPosition);
                 HandleHitEnemy(EffectRangeLeft);
                 player.attacks[0].executeAttack(EffectRangeLeft);
-                // HandleKillAllEnemies();
                 GameStateManager.instance.ProcessAllEnemyActions();
                 HandlePlayerDead(player.health);    
                 break;
