@@ -2,22 +2,22 @@
     "PlayerBehaviourTest": {
         "checkpoints": [
             {
-                "steps": 323889,
-                "file_path": "results/playerTestKillandGoal/PlayerBehaviourTest/PlayerBehaviourTest-323889.onnx",
-                "reward": null,
-                "creation_time": 1781254237.10954,
+                "steps": 60894,
+                "file_path": "results/playerTestKillandGoal/PlayerBehaviourTest/PlayerBehaviourTest-60894.onnx",
+                "reward": -0.743749987334013,
+                "creation_time": 1781254781.952277,
                 "auxillary_file_paths": [
-                    "results/playerTestKillandGoal/PlayerBehaviourTest/PlayerBehaviourTest-323889.pt"
+                    "results/playerTestKillandGoal/PlayerBehaviourTest/PlayerBehaviourTest-60894.pt"
                 ]
             }
         ],
         "final_checkpoint": {
-            "steps": 323889,
+            "steps": 60894,
             "file_path": "results/playerTestKillandGoal/PlayerBehaviourTest.onnx",
-            "reward": null,
-            "creation_time": 1781254237.10954,
+            "reward": -0.743749987334013,
+            "creation_time": 1781254781.952277,
             "auxillary_file_paths": [
-                "results/playerTestKillandGoal/PlayerBehaviourTest/PlayerBehaviourTest-323889.pt"
+                "results/playerTestKillandGoal/PlayerBehaviourTest/PlayerBehaviourTest-60894.pt"
             ]
         }
     },
