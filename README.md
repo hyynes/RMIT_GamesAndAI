@@ -5,11 +5,10 @@
 - **Student1 Name:** \*\*\*Andrew Huan Zhen Xiang\*\*\*
 	- _Contribution_: \*\*\* Initial Grid Implementation, Tilemap, Deprecated Attack Indicator, AI Agent 2 \*\*\*
 	- _Academic integrity and attribution_: \*\*\* Select Option 1\*\*\*
-- **Student2 ID:** \*\*\*Please place your student ID here\*\*\*
-- **Student2 Name:** \*\*\*Please place your name here (as it appears on RMIT's rolls)\*\*\*
-	- _Contribution_: \*\*\* Detail which part of the assessment you have completed and which you have supported \*\*\*
-	- _Academic integrity and attribution_: \*\*\* Select Option 1 or  Option 2 \*\*\*
-	- _Detailed use of AI programming assistant_: \*\*\* If you have selected Option 2, describe how and where you have used such a tool \*\*\*
+- **Student2 ID:** \*\*\* S4029862 \*\*\*
+- **Student2 Name:** \*\*\* Jonathan Christopher Wenan \*\*\*
+	- _Contribution_: \*\*\* Initial attack implementation, Wizard implementation, AI Agent 1,\*\*\*
+	- _Academic integrity and attribution_: \*\*\* Option 1 \*\*\*
 - **Student3 ID:** \*\*\*Please place your student ID here\*\*\*
 - **Student3 Name:** \*\*\*Please place your name here (as it appears on RMIT's rolls)\*\*\*
 	- _Contribution_: \*\*\* Detail which part of the assessment you have completed and which you have supported \*\*\*
