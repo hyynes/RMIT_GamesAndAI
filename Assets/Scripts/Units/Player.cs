@@ -189,6 +189,7 @@ public class Player : Unit
     public override void TakeDamage()
     {
         health -=1;
+        UIManager.instance.UpdateHealth(health);
         
         if (playerAgent != null)
         {

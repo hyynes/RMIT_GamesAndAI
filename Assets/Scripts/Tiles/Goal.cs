@@ -13,17 +13,20 @@ public class Goal : Gr_Tile
     public override void OnEnter(Unit unit)
     {
         // Debug.Log("This on enter called by type: " + unit);
-        // GameStateManager.instance.MoveToNextFloor();
+        
         if (unit is Player)
         {
-            Debug.Log("Player has entered the door at location: " + worldPosition);
             if (unit.gameObject.GetComponent<PlayerAgentGoalandKill>() != null)
             {
                 unit.gameObject.GetComponent<PlayerAgentGoalandKill>().HandleGoToGoal();
             }
             else if (unit.gameObject.GetComponent<PlayerAgent2>() != null)
             {
-                // unit.gameObject.GetComponent<PlayerAgent2>().HandleGoToGoal();
+                unit.gameObject.GetComponent<PlayerAgent2>().HandleGoToGoal();
+            }
+            else
+            {
+                GameStateManager.instance.MoveToNextFloor();
             }
         } 
     }
